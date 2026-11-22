@@ -64,7 +64,10 @@ export function getCurrentClubTeamRecentPlayerCareer(
   // 4. Check if the most recent transfer is a loan return
   const recentPlayerCareer =
     currentPlayerCareer.player_club_team_career.player_transfer
-      .transfer_type === TransferType.LOAN_RETURN
+      .transfer_type === TransferType.LOAN_RETURN &&
+    (currentPlayerCareer.player_club_team_career.player_contracts.length ===
+      0 ||
+      currentPlayerCareer.player_shirt_numbers.length === 0)
       ? initialPlayerCareer
       : currentPlayerCareer;
 
