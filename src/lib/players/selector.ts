@@ -9,15 +9,12 @@ import {
   ShirtNumberResponse,
 } from "@/types/player";
 import { mapClubTeamResponse } from "../club-teams/mapper";
-import { NationalTeamResponse } from "@/types/national-team";
-import { mapNationalTeamResponse } from "../national-teams/mapper";
 import { DbPlayerPositionRow } from "@/types/player-position";
 import { PositionResponse } from "@/types/position";
 import { mapPositionResponse } from "../positions/mapper";
 import { DbPlayerNationalityRow } from "@/types/player-nationality";
 import { NationalityResponse } from "@/types/nationality";
 import { mapNationalityResponse } from "../nationalities/mapper";
-import { PlayerContractSummary } from "@/types/player-contract";
 
 /**
  *
@@ -72,49 +69,6 @@ export function getCurrentClubTeamRecentPlayerCareer(
       : currentPlayerCareer;
 
   return recentPlayerCareer;
-}
-
-/**
- *
- * @param player
- * @returns string | undefined
- */
-export function getJoinedAtDate(
-  player: DbPlayerListRow | DbPlayerDetailRow,
-): string | undefined {
-  const recentPlayerCareer = getCurrentClubTeamRecentPlayerCareer(player);
-
-  if (!recentPlayerCareer) return undefined;
-
-  return recentPlayerCareer.joined_at;
-}
-
-/**
- *
- * @param player
- * @returns PlayerContractSummary | undefined
- */
-export function getCurrentContract(
-  player: DbPlayerListRow | DbPlayerDetailRow,
-): PlayerContractSummary | undefined {
-  const recentPlayerCareer = getCurrentClubTeamRecentPlayerCareer(player);
-
-  if (!recentPlayerCareer) return undefined;
-
-  const clubTeamContracts =
-    recentPlayerCareer.player_club_team_career?.player_contracts;
-
-  if (!clubTeamContracts || clubTeamContracts.length === 0) {
-    return undefined;
-  }
-
-  const currentClubTeamContract = clubTeamContracts.toSorted(
-    (a, b) =>
-      new Date(b.contract_end ?? b.contract_start).getTime() -
-      new Date(a.contract_end ?? a.contract_start).getTime(),
-  )[0];
-
-  return currentClubTeamContract;
 }
 
 /**
@@ -299,46 +253,6 @@ export function getCurrentClubTeam(
   if (!latest || !latest.player_club_team_career) return undefined;
 
   return mapClubTeamResponse(latest.player_club_team_career.club_team);
-}
-
-/**
- *
- * @param player
- * @returns NationalTeamResponse | undefined
- */
-export function getCurrentNationalTeam(
-  player: DbPlayerListRow | DbPlayerDetailRow,
-): NationalTeamResponse | undefined {
-  // 1. If no player careers then return undefined
-  if (player.player_careers.length === 0) return undefined;
-
-  // 2. Check whether player careers have player national team career
-  const nationalTeamCareers = player.player_careers.filter(
-    (career) => career.player_national_team_career !== null,
-  );
-
-  if (nationalTeamCareers.length === 0) {
-    return undefined;
-  }
-
-  // 3. Find the active club career
-  const current = nationalTeamCareers.find((career) => career.left_at === null);
-
-  if (current && current.player_national_team_career)
-    return mapNationalTeamResponse(
-      current.player_national_team_career.national_team,
-    );
-
-  // 4. If no active career, find the latest one
-  const latest = nationalTeamCareers.toSorted(
-    (a, b) => new Date(b.left_at!).getTime() - new Date(a.left_at!).getTime(),
-  )[0];
-
-  if (!latest || !latest.player_national_team_career) return undefined;
-
-  return mapNationalTeamResponse(
-    latest.player_national_team_career.national_team,
-  );
 }
 
 /**

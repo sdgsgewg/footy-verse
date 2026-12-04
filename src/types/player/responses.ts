@@ -116,7 +116,5 @@ export interface PlayerDetailResponse {
     nationalities: NationalityResponse[];
 
     currentClubTeam: ClubTeamResponse | null;
-    joinedAt: string | null;
-    contractEnd: string | null;
   };
 }

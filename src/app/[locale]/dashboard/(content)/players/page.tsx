@@ -126,7 +126,6 @@ export default function PlayersManagementPage() {
       pagination={{
         page: filters.page,
         limit,
-
         totalPages,
         totalItems: total,
         loading,

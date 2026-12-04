@@ -11,10 +11,8 @@ import {
 
 import {
   getCurrentClubTeam,
-  getCurrentContract,
   getCurrentNationality,
   getCurrentShirtNumber,
-  getJoinedAtDate,
   getMainPosition,
   getNationalities,
   getOtherPositions,
@@ -143,16 +141,6 @@ export function mapPlayerDetailResponse(
 
   const nationalities = getNationalities(player.player_nationalities);
 
-  // Current Club Team Information
-
-  const joinedAt = getJoinedAtDate(player);
-
-  const currentContract = getCurrentContract(player);
-
-  const contractEnd = currentContract
-    ? formatDate(currentContract.contract_end)
-    : null;
-
   const currentClubTeam = getCurrentClubTeam(player);
 
   return {
@@ -174,8 +162,6 @@ export function mapPlayerDetailResponse(
       otherPositions,
       nationalities,
       currentClubTeam: currentClubTeam ?? null,
-      joinedAt: joinedAt ? formatDate(joinedAt) : null,
-      contractEnd,
     },
   };
 }
