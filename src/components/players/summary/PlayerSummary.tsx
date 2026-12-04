@@ -18,12 +18,15 @@ const PlayerSummary = ({ summary }: Props) => {
     shirtNumber,
     dob,
     pob,
-    currentNationality,
+    currentNationalityImageUrl,
+    currentNationalityName,
     height,
     mainPosition,
     marketValue,
-    currentClubTeam,
-    currentNationalTeam,
+    currentClubTeamImageUrl,
+    currentClubTeamName,
+    currentNationalTeamImageUrl,
+    currentNationalTeamName,
     joinedAt,
     contractEnd,
   } = summary;
@@ -39,7 +42,7 @@ const PlayerSummary = ({ summary }: Props) => {
             {shortName}
           </h1>
 
-          <p className="text-muted-foreground">{mainPosition.name}</p>
+          <p className="text-muted-foreground">{mainPosition}</p>
         </div>
       }
       image={
@@ -81,33 +84,34 @@ const PlayerSummary = ({ summary }: Props) => {
           <RecordData
             label="Nationality"
             content={{
-              text: currentNationality.name,
-              imageUrl: currentNationality.imageUrl,
+              text: currentNationalityName,
+              imageUrl: currentNationalityImageUrl,
             }}
           />
 
           <RecordData
             label="Position"
             content={{
-              text: mainPosition.name,
+              text: mainPosition,
             }}
           />
 
-          {currentNationalTeam && (
+          {currentNationalTeamName && (
             <RecordData
               label="National Player"
               content={{
-                text: currentNationalTeam.name,
-                imageUrl: currentNationalTeam.imageUrl,
+                text: currentNationalTeamName,
+                imageUrl: currentNationalTeamImageUrl,
               }}
             />
           )}
         </div>
       }
       side={
-        currentClubTeam && (
+        currentClubTeamName && (
           <ClubCard
-            club={currentClubTeam}
+            clubTeamImageUrl={currentClubTeamImageUrl}
+            clubTeamName={currentClubTeamName}
             joinedAt={joinedAt}
             contractEnd={contractEnd}
           />

@@ -75,7 +75,7 @@ export default function EditPlayerNationalTeamCareerPage({
       title={getTitle(
         "edit",
         "playerNationalTeamCareer",
-        `${player.summary.shortName}`,
+        `${player.shortName}`,
       )}
       columns={1}
       tableTitle="National Team History"

@@ -4,6 +4,7 @@ import {
   mapPlayerDetailResponse,
   mapPlayerEditResponse,
   mapPlayerListItem,
+  mapPlayerSummaryResponse,
 } from "../players/mapper";
 import { ENTITY_CONFIG } from "@/config/entities";
 import { requireEntity } from "./helpers/require-entity";
@@ -22,6 +23,8 @@ import {
   PlayerLookupResponse,
   PlayerNationalityCreateInput,
   PlayerPositionCreateInput,
+  PlayerSummaryResponse,
+  DbPlayerSummaryRpcRow,
   PlayerUpdateInput,
 } from "@/types/player";
 import { createPaginatedResponse } from "../pagination";
@@ -597,6 +600,29 @@ export async function getPlayerDetailRepo(
   if (!data) return null;
 
   return mapPlayerDetailResponse(data);
+}
+
+/**
+ *
+ * @param id
+ * @returns PlayerSummaryResponse | null
+ */
+export async function getPlayerSummaryRepo(
+  id: string,
+): Promise<PlayerSummaryResponse | null> {
+  const supabase = await getSupabase();
+
+  const { data, error } = await supabase.rpc("get_player_summary", {
+    p_player_id: id,
+  });
+
+  if (error) throw error;
+
+  if (!data) return null;
+
+  const row = data[0] as DbPlayerSummaryRpcRow;
+
+  return mapPlayerSummaryResponse(row);
 }
 
 /**

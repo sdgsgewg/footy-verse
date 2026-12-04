@@ -4,7 +4,7 @@ interface Props {
   label: string;
   content: {
     text: string | null;
-    imageUrl?: string;
+    imageUrl?: string | null;
   };
 }
 

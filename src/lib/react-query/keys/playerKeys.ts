@@ -16,6 +16,10 @@ export const playerKeys = {
 
   detail: (id: string) => [...playerKeys.details(), id] as const,
 
+  summaries: () => [...playerKeys.all, "summary"] as const,
+
+  summary: (id: string) => [...playerKeys.summaries(), id] as const,
+
   edits: () => [...playerKeys.all, "edit"] as const,
 
   edit: (id: string) => [...playerKeys.edits(), id] as const,

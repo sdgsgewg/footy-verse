@@ -8,6 +8,7 @@ import {
   getPlayerLookupRepo,
   getGroupedPlayersRepo,
   findPlayerDuplicateCandidatesRepo,
+  getPlayerSummaryRepo,
 } from "@/lib/repositories/players.repo";
 import {
   playersQuerySchema,
@@ -55,6 +56,12 @@ export async function getPlayerDetailService(id: string) {
   const parsedId = idSchema.parse(id);
 
   return getPlayerDetailRepo(parsedId);
+}
+
+export async function getPlayerSummaryService(id: string) {
+  const parsedId = idSchema.parse(id);
+
+  return getPlayerSummaryRepo(parsedId);
 }
 
 export async function getPlayerLookupService(slug: string) {

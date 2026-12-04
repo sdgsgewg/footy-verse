@@ -1,6 +1,5 @@
 import { PaginatedResponse } from "../api";
 import { ClubTeamResponse } from "../club-team";
-import { NationalTeamResponse } from "../national-team";
 import { NationalityResponse } from "../nationality";
 import { PlayerNationalityResponse } from "../player-nationality";
 import { PlayerPositionResponse } from "../player-position";
@@ -70,28 +69,37 @@ export interface PlayerEditResponse {
 
 export interface PlayerSummaryResponse {
   shirtNumber: ShirtNumberResponse;
+
   imageUrl: string | null;
   shortName: string;
 
   dob: string;
   pob: string;
-  currentNationality: NationalityResponse;
+
+  currentNationalityImageUrl: string;
+  currentNationalityName: string;
+
   height: string;
-  mainPosition: PositionResponse;
+  mainPosition: string;
 
   marketValue: string;
 
-  currentClubTeam: ClubTeamResponse | null;
-  currentNationalTeam: NationalTeamResponse | null;
+  currentClubTeamName: string | null;
+  currentClubTeamImageUrl: string | null;
+
+  currentNationalTeamName: string | null;
+  currentNationalTeamImageUrl: string | null;
+
   joinedAt: string | null;
   contractEnd: string | null;
 }
 
 export interface PlayerDetailResponse {
   id: string;
+  imageUrl: string | null;
+  fullName: string;
+  shortName: string;
   slug: string;
-
-  summary: PlayerSummaryResponse;
 
   profile: {
     fullName: string;

@@ -63,6 +63,34 @@ export type DbPlayerDetailRow = Player & {
   player_careers: DbPlayerCareerRow[];
 };
 
+export interface DbPlayerSummaryRpcRow {
+  shirt_number_club_team: number | null;
+  shirt_number_national_team: number | null;
+
+  image_url: string | null;
+  short_name: string;
+
+  dob: string;
+  pob: string;
+
+  current_nationality_image_url: string;
+  current_nationality_name: string;
+
+  height: number;
+  main_position: string;
+
+  market_value: number;
+
+  current_club_team_name: string | null;
+  current_club_team_image_url: string | null;
+
+  current_national_team_name: string | null;
+  current_national_team_image_url: string | null;
+
+  joined_at: string | null;
+  contract_end: string | null;
+}
+
 // Helper
 
 export interface PlayerDuplicateCandidate {

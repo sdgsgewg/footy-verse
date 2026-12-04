@@ -54,7 +54,7 @@ export default function CreatePlayerClubTeamCareerPage({
       title={getTitle(
         "create",
         "playerClubTeamCareer",
-        `${player.summary.shortName}`,
+        `${player.shortName}`,
       )}
       columns={1}
       tableTitle="Career History"

@@ -2,23 +2,26 @@ import { Card, CardContent } from "@/components/ui/card";
 import { IMAGES } from "@/constants/images";
 import RecordData from "../../shared/summary/RecordData";
 import ImageWrapper from "@/components/shared/ImageWrapper";
-import { ClubTeamResponse } from "@/types/club-team";
 
 interface Props {
-  club: ClubTeamResponse;
+  clubTeamImageUrl: string | null;
+  clubTeamName: string;
   joinedAt: string | null;
   contractEnd: string | null;
 }
 
-const ClubCard = ({ club, joinedAt, contractEnd }: Props) => {
-  const { imageUrl, name } = club;
-
+const ClubCard = ({
+  clubTeamImageUrl,
+  clubTeamName,
+  joinedAt,
+  contractEnd,
+}: Props) => {
   return (
     <Card className="w-full max-w-72 lg:max-w-64">
       <CardContent className="flex gap-4">
         <ImageWrapper
-          src={imageUrl ?? IMAGES.COMMON.DEFAULT_PLAYER}
-          alt={name}
+          src={clubTeamImageUrl ?? IMAGES.COMMON.DEFAULT_PLAYER}
+          alt={clubTeamName}
           clickable
           hoverOverlay
           className={{
@@ -28,7 +31,7 @@ const ClubCard = ({ club, joinedAt, contractEnd }: Props) => {
         />
 
         <div className="space-y-2">
-          <h3 className="font-semibold">{club.name}</h3>
+          <h3 className="font-semibold">{clubTeamName}</h3>
 
           {joinedAt && (
             <RecordData

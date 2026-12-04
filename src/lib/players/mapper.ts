@@ -5,13 +5,14 @@ import {
   PlayerDetailResponse,
   PlayerEditResponse,
   PlayerListItem,
+  PlayerSummaryResponse,
+  DbPlayerSummaryRpcRow,
 } from "@/types/player";
 
 import {
   getCurrentClubTeam,
   getCurrentContract,
   getCurrentNationality,
-  getCurrentNationalTeam,
   getCurrentShirtNumber,
   getJoinedAtDate,
   getMainPosition,
@@ -132,12 +133,6 @@ export function mapPlayerEditResponse(
 export function mapPlayerDetailResponse(
   player: DbPlayerDetailRow,
 ): PlayerDetailResponse {
-  // Main Highlight
-
-  const shirtNumber = getCurrentShirtNumber(player);
-
-  // Player Summary or Profile Data
-
   const dob = formatDateOfBirth(player.dob);
   const height = formatPlayerHeight(player.height);
   const weight = formatPlayerWeight(player.weight);
@@ -147,10 +142,6 @@ export function mapPlayerDetailResponse(
   const otherPositions = getOtherPositions(player.player_positions);
 
   const nationalities = getNationalities(player.player_nationalities);
-
-  const currentNationality = getCurrentNationality(player.player_nationalities);
-
-  const currentNationalTeam = getCurrentNationalTeam(player);
 
   // Current Club Team Information
 
@@ -166,23 +157,10 @@ export function mapPlayerDetailResponse(
 
   return {
     id: player.id,
+    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image),
+    fullName: player.full_name,
+    shortName: player.short_name,
     slug: player.slug,
-
-    summary: {
-      shirtNumber,
-      imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image),
-      shortName: player.short_name,
-      dob,
-      pob: player.pob,
-      currentNationality,
-      height,
-      mainPosition,
-      marketValue,
-      currentClubTeam: currentClubTeam ?? null,
-      currentNationalTeam: currentNationalTeam ?? null,
-      joinedAt: joinedAt ? formatDate(joinedAt) : null,
-      contractEnd,
-    },
 
     profile: {
       fullName: player.full_name,
@@ -199,5 +177,47 @@ export function mapPlayerDetailResponse(
       joinedAt: joinedAt ? formatDate(joinedAt) : null,
       contractEnd,
     },
+  };
+}
+
+export function mapPlayerSummaryResponse(
+  player: DbPlayerSummaryRpcRow,
+): PlayerSummaryResponse {
+  const dob = formatDateOfBirth(player.dob);
+  const height = formatPlayerHeight(player.height);
+  const marketValue = formatEuroValue(player.market_value);
+
+  return {
+    shirtNumber: {
+      clubTeam: player.shirt_number_club_team,
+      nationalTeam: player.shirt_number_national_team,
+    },
+    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image_url),
+    shortName: player.short_name,
+    dob,
+    pob: player.pob,
+    currentNationalityImageUrl: getImageUrl(
+      "nationality",
+      STORAGE_BUCKETS.NATIONALITIES,
+      player.current_nationality_image_url,
+    ),
+    currentNationalityName: player.current_nationality_name,
+    height,
+    mainPosition: player.main_position,
+    marketValue,
+    currentClubTeamName: player.current_club_team_name,
+    currentClubTeamImageUrl: getImageUrl(
+      "club",
+      STORAGE_BUCKETS.CLUBS,
+      player.current_club_team_image_url,
+    ),
+    currentNationalTeamName: player.current_national_team_name,
+    currentNationalTeamImageUrl: getImageUrl(
+      "nationality",
+      STORAGE_BUCKETS.NATIONALITIES,
+      player.current_national_team_image_url,
+    ),
+    joinedAt: player.joined_at ? formatDate(player.joined_at) : null,
+    contractEnd: player.contract_end ? formatDate(player.contract_end) : null,
   };
 }

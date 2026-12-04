@@ -1,5 +1,9 @@
 import DetailPageLayout from "./DetailPageLayout";
-import { PlayerDetailResponse } from "@/types/player";
+import {
+  PlayerDetailResponse,
+  PlayerLookupResponse,
+  PlayerSummaryResponse,
+} from "@/types/player";
 import PlayerCareerHistory from "@/components/players/sections/PlayerCareerHistory";
 import PlayerSummary from "@/components/players/summary/PlayerSummary";
 import PlayerData from "@/components/players/sections/PlayerData";
@@ -8,14 +12,20 @@ import PlayerShirtNumber from "@/components/players/sections/PlayerShirtNumber";
 
 interface Props {
   title: string;
+  playerLookup: PlayerLookupResponse;
+  playerSummary: PlayerSummaryResponse;
   player: PlayerDetailResponse;
   returnTo?: string;
 }
 
-const PlayerDetailPageLayout = ({ title, player, returnTo }: Props) => {
-  const { summary: playerSummaryData } = player;
-
-  const summary = <PlayerSummary summary={playerSummaryData} />;
+const PlayerDetailPageLayout = ({
+  title,
+  playerLookup,
+  playerSummary,
+  player,
+  returnTo,
+}: Props) => {
+  const summary = <PlayerSummary summary={playerSummary} />;
 
   const content = (
     <>
@@ -23,13 +33,13 @@ const PlayerDetailPageLayout = ({ title, player, returnTo }: Props) => {
       <PlayerData player={player} />
 
       {/* Player Club and National Team Career */}
-      <PlayerCareerHistory player={player} />
+      <PlayerCareerHistory playerLookup={playerLookup} />
 
       {/* Player Transfer History */}
-      <PlayerTransfer player={player} />
+      <PlayerTransfer playerLookup={playerLookup} />
 
       {/* Player Shirt Number History */}
-      <PlayerShirtNumber player={player} />
+      <PlayerShirtNumber playerLookup={playerLookup} />
     </>
   );
 

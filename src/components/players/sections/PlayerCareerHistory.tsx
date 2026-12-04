@@ -1,4 +1,4 @@
-import { PlayerDetailResponse } from "@/types/player";
+import { PlayerLookupResponse } from "@/types/player";
 
 import SectionHeader from "./SectionHeader";
 import { usePathname, useRouter } from "@/navigation";
@@ -14,10 +14,10 @@ import { useTranslations } from "next-intl";
 import SubsectionHeader from "./SubsectionHeader";
 
 interface Props {
-  player: PlayerDetailResponse;
+  playerLookup: PlayerLookupResponse;
 }
 
-const PlayerCareerHistory = ({ player }: Props) => {
+const PlayerCareerHistory = ({ playerLookup }: Props) => {
   const router = useRouter();
   const pathname = usePathname();
   const isDashboard = isDashboardPath(pathname);
@@ -32,24 +32,24 @@ const PlayerCareerHistory = ({ player }: Props) => {
   );
 
   const { playerClubTeamCareers, loading: isPlayerClubTeamCareersLoading } =
-    usePlayerClubTeamCareers({ playerId: player.id });
+    usePlayerClubTeamCareers({ playerId: playerLookup.id });
 
   const {
     playerNationalTeamCareers,
     loading: isPlayerNationalTeamCareersLoading,
   } = usePlayerNationalTeamCareers({
-    playerId: player.id,
+    playerId: playerLookup.id,
   });
 
   const handleAddClubCareer = () => {
     router.push(
-      `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${player.slug}/club-team-careers/create`,
+      `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${playerLookup.slug}/club-team-careers/create`,
     );
   };
 
   const handleAddNationalTeamCareer = () => {
     router.push(
-      `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${player.slug}/national-team-careers/create`,
+      `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${playerLookup.slug}/national-team-careers/create`,
     );
   };
 
@@ -70,7 +70,7 @@ const PlayerCareerHistory = ({ player }: Props) => {
           )}
 
           <PlayerClubTeamCareerHistoryTable
-            playerLookup={player}
+            playerLookup={playerLookup}
             playerClubTeamCareers={playerClubTeamCareers}
             loading={isPlayerClubTeamCareersLoading}
             showActions={isDashboard}
@@ -89,7 +89,7 @@ const PlayerCareerHistory = ({ player }: Props) => {
           )}
 
           <PlayerNationalTeamCareerHistoryTable
-            playerLookup={player}
+            playerLookup={playerLookup}
             playerNationalTeamCareers={playerNationalTeamCareers}
             loading={isPlayerNationalTeamCareersLoading}
             showActions={isDashboard}

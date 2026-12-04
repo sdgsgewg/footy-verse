@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import SectionHeader from "./SectionHeader";
-import { PlayerDetailResponse } from "@/types/player";
+import { PlayerLookupResponse } from "@/types/player";
 import SubsectionHeader from "./SubsectionHeader";
 import {
   usePlayerClubTeamShirtNumbers,
@@ -10,10 +10,10 @@ import PlayerClubTeamShirtNumberHistoryTable from "../table/PlayerClubTeamShirtN
 import { PlayerNationalTeamShirtNumberHistoryTable } from "../table";
 
 interface Props {
-  player: PlayerDetailResponse;
+  playerLookup: PlayerLookupResponse;
 }
 
-const PlayerShirtNumber = ({ player }: Props) => {
+const PlayerShirtNumber = ({ playerLookup }: Props) => {
   const tShirtNumberTable = useTranslations(
     "dashboard.playerShirtNumbers.table",
   );
@@ -23,14 +23,14 @@ const PlayerShirtNumber = ({ player }: Props) => {
     playerClubTeamShirtNumbers,
     loading: isPlayerClubTeamShirtNumbersLoading,
   } = usePlayerClubTeamShirtNumbers({
-    playerId: player.id,
+    playerId: playerLookup.id,
   });
 
   const {
     playerNationalTeamShirtNumbers,
     loading: isPlayerNationalTeamShirtNumbersLoading,
   } = usePlayerNationalTeamShirtNumbers({
-    playerId: player.id,
+    playerId: playerLookup.id,
   });
 
   return (
