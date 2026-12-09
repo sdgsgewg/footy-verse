@@ -42,7 +42,7 @@ export default function EditPlayerClubTeamCareerPage({
     playerId: playerLookup.id,
   });
 
-  const { submit, isSubmitting } = usePlayerClubTeamCareerSubmit(playerLookup);
+  const { submit, isSubmitting } = usePlayerClubTeamCareerSubmit(playerLookup, playerClubTeamCareerLookup);
 
   if (!player && isLoading) {
     return <EntityLoading entity="playerClubTeamCareer" />;

@@ -5,6 +5,7 @@ import { playerNationalTeamCareerKeys } from "@/lib/react-query/keys/playerNatio
 import { playerKeys } from "@/lib/react-query/keys/playerKeys";
 import { playerTransferKeys } from "@/lib/react-query/keys/playerTransferKeys";
 import { playerShirtNumberKeys } from "@/lib/react-query/keys/playerShirtNumberKeys";
+import { PlayerNationalTeamCareerLookupResponse } from "@/types/player-national-team-career";
 
 interface UpdatePlayerNationalTeamCareerPayload {
   playerNationalTeamCareerId: string;
@@ -12,28 +13,44 @@ interface UpdatePlayerNationalTeamCareerPayload {
 }
 
 export function useUpdatePlayerNationalTeamCareer(
-  player: PlayerLookupResponse,
+  playerLookup: PlayerLookupResponse,
+  playerNationalTeamCareerLookup?: PlayerNationalTeamCareerLookupResponse,
 ) {
   return useCrudMutation<UpdatePlayerNationalTeamCareerPayload>({
     mutationFn: ({ playerNationalTeamCareerId, data }) =>
       updatePlayerNationalTeamCareer(
-        player.id,
+        playerLookup.id,
         playerNationalTeamCareerId,
         data,
       ),
 
     invalidateQueries: [
-      { queryKey: playerNationalTeamCareerKeys.lists() },
-      { queryKey: playerNationalTeamCareerKeys.details() },
-      { queryKey: playerNationalTeamCareerKeys.edits() },
+      { queryKey: playerNationalTeamCareerKeys.list(playerLookup.id) },
+      {
+        queryKey: playerNationalTeamCareerKeys.detail(
+          playerLookup.id,
+          playerNationalTeamCareerLookup
+            ? playerNationalTeamCareerLookup.id
+            : "",
+        ),
+      },
+      {
+        queryKey: playerNationalTeamCareerKeys.edit(
+          playerLookup.id,
+          playerNationalTeamCareerLookup
+            ? playerNationalTeamCareerLookup.id
+            : "",
+        ),
+      },
 
       { queryKey: playerKeys.lists() },
-      { queryKey: playerKeys.details() },
+      { queryKey: playerKeys.detail(playerLookup.id) },
+      { queryKey: playerKeys.summary(playerLookup.id) },
 
-      { queryKey: playerTransferKeys.lists() },
+      { queryKey: playerTransferKeys.playerList(playerLookup.id) },
 
-      { queryKey: playerShirtNumberKeys.clubTeams() },
-      { queryKey: playerShirtNumberKeys.nationalTeams() },
+      { queryKey: playerShirtNumberKeys.clubTeam(playerLookup.id) },
+      { queryKey: playerShirtNumberKeys.nationalTeam(playerLookup.id) },
     ],
 
     entityKey: "playerNationalTeamCareer",

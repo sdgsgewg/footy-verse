@@ -10,20 +10,23 @@ interface CreatePlayerClubTeamCareerPayload {
   data: unknown;
 }
 
-export function useCreatePlayerClubTeamCareer(player: PlayerLookupResponse) {
+export function useCreatePlayerClubTeamCareer(
+  playerLookup: PlayerLookupResponse,
+) {
   return useCrudMutation<CreatePlayerClubTeamCareerPayload>({
-    mutationFn: ({ data }) => createPlayerClubTeamCareer(player.id, data),
+    mutationFn: ({ data }) => createPlayerClubTeamCareer(playerLookup.id, data),
 
     invalidateQueries: [
-      { queryKey: playerClubTeamCareerKeys.lists() },
+      { queryKey: playerClubTeamCareerKeys.list(playerLookup.id) },
 
       { queryKey: playerKeys.lists() },
-      { queryKey: playerKeys.details() },
+      { queryKey: playerKeys.detail(playerLookup.id) },
+      { queryKey: playerKeys.summary(playerLookup.id) },
 
-      { queryKey: playerTransferKeys.playerLists() },
+      { queryKey: playerTransferKeys.playerList(playerLookup.id) },
 
-      { queryKey: playerShirtNumberKeys.clubTeams() },
-      { queryKey: playerShirtNumberKeys.nationalTeams() },
+      { queryKey: playerShirtNumberKeys.clubTeam(playerLookup.id) },
+      { queryKey: playerShirtNumberKeys.nationalTeam(playerLookup.id) },
     ],
 
     entityKey: "playerClubTeamCareer",

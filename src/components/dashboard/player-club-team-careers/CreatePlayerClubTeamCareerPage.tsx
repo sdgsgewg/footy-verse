@@ -51,11 +51,7 @@ export default function CreatePlayerClubTeamCareerPage({
 
   return (
     <TableFormLayout
-      title={getTitle(
-        "create",
-        "playerClubTeamCareer",
-        `${player.shortName}`,
-      )}
+      title={getTitle("create", "playerClubTeamCareer", `${player.shortName}`)}
       columns={1}
       tableTitle="Career History"
       table={

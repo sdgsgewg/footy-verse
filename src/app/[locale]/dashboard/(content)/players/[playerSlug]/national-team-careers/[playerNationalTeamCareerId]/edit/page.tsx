@@ -22,7 +22,7 @@ export default async function Page({
   return (
     <EditPlayerNationalTeamCareerPage
       playerLookup={playerLookup}
-      playerNationalTeamLookup={playerNationalTeamLookup}
+      playerNationalTeamCareerLookup={playerNationalTeamLookup}
     />
   );
 }

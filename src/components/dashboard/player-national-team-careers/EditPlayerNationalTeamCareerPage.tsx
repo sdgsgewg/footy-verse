@@ -19,12 +19,12 @@ import { ENTITY_CONFIG } from "@/config/entities";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
-  playerNationalTeamLookup: PlayerNationalTeamCareerLookupResponse;
+  playerNationalTeamCareerLookup: PlayerNationalTeamCareerLookupResponse;
 }
 
 export default function EditPlayerNationalTeamCareerPage({
   playerLookup,
-  playerNationalTeamLookup,
+  playerNationalTeamCareerLookup,
 }: Props) {
   const router = useRouter();
 
@@ -35,7 +35,7 @@ export default function EditPlayerNationalTeamCareerPage({
   const { playerNationalTeamCareer, isLoading, error, refetch } =
     usePlayerNationalTeamCareerEdit({
       playerId: playerLookup.id,
-      nationalTeamId: playerNationalTeamLookup.id,
+      nationalTeamId: playerNationalTeamCareerLookup.id,
     });
 
   const { playerNationalTeamCareers: playerNationalTeams } =
@@ -43,8 +43,10 @@ export default function EditPlayerNationalTeamCareerPage({
       playerId: player?.id,
     });
 
-  const { submit, isSubmitting } =
-    usePlayerNationalTeamCareerSubmit(playerLookup);
+  const { submit, isSubmitting } = usePlayerNationalTeamCareerSubmit(
+    playerLookup,
+    playerNationalTeamCareerLookup,
+  );
 
   if (!player && isLoading) {
     return <EntityLoading entity="playerNationalTeamCareer" />;

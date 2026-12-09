@@ -1,6 +1,7 @@
 import { PlayerLookupResponse } from "@/types/player";
 import {
   PlayerNationalTeamCareerCreateInput,
+  PlayerNationalTeamCareerLookupResponse,
   PlayerNationalTeamCareerUpdateInput,
 } from "@/types/player-national-team-career";
 import { useCreatePlayerNationalTeamCareer } from "./useCreatePlayerNationalTeamCareer";
@@ -16,10 +17,14 @@ type SubmitOptions = {
 };
 
 export function usePlayerNationalTeamCareerSubmit(
-  player: PlayerLookupResponse,
+  playerLookup: PlayerLookupResponse,
+  playerNationalTeamCareerLookup?: PlayerNationalTeamCareerLookupResponse,
 ) {
-  const createMutation = useCreatePlayerNationalTeamCareer(player);
-  const updateMutation = useUpdatePlayerNationalTeamCareer(player);
+  const createMutation = useCreatePlayerNationalTeamCareer(playerLookup);
+  const updateMutation = useUpdatePlayerNationalTeamCareer(
+    playerLookup,
+    playerNationalTeamCareerLookup!,
+  );
 
   const isSubmitting = createMutation.isPending || updateMutation.isPending;
   const isCreating = createMutation.isPending;
@@ -30,7 +35,7 @@ export function usePlayerNationalTeamCareerSubmit(
     payload,
     onSuccess,
   }: SubmitOptions) => {
-    if (player.id && playerNationalTeamCareerId) {
+    if (playerLookup.id && playerNationalTeamCareerId) {
       updateMutation.mutate(
         {
           playerNationalTeamCareerId,

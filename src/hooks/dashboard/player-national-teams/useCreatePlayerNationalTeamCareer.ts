@@ -11,21 +11,23 @@ interface CreatePlayerNationalTeamCareerPayload {
 }
 
 export function useCreatePlayerNationalTeamCareer(
-  player: PlayerLookupResponse,
+  playerLookup: PlayerLookupResponse,
 ) {
   return useCrudMutation<CreatePlayerNationalTeamCareerPayload>({
-    mutationFn: ({ data }) => createPlayerNationalTeamCareer(player.id, data),
+    mutationFn: ({ data }) =>
+      createPlayerNationalTeamCareer(playerLookup.id, data),
 
     invalidateQueries: [
-      { queryKey: playerNationalTeamCareerKeys.lists() },
+      { queryKey: playerNationalTeamCareerKeys.list(playerLookup.id) },
 
       { queryKey: playerKeys.lists() },
-      { queryKey: playerKeys.details() },
+      { queryKey: playerKeys.detail(playerLookup.id) },
+      { queryKey: playerKeys.summary(playerLookup.id) },
 
-      { queryKey: playerTransferKeys.lists() },
+      { queryKey: playerTransferKeys.playerList(playerLookup.id) },
 
-      { queryKey: playerShirtNumberKeys.clubTeams() },
-      { queryKey: playerShirtNumberKeys.nationalTeams() },
+      { queryKey: playerShirtNumberKeys.clubTeam(playerLookup.id) },
+      { queryKey: playerShirtNumberKeys.nationalTeam(playerLookup.id) },
     ],
 
     entityKey: "playerNationalTeamCareer",

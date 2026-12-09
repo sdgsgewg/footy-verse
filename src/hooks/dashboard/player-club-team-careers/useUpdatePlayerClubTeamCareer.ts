@@ -5,29 +5,44 @@ import { PlayerLookupResponse } from "@/types/player";
 import { playerKeys } from "@/lib/react-query/keys/playerKeys";
 import { playerTransferKeys } from "@/lib/react-query/keys/playerTransferKeys";
 import { playerShirtNumberKeys } from "@/lib/react-query/keys/playerShirtNumberKeys";
+import { PlayerClubTeamCareerLookupResponse } from "@/types/player-club-team-career";
 
 interface UpdatePlayerClubTeamCareerPayload {
   playerClubTeamCareerId: string;
   data: unknown;
 }
 
-export function useUpdatePlayerClubTeamCareer(player: PlayerLookupResponse) {
+export function useUpdatePlayerClubTeamCareer(
+  playerLookup: PlayerLookupResponse,
+  playerClubTeamCareerLookup?: PlayerClubTeamCareerLookupResponse,
+) {
   return useCrudMutation<UpdatePlayerClubTeamCareerPayload>({
     mutationFn: ({ playerClubTeamCareerId, data }) =>
-      updatePlayerClubTeamCareer(player.id, playerClubTeamCareerId, data),
+      updatePlayerClubTeamCareer(playerLookup.id, playerClubTeamCareerId, data),
 
     invalidateQueries: [
-      { queryKey: playerClubTeamCareerKeys.lists() },
-      { queryKey: playerClubTeamCareerKeys.details() },
-      { queryKey: playerClubTeamCareerKeys.edits() },
+      { queryKey: playerClubTeamCareerKeys.list(playerLookup.id) },
+      {
+        queryKey: playerClubTeamCareerKeys.detail(
+          playerLookup.id,
+          playerClubTeamCareerLookup ? playerClubTeamCareerLookup.id : "",
+        ),
+      },
+      {
+        queryKey: playerClubTeamCareerKeys.edit(
+          playerLookup.id,
+          playerClubTeamCareerLookup ? playerClubTeamCareerLookup.id : "",
+        ),
+      },
 
       { queryKey: playerKeys.lists() },
-      { queryKey: playerKeys.details() },
+      { queryKey: playerKeys.detail(playerLookup.id) },
+      { queryKey: playerKeys.summary(playerLookup.id) },
 
-      { queryKey: playerTransferKeys.playerLists() },
+      { queryKey: playerTransferKeys.playerList(playerLookup.id) },
 
-      { queryKey: playerShirtNumberKeys.clubTeams() },
-      { queryKey: playerShirtNumberKeys.nationalTeams() },
+      { queryKey: playerShirtNumberKeys.clubTeam(playerLookup.id) },
+      { queryKey: playerShirtNumberKeys.nationalTeam(playerLookup.id) },
     ],
 
     entityKey: "playerClubTeamCareer",
