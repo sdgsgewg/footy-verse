@@ -6,7 +6,6 @@ import {
   DbPlayerDetailRow,
   DbPlayerListRow,
   DbPlayerNationalTeamCareerRow,
-  ShirtNumberResponse,
 } from "@/types/player";
 import { mapClubTeamResponse } from "../club-teams/mapper";
 import { DbPlayerPositionRow } from "@/types/player-position";
@@ -87,47 +86,6 @@ export function getCurrentClubTeamCareer(
   return recentPlayerCareer.player_club_team_career;
 }
 
-function getCurrentShirtNumberFromCareer(
-  shirtNumbers: DbPlayerCareerRow["player_shirt_numbers"],
-): number | undefined {
-  if (shirtNumbers.length === 0) {
-    return undefined;
-  }
-
-  const current = shirtNumbers.find((psn) => psn.end_date === null);
-
-  if (current) {
-    return current.shirt_number;
-  }
-
-  const latest = [...shirtNumbers].sort(
-    (a, b) =>
-      new Date(b.end_date ?? b.start_date).getTime() -
-      new Date(a.end_date ?? a.start_date).getTime(),
-  )[0];
-
-  return latest?.shirt_number;
-}
-
-/**
- *
- * @param careers
- * @param currentClubTeamCareer
- * @returns
- */
-export function getCurrentClubTeamShirtNumber(
-  careers: DbPlayerCareerRow[],
-  currentClubTeamCareer: DbPlayerClubTeamCareerRow,
-): number | undefined {
-  const currentCareer = careers.find(
-    (c) => c.player_club_team_career?.id === currentClubTeamCareer.id,
-  );
-
-  if (!currentCareer) return undefined;
-
-  return getCurrentShirtNumberFromCareer(currentCareer.player_shirt_numbers);
-}
-
 /**
  *
  * @param player
@@ -162,61 +120,6 @@ export function getCurrentNationalTeamCareer(
   if (!latest || !latest.player_national_team_career) return undefined;
 
   return latest.player_national_team_career;
-}
-
-/**
- *
- * @param currentNationalTeamCareer
- * @returns number
- */
-function getCurrentNationalTeamShirtNumber(
-  careers: DbPlayerCareerRow[],
-  currentNationalTeamCareer: DbPlayerNationalTeamCareerRow,
-): number | undefined {
-  const currentCareer = careers.find(
-    (c) => c.player_national_team_career?.id === currentNationalTeamCareer.id,
-  );
-
-  if (!currentCareer) return undefined;
-
-  return getCurrentShirtNumberFromCareer(currentCareer.player_shirt_numbers);
-}
-
-/**
- *
- * @param player
- * @returns ShirtNumberResponse
- */
-export function getCurrentShirtNumber(
-  player: DbPlayerListRow | DbPlayerDetailRow,
-): ShirtNumberResponse {
-  // Club Team
-
-  const currentClubTeamCareer = getCurrentClubTeamCareer(player);
-
-  const currentClubTeamShirtNumber = currentClubTeamCareer
-    ? getCurrentClubTeamShirtNumber(
-        player.player_careers,
-        currentClubTeamCareer,
-      )
-    : null;
-
-  // National Team
-
-  const currentNationalTeamCareer = getCurrentNationalTeamCareer(player);
-
-  const careers = player.player_careers;
-
-  const currentNationalTeamShirtNumber = currentNationalTeamCareer
-    ? getCurrentNationalTeamShirtNumber(careers, currentNationalTeamCareer)
-    : null;
-
-  const data: ShirtNumberResponse = {
-    clubTeam: currentClubTeamShirtNumber ?? null,
-    nationalTeam: currentNationalTeamShirtNumber ?? null,
-  };
-
-  return data;
 }
 
 /**
