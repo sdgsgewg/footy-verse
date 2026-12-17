@@ -28,6 +28,48 @@ export type DbPlayerListQueryRow = DbPlayerListRow & {
   national_team_filter?: unknown[];
 };
 
+export interface DbPlayerListRpcRow {
+  id: string;
+
+  club_team_shirt_number: number | null;
+  national_team_shirt_number: number | null;
+
+  image_url: string | null;
+  short_name: string;
+  slug: string;
+
+  main_position_id: string;
+  main_position_name: string;
+  main_position_display_order: number;
+
+  position_category_id: string;
+  position_category_name: string;
+  position_category_display_order: number;
+
+  dob: string;
+
+  current_club_team_name: string | null;
+  current_club_team_image_url: string | null;
+
+  current_nationality_name: string;
+  current_nationality_image_url: string;
+
+  market_value: number;
+
+  total_count: number;
+}
+
+export interface DbGroupedPlayerListRpcRow extends Omit<
+  DbPlayerListRpcRow,
+  "total_count"
+> {
+  main_position_id: string;
+  main_position_display_order: number;
+  position_category_id: string;
+  position_category_name: string;
+  position_category_display_order: number;
+}
+
 // Player Detail
 
 type DbPlayerTransferRow = Pick<PlayerTransfer, "id" | "transfer_type">;
@@ -64,8 +106,8 @@ export type DbPlayerDetailRow = Player & {
 };
 
 export interface DbPlayerSummaryRpcRow {
-  shirt_number_club_team: number | null;
-  shirt_number_national_team: number | null;
+  club_team_shirt_number: number | null;
+  national_team_shirt_number: number | null;
 
   image_url: string | null;
   short_name: string;

@@ -1,4 +1,4 @@
-import { NationalityResponse } from "@/types/nationality";
+import { NationalityResponse } from "@/types/player";
 import RecordRow from "./RecordRow";
 import ImageWrapper from "@/components/shared/ImageWrapper";
 
@@ -12,8 +12,8 @@ const PlayerNationalitiesRecordData = ({
   return (
     <RecordRow label="Nationality">
       <div className="flex flex-col gap-1">
-        {nationalities.map((nation) => (
-          <div key={nation.id} className="flex flex-row items-center gap-2">
+        {nationalities.map((nation, index) => (
+          <div key={index} className="flex flex-row items-center gap-2">
             <ImageWrapper
               src={nation.imageUrl}
               alt={nation.name}

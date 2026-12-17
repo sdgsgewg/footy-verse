@@ -11,7 +11,6 @@ import { requireEntity } from "./helpers/require-entity";
 import { createSlugCandidate, slugify } from "@/lib/utils/slug";
 import {
   DbPlayerDetailRow,
-  DbPlayerListRow,
   GroupedPlayerFilter,
   GroupedPlayerListItem,
   PlayerCreateInput,
@@ -26,10 +25,10 @@ import {
   PlayerSummaryResponse,
   DbPlayerSummaryRpcRow,
   PlayerUpdateInput,
+  DbPlayerListRpcRow,
+  DbGroupedPlayerListRpcRow,
 } from "@/types/player";
 import { createPaginatedResponse } from "../pagination";
-import { DbPlayerNationalTeamCareerRow } from "@/types/player-national-team-career";
-import { DbPlayerClubTeamCareerRow } from "@/types/player-club-team-career";
 import { createEntityActivityLog } from "./activity-logs.repo";
 import { ActivityLogAction } from "@/enums/ActivityLogAction";
 import { getChangedFields } from "./helpers/get-changed-field";
@@ -58,154 +57,6 @@ const getPlayerNationalityTable = () => {
   return ENTITY_CONFIG["playerNationality"]["table"];
 };
 
-function getPlayersBaseQuery({
-  isPositionFiltered = false,
-  isNationFiltered = false,
-  isClubTeamFiltered = false,
-}: {
-  isPositionFiltered: boolean;
-  isNationFiltered: boolean;
-  isClubTeamFiltered: boolean;
-}) {
-  const positionFilterJoin = isPositionFiltered
-    ? `
-      player_positions_filter:player_positions!inner (
-        position_id
-      ),
-    `
-    : "";
-
-  const nationFilterJoin = isNationFiltered
-    ? `
-      player_nationalities_filter:player_nationalities!inner (
-        nation_id
-      ),
-    `
-    : "";
-
-  const clubTeamFilterJoin = isClubTeamFiltered
-    ? `
-      club_team_filter:player_careers!inner (
-        left_at,
-
-        player_club_team_career:player_club_team_careers!inner (
-          club_team_id
-        )
-      ),
-    `
-    : "";
-
-  return `
-    id,
-    image,
-    short_name,
-    slug,
-    dob,
-    market_value,
-
-    ${positionFilterJoin}
-
-    player_positions (
-      display_order,
-      position_id,
-
-      position:positions!player_positions_position_id_fkey (
-        id,
-        name,
-        display_order,
-
-        category:position_categories (
-          id,
-          name,
-          display_order
-        )
-      )
-    ),
-
-    ${nationFilterJoin}
-
-    player_nationalities (
-      display_order,
-      nation_id,
-
-      nationality:nationalities!player_nationalities_nationality_id_fkey (
-        id,
-        name,
-        image
-      )
-    ),
-
-    ${clubTeamFilterJoin}
-
-    player_careers (
-      id,
-      joined_at,
-      left_at,
-      career_type,
-
-      player_shirt_numbers (
-        id,
-        shirt_number,
-        start_date,
-        end_date
-      ),
-
-      player_club_team_career:player_club_team_careers (
-        id,
-        club_team_id,
-
-        club_team:club_teams!player_club_team_careers_club_team_id_fkey (
-          id,
-          squad_type,
-          age_group,
-
-          club:clubs!club_teams_club_id_fkey (
-            id,
-            short_name,
-            image
-          )
-        ),
-
-        player_contracts (
-          id,
-          salary,
-          contract_start,
-          contract_end
-        ),
-
-        player_transfer:player_transfers!player_transfers_player_club_team_career_id_fkey (
-          id,
-          transfer_type
-        )
-      ),
-
-      player_national_team_career:player_national_team_careers (
-        id,
-        national_team_id,
-
-        national_team:national_teams!player_national_team_careers_national_team_id_fkey (
-          id,
-          gender,
-          age_group,
-          team_type,
-
-          nation:nationalities!national_teams_nation_id_fkey (
-            id,
-            name,
-            image
-          )
-        )
-      )
-    )
-  `;
-}
-
-const sortColumnMap = {
-  shortName: "short_name",
-  dob: "dob",
-  marketValue: "market_value",
-} as const;
-
 /**
  *
  * @param params
@@ -216,123 +67,28 @@ export async function getPlayersRepo(
 ): Promise<PlayerListResponse> {
   const supabase = await getSupabase();
 
-  let query = supabase.from(getPlayerTable()).select(
-    getPlayersBaseQuery({
-      isPositionFiltered: !!params.positionId,
-      isNationFiltered: !!params.nationId,
-      isClubTeamFiltered: !!params.clubTeamId,
-    }),
-    {
-      count: "exact",
-    },
-  );
-
-  // Filter
-  if (params.search) {
-    query = query.ilike("short_name", `%${params.search}%`);
-  }
-
-  if (params.positionId) {
-    query = query
-      .eq("player_positions_filter.position_id", params.positionId)
-      .eq("player_positions.display_order", 1);
-  }
-
-  if (params.nationId) {
-    query = query
-      .eq("player_nationalities_filter.nation_id", params.nationId)
-      .eq("player_nationalities.display_order", 1);
-  }
-
-  if (params.clubTeamId) {
-    query = query
-      .eq(
-        "club_team_filter.player_club_team_career.club_team_id",
-        params.clubTeamId,
-      )
-      .is("club_team_filter.left_at", null);
-  }
-
-  // Sort
-
-  const sortColumn = sortColumnMap[params.sortBy];
-
-  query = query.order(sortColumn, {
-    ascending: params.sortOrder === "asc",
+  const { data, error } = await supabase.rpc("get_players", {
+    p_search: params.search || null,
+    p_nation_id: params.nationId ?? null,
+    p_club_team_id: params.clubTeamId ?? null,
+    p_position_id: params.positionId ?? null,
+    p_sort_by: params.sortBy,
+    p_sort_order: params.sortOrder,
+    p_page: params.page,
+    p_limit: params.limit,
   });
-
-  // Pagination
-
-  const from = (params.page - 1) * params.limit;
-  const to = from + params.limit - 1;
-
-  query = query.range(from, to);
-
-  // Execute
-
-  const { data, error, count } = await query.overrideTypes<DbPlayerListRow[]>();
 
   if (error) throw error;
 
+  const rows = (data ?? []) as DbPlayerListRpcRow[];
+  const count = rows[0]?.total_count ?? 0;
+
   return createPaginatedResponse({
-    items: (data ?? []).map(mapPlayerListItem),
+    items: rows.map(mapPlayerListItem),
     count,
     page: params.page,
     limit: params.limit,
   });
-}
-
-async function getPlayerIdsByClubTeam(clubTeamId: string): Promise<string[]> {
-  const supabase = await getSupabase();
-
-  const { data, error } = await supabase
-    .from("player_club_team_careers")
-    .select(
-      `
-      player_career:player_careers!player_club_team_careers_player_career_id_fkey (
-        left_at,
-        player_id
-      )
-    `,
-    )
-    .eq("club_team_id", clubTeamId)
-    .is("player_career.left_at", null)
-    .overrideTypes<DbPlayerClubTeamCareerRow[]>();
-
-  if (error) {
-    throw error;
-  }
-
-  return (data ?? [])
-    .map((item) => item.player_career?.player_id)
-    .filter((playerId): playerId is string => Boolean(playerId));
-}
-
-async function getPlayerIdsByNationalTeam(
-  nationalTeamId: string,
-): Promise<string[]> {
-  const supabase = await getSupabase();
-
-  const { data, error } = await supabase
-    .from("player_national_team_careers")
-    .select(
-      `
-      player_career:player_careers!player_national_team_careers_player_career_id_fkey (
-        player_id
-      )
-    `,
-    )
-    .eq("national_team_id", nationalTeamId)
-    .is("player_career.left_at", null)
-    .overrideTypes<DbPlayerNationalTeamCareerRow[]>();
-
-  if (error) {
-    throw error;
-  }
-
-  return (data ?? [])
-    .map((item) => item.player_career?.player_id)
-    .filter((playerId): playerId is string => Boolean(playerId));
 }
 
 /**
@@ -345,80 +101,25 @@ export async function getGroupedPlayersRepo(
 ): Promise<GroupedPlayerListItem[]> {
   const supabase = await getSupabase();
 
-  // Get player ids from selected club or national team
-
-  let playerIds: string[] | undefined;
-
-  if (params.clubTeamId) {
-    playerIds = await getPlayerIdsByClubTeam(params.clubTeamId);
-
-    if (playerIds.length === 0) {
-      return [];
-    }
-  }
-
-  if (params.nationalTeamId) {
-    playerIds = await getPlayerIdsByNationalTeam(params.nationalTeamId);
-
-    if (playerIds.length === 0) {
-      return [];
-    }
-  }
-
-  // Base Query
-
-  let query = supabase.from(getPlayerTable()).select(
-    getPlayersBaseQuery({
-      isPositionFiltered: !!params.positionId,
-      isNationFiltered: !!params.nationId,
-      isClubTeamFiltered: !!params.clubTeamId,
-    }),
-  );
-
-  // Filter
-
-  if (playerIds) {
-    query = query.in("id", playerIds);
-  }
-
-  // Search
-  if (params.search) {
-    query = query.ilike("short_name", `%${params.search}%`);
-  }
-
-  // Position
-  if (params.positionId) {
-    query = query
-      .eq("player_positions.position_id", params.positionId)
-      .eq("player_positions.display_order", 1);
-  }
-
-  // Nation
-  if (params.nationId) {
-    query = query.eq("player_nationalities.nation_id", params.nationId);
-  }
-
-  // Sort
-
-  const sortColumn = sortColumnMap[params.sortBy];
-
-  query = query.order(sortColumn, {
-    ascending: params.sortOrder === "asc",
+  const { data, error } = await supabase.rpc("get_grouped_players", {
+    p_search: params.search || null,
+    p_position_id: params.positionId ?? null,
+    p_nation_id: params.nationId ?? null,
+    p_club_team_id: params.clubTeamId ?? null,
+    p_national_team_id: params.nationalTeamId ?? null,
+    p_sort_by: params.sortBy,
+    p_sort_order: params.sortOrder,
   });
 
-  // Execute
+  if (error) throw error;
 
-  const { data, error } = await query.overrideTypes<DbPlayerListRow[]>();
+  const rows = (data ?? []) as DbGroupedPlayerListRpcRow[];
 
-  if (error) {
-    throw error;
-  }
-
-  if (!data?.length) {
+  if (rows.length === 0) {
     return [];
   }
 
-  return mapGroupedPlayers(data);
+  return mapGroupedPlayers(rows);
 }
 
 /**

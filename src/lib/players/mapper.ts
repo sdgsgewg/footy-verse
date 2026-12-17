@@ -1,18 +1,19 @@
 import {
   DbPlayerDetailRow,
-  DbPlayerListRow,
   GroupedPlayerListItem,
   PlayerDetailResponse,
   PlayerEditResponse,
   PlayerListItem,
   PlayerSummaryResponse,
   DbPlayerSummaryRpcRow,
+  DbPlayerListRpcRow,
+  DbGroupedPlayerListRpcRow,
+  ClubTeamResponse,
+  NationalityResponse,
 } from "@/types/player";
 
 import {
   getCurrentClubTeam,
-  getCurrentNationality,
-  getCurrentShirtNumber,
   getMainPosition,
   getNationalities,
   getOtherPositions,
@@ -27,33 +28,57 @@ import {
 } from "./formatter";
 import { formatDate } from "../utils/date";
 import { formatEuroValue } from "../formatters/currency";
+import { PositionResponse } from "@/types/position";
 
 /**
  *
  * @param player
  * @returns PlayerListItem
  */
-export function mapPlayerListItem(player: DbPlayerListRow): PlayerListItem {
-  const { short_name, market_value, player_positions, player_nationalities } =
-    player;
+export function mapPlayerListItem(player: DbPlayerListRpcRow): PlayerListItem {
+  const { short_name, market_value } = player;
 
-  const shirtNumber = getCurrentShirtNumber(player);
+  const mainPosition: PositionResponse = {
+    id: player.main_position_id,
+    name: player.main_position_name,
+    displayOrder: player.main_position_display_order,
+    category: {
+      id: player.position_category_id,
+      name: player.position_category_name,
+      displayOrder: player.position_category_display_order,
+    },
+  };
 
-  const mainPosition = getMainPosition(player_positions);
+  const currentClubTeam: ClubTeamResponse = {
+    imageUrl: getImageUrl(
+      "club",
+      STORAGE_BUCKETS.CLUBS,
+      player.current_club_team_image_url,
+    ),
+    name: player.current_club_team_name ?? "",
+  };
 
-  const currentNationality = getCurrentNationality(player_nationalities);
-
-  const currentClubTeam = getCurrentClubTeam(player);
+  const currentNationality: NationalityResponse = {
+    imageUrl: getImageUrl(
+      "nationality",
+      STORAGE_BUCKETS.NATIONALITIES,
+      player.current_nationality_image_url,
+    ),
+    name: player.current_nationality_name,
+  };
 
   return {
     ...player,
-    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image),
-    shirtNumber,
+    shirtNumber: {
+      clubTeam: player.club_team_shirt_number,
+      nationalTeam: player.national_team_shirt_number,
+    },
+    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image_url),
     shortName: short_name,
     dob: formatDateOfBirth(player.dob),
     mainPosition,
     currentNationality,
-    currentClubTeam: currentClubTeam ?? null,
+    currentClubTeam,
     marketValue: market_value,
   };
 }
@@ -62,35 +87,55 @@ export function mapPlayerListItem(player: DbPlayerListRow): PlayerListItem {
  * Group players by their main position category.
  */
 export function mapGroupedPlayers(
-  players: DbPlayerListRow[],
+  players: DbGroupedPlayerListRpcRow[],
 ): GroupedPlayerListItem[] {
-  const grouped = new Map<string, GroupedPlayerListItem>();
+  const grouped = new Map<
+    string,
+    {
+      category: GroupedPlayerListItem["category"];
+      players: { item: PlayerListItem; positionDisplayOrder: number }[];
+    }
+  >();
 
   for (const player of players) {
-    const playerItem = mapPlayerListItem(player);
+    const playerItem = mapPlayerListItem({
+      ...player,
+      total_count: 0,
+    });
 
-    const category = playerItem.mainPosition.category;
+    const category = {
+      id: player.position_category_id,
+      name: player.position_category_name,
+      displayOrder: player.position_category_display_order,
+    };
 
     const existing = grouped.get(category.id);
 
     if (existing) {
-      existing.players.push(playerItem);
+      existing.players.push({
+        item: playerItem,
+        positionDisplayOrder: player.main_position_display_order,
+      });
       continue;
     }
 
     grouped.set(category.id, {
       category,
-      players: [playerItem],
+      players: [
+        {
+          item: playerItem,
+          positionDisplayOrder: player.main_position_display_order,
+        },
+      ],
     });
   }
 
   return Array.from(grouped.values())
     .map((group) => ({
-      ...group,
-
-      players: [...group.players].sort(
-        (a, b) => a.mainPosition.displayOrder - b.mainPosition.displayOrder,
-      ),
+      category: group.category,
+      players: [...group.players]
+        .sort((a, b) => a.positionDisplayOrder - b.positionDisplayOrder)
+        .map((p) => p.item),
     }))
     .sort((a, b) => a.category.displayOrder - b.category.displayOrder);
 }
@@ -175,8 +220,8 @@ export function mapPlayerSummaryResponse(
 
   return {
     shirtNumber: {
-      clubTeam: player.shirt_number_club_team,
-      nationalTeam: player.shirt_number_national_team,
+      clubTeam: player.club_team_shirt_number,
+      nationalTeam: player.national_team_shirt_number,
     },
     imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image_url),
     shortName: player.short_name,

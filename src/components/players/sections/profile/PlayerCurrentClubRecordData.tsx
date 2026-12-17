@@ -1,4 +1,4 @@
-import { ClubTeamResponse } from "@/types/club-team";
+import { ClubTeamResponse } from "@/types/player";
 import RecordRow from "./RecordRow";
 import ImageWrapper from "@/components/shared/ImageWrapper";
 

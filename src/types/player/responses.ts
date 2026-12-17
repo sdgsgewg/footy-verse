@@ -1,6 +1,4 @@
 import { PaginatedResponse } from "../api";
-import { ClubTeamResponse } from "../club-team";
-import { NationalityResponse } from "../nationality";
 import { PlayerNationalityResponse } from "../player-nationality";
 import { PlayerPositionResponse } from "../player-position";
 import { PositionResponse } from "../position";
@@ -13,6 +11,16 @@ export interface ShirtNumberResponse {
   nationalTeam: number | null;
 }
 
+export interface ClubTeamResponse {
+  imageUrl: string;
+  name: string;
+}
+
+export interface NationalityResponse {
+  imageUrl: string;
+  name: string;
+}
+
 // Player List
 
 export interface PlayerListItem {
@@ -23,6 +31,7 @@ export interface PlayerListItem {
   imageUrl: string;
   shortName: string;
   slug: string;
+
   mainPosition: PositionResponse;
 
   dob: string;

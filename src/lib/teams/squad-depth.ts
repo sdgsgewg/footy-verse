@@ -32,8 +32,8 @@ export function getSquadDepth(
           .map((positionGroup) => ({
             ...positionGroup,
 
-            players: [...positionGroup.players].sort((a, b) =>
-              b.marketValue - a.marketValue,
+            players: [...positionGroup.players].sort(
+              (a, b) => b.marketValue - a.marketValue,
             ),
           }))
           .sort((a, b) => a.position.displayOrder - b.position.displayOrder),
