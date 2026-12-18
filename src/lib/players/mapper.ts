@@ -29,6 +29,7 @@ import {
 import { formatDate } from "../utils/date";
 import { formatEuroValue } from "../formatters/currency";
 import { PositionResponse } from "@/types/position";
+import { IMAGES } from "@/constants/images";
 
 /**
  *
@@ -58,7 +59,7 @@ export function mapPlayerListItem(player: DbPlayerListRpcRow): PlayerListItem {
                 STORAGE_BUCKETS.CLUBS,
                 player.current_club_team_image_url,
               )
-            : null,
+            : IMAGES.COMMON.DEFAULT_CLUB,
           name: player.current_club_team_name ?? "",
         }
       : null;

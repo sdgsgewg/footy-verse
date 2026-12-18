@@ -12,7 +12,7 @@ export interface ShirtNumberResponse {
 }
 
 export interface ClubTeamResponse {
-  imageUrl: string | null;
+  imageUrl: string;
   name: string;
 }
 
