@@ -5,12 +5,17 @@ import { Club } from "./database";
 
 // Club List
 
-export type DbClubListRow = Pick<
-  Club,
-  "id" | "image" | "short_name" | "slug"
-> & {
-  nation: NationalitySummary | null;
-};
+export interface DbClubListRpcRow {
+  id: string;
+  image: string | null;
+  short_name: string;
+  slug: string;
+
+  nationality_image: string | null;
+  nationality_name: string;
+
+  total_count: number;
+}
 
 // Club Detail
 

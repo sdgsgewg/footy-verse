@@ -7,22 +7,35 @@ import {
   ClubResponse,
   ClubWithNationalityResponse,
   DbClubDetailRow,
-  DbClubListRow,
+  DbClubListRpcRow,
   DbClubRow,
   DbClubWithNationalityRow,
 } from "@/types/club";
 import { getModifiedNation } from "./formatter";
 import { mapNationalityResponse } from "../nationalities/mapper";
+import { IMAGES } from "@/constants/images";
 
-export function mapClubListItem(club: DbClubListRow): ClubListItem {
-  const { id, image, short_name, slug, nation } = club;
+export function mapClubListItem(club: DbClubListRpcRow): ClubListItem {
+  const { id, image, short_name, slug, nationality_image, nationality_name } =
+    club;
 
   return {
     id,
-    imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, image),
+    imageUrl: image
+      ? getImageUrl("club", STORAGE_BUCKETS.CLUBS, image)
+      : IMAGES.COMMON.DEFAULT_CLUB,
     shortName: short_name,
     slug,
-    nation: getModifiedNation(nation),
+    nationality: {
+      imageUrl: nationality_image
+        ? getImageUrl(
+            "nationality",
+            STORAGE_BUCKETS.NATIONALITIES,
+            nationality_image,
+          )
+        : IMAGES.COMMON.DEFAULT_NATION,
+      name: nationality_name,
+    },
   };
 }
 

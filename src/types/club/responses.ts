@@ -11,7 +11,10 @@ export interface ClubListItem {
   shortName: string;
   slug: string;
 
-  nation: NationalityResponse | null;
+  nationality: {
+    imageUrl: string;
+    name: string;
+  };
 }
 
 export type ClubListResponse = PaginatedResponse<ClubListItem>;

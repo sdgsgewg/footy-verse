@@ -11,6 +11,6 @@
 
   "columns": {
     "name": "Nama",
-    "nation": "Negara"
+    "nationality": "Negara"
   }
 }

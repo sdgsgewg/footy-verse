@@ -11,6 +11,6 @@
 
   "columns": {
     "name": "Name",
-    "nation": "Nation"
+    "nationality": "Nation"
   }
 }

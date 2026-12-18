@@ -7,7 +7,7 @@ import {
   ClubLookupResponse,
   ClubUpdateInput,
   DbClubDetailRow,
-  DbClubListRow,
+  DbClubListRpcRow,
 } from "@/types/club";
 import { requireEntity } from "./helpers/require-entity";
 import { ENTITY_CONFIG } from "@/config/entities";
@@ -45,31 +45,6 @@ const getClubTeamTable = () => {
   return ENTITY_CONFIG["clubTeam"]["table"];
 };
 
-function getClubsBaseQuery({
-  isNationFiltered = false,
-}: {
-  isNationFiltered?: boolean;
-}) {
-  const nationJoin = isNationFiltered ? "!inner" : "";
-
-  return `
-    id,
-    image,
-    short_name,
-    slug,
-
-    nation:nationalities!clubs_nation_id_fkey${nationJoin} (
-      id,
-      name,
-      image
-    )
-  `;
-}
-
-const sortColumnMap = {
-  shortName: "short_name",
-} as const;
-
 /**
  *
  * @param params
@@ -80,45 +55,19 @@ export async function getClubsRepo(
 ): Promise<ClubListResponse> {
   const supabase = await getSupabase();
 
-  // Base Query
-  let query = supabase.from(getClubTable()).select(
-    getClubsBaseQuery({
-      isNationFiltered: !!params.nationId,
-    }),
-    {
-      count: "exact",
-    },
-  );
-
-  // Filter
-  if (params.search) {
-    query = query.ilike("short_name", `%${params.search}%`);
-  }
-
-  if (params.nationId) {
-    query = query.eq("nation.id", params.nationId);
-  }
-
-  // Sort
-
-  const sortColumn = sortColumnMap[params.sortBy];
-
-  query = query.order(sortColumn, {
-    ascending: params.sortOrder === "asc",
+  const { data, error } = await supabase.rpc("get_clubs", {
+    p_search: params.search || null,
+    p_nation_id: params.nationId ?? null,
+    p_sort_by: params.sortBy,
+    p_sort_order: params.sortOrder,
+    p_page: params.page,
+    p_limit: params.limit,
   });
 
-  // Pagination
-
-  const from = (params.page - 1) * params.limit;
-  const to = from + params.limit - 1;
-
-  query = query.range(from, to);
-
-  // Execute
-
-  const { data, error, count } = await query.overrideTypes<DbClubListRow[]>();
-
   if (error) throw error;
+
+  const rows = (data ?? []) as DbClubListRpcRow[];
+  const count = rows[0]?.total_count ?? 0;
 
   return createPaginatedResponse({
     items: (data ?? []).map(mapClubListItem),

@@ -6,18 +6,13 @@ import { isLikelyConnectionError } from "@/lib/utils/connection-error";
 import { useTranslations } from "next-intl";
 import { CrudListPage } from "@/components/templates/crud";
 import { useClubActions } from "@/hooks/dashboard/clubs";
-import { DataColumn } from "@/types/table";
-import { ClubListItem } from "@/types/club/responses";
 import { createSortHandler } from "@/lib/utils/crud";
 import { useFilterSync } from "@/hooks/filter";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import {
-  ClubImageLabel,
-  NationalityImageLabel,
-} from "@/components/shared/tables/cells";
 import { ClubFilterContent } from "@/components/clubs/filter";
 import { ClubFilter } from "@/types/club";
 import { useCrudFilterDialog } from "@/hooks/crud/useCrudFilterDialog";
+import { createClubColumns } from "@/components/dashboard/clubs/columns/club-columns";
 
 export default function ClubsManagementPage() {
   const tColumns = useTranslations("dashboard.clubs.columns");
@@ -67,35 +62,13 @@ export default function ClubsManagementPage() {
   const { handleCreate, handleView, handleEdit, handleDelete } =
     useClubActions();
 
-  const columns: DataColumn<ClubListItem>[] = [
+  const columns = createClubColumns(
     {
-      key: "shortName",
-      label: tColumns("name"),
-      className: "min-w-[300px]",
-
-      render: (club) => (
-        <ClubImageLabel imageUrl={club.imageUrl} label={club.shortName} />
-      ),
-
-      sortable: true,
+      shortName: tColumns("name"),
+      nationality: tColumns("nationality"),
     },
-
-    {
-      key: "nation",
-      label: tColumns("nation"),
-      className: "min-w-[200px]",
-
-      render: (club) =>
-        club.nation ? (
-          <NationalityImageLabel
-            imageUrl={club.nation.imageUrl}
-            label={club.nation.name}
-          />
-        ) : (
-          "-"
-        ),
-    },
-  ];
+    ["shortName", "nationality"],
+  );
 
   const handleSort = createSortHandler({
     sortBy: filters.sortBy,
