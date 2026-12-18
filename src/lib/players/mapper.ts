@@ -49,14 +49,19 @@ export function mapPlayerListItem(player: DbPlayerListRpcRow): PlayerListItem {
     },
   };
 
-  const currentClubTeam: ClubTeamResponse = {
-    imageUrl: getImageUrl(
-      "club",
-      STORAGE_BUCKETS.CLUBS,
-      player.current_club_team_image_url,
-    ),
-    name: player.current_club_team_name ?? "",
-  };
+  const currentClubTeam: ClubTeamResponse | null =
+    player.current_club_team_image_url || player.current_club_team_name
+      ? {
+          imageUrl: player.current_club_team_image_url
+            ? getImageUrl(
+                "club",
+                STORAGE_BUCKETS.CLUBS,
+                player.current_club_team_image_url,
+              )
+            : null,
+          name: player.current_club_team_name ?? "",
+        }
+      : null;
 
   const currentNationality: NationalityResponse = {
     imageUrl: getImageUrl(
@@ -77,8 +82,8 @@ export function mapPlayerListItem(player: DbPlayerListRpcRow): PlayerListItem {
     shortName: short_name,
     dob: formatDateOfBirth(player.dob),
     mainPosition,
-    currentNationality,
     currentClubTeam,
+    currentNationality,
     marketValue: market_value,
   };
 }

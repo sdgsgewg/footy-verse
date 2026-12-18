@@ -3,6 +3,7 @@ import {
   NationalityImageLabel,
   PlayerImageLabel,
 } from "@/components/shared/tables/cells";
+import { IMAGES } from "@/constants/images";
 import { formatEuroValue } from "@/lib/formatters/currency";
 import { PlayerListItem } from "@/types/player";
 import { DataColumn } from "@/types/table";
@@ -71,7 +72,9 @@ export function createPlayerColumns(
       render: (player) =>
         player.currentClubTeam ? (
           <ClubImageLabel
-            imageUrl={player.currentClubTeam.imageUrl}
+            imageUrl={
+              player.currentClubTeam.imageUrl ?? IMAGES.COMMON.DEFAULT_CLUB
+            }
             label={player.currentClubTeam.name}
           />
         ) : (
