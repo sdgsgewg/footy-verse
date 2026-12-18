@@ -1,5 +1,3 @@
-import { ClubResponse } from "../club";
-
 // API Response DTO
 
 // Club Team List
@@ -27,13 +25,15 @@ export interface ClubTeamEditResponse {
 
 export interface ClubTeamDetailResponse {
   id: string;
+  imageUrl: string | null;
   name: string;
   squadType: string;
   ageGroup: string | null;
-
-  club: ClubResponse;
-
-  squadSize: string;
+  squadSize: number;
+  averageAge: number | null;
+  foreignersAmount: number;
+  foreignersPercentage: number;
+  seniorNationalTeamPlayers: number;
   totalMarketValue: string;
 }
 

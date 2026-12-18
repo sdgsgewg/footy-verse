@@ -293,11 +293,11 @@ async function insertClubTeam(clubId: string) {
 /**
  *
  * @param club
- * @returns ClubDetailResponse
+ * @returns ClubEditResponse
  */
 export async function createClubRepo(
   club: ClubCreateInput,
-): Promise<ClubDetailResponse> {
+): Promise<ClubEditResponse> {
   const supabase = await getSupabase();
 
   const slug = await ensureClubUniqueRepo({
@@ -315,7 +315,7 @@ export async function createClubRepo(
   // Auto insert club first team
   insertClubTeam(insertedClub.id);
 
-  const result = await getClubDetailRepo(insertedClub.id);
+  const result = await getClubEditRepo(insertedClub.id);
   if (!result) {
     throw new Error("Failed to retrieve created club");
   }

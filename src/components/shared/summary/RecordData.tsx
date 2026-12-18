@@ -3,8 +3,8 @@ import Image from "next/image";
 interface Props {
   label: string;
   content: {
-    text: string | null;
     imageUrl?: string | null;
+    text: string | number | null;
   };
 }
 
@@ -19,7 +19,7 @@ const RecordData = ({ label, content }: Props) => {
         {content.imageUrl && (
           <Image
             src={content.imageUrl}
-            alt={content.text ?? "-"}
+            alt={content.text?.toString() ?? "-"}
             width={20}
             height={14}
             className="rounded-sm border"

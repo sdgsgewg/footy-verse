@@ -10,6 +10,7 @@ import {
   ClubTeamLookupResponse,
   ClubTeamUpdateInput,
   DbClubTeamDetailRow,
+  DbClubTeamDetailRpcRow,
   DbClubTeamListRow,
 } from "@/types/club-team";
 import {
@@ -141,17 +142,17 @@ export async function getClubTeamDetailRepo(
 ): Promise<ClubTeamDetailResponse | null> {
   const supabase = await getSupabase();
 
-  const { data, error } = await supabase
-    .from(getClubTeamTable())
-    .select(getClubTeamDetailBaseQuery())
-    .eq("id", id)
-    .maybeSingle()
-    .overrideTypes<DbClubTeamDetailRow>();
+  const { data, error } = await supabase.rpc("get_club_team_detail", {
+    p_club_team_id: id,
+  });
 
   if (error) throw error;
+
   if (!data) return null;
 
-  return mapClubTeamDetailResponse(data);
+    const row = data[0] as DbClubTeamDetailRpcRow;
+  
+    return mapClubTeamDetailResponse(row);
 }
 
 /**

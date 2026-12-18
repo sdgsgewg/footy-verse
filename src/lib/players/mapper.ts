@@ -190,7 +190,8 @@ export function mapPlayerDetailResponse(
 
   return {
     id: player.id,
-    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image),
+    imageUrl:
+      getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image) ?? null,
     fullName: player.full_name,
     shortName: player.short_name,
     slug: player.slug,

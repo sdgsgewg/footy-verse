@@ -2,6 +2,7 @@ import ImageWrapper from "@/components/shared/ImageWrapper";
 import EntitySummaryLayout from "@/components/shared/summary/EntitySummaryLayout";
 import MarketValueCard from "@/components/shared/summary/MarketValueCard";
 import RecordData from "@/components/shared/summary/RecordData";
+import { IMAGES } from "@/constants/images";
 import { AgeGroup } from "@/enums/AgeGroup";
 import { SquadType } from "@/enums/SquadType";
 import { getSquadTypeLabel } from "@/lib/clubs/labels";
@@ -17,15 +18,25 @@ const ClubTeamSummary = ({ summary }: Props) => {
   const t = useTranslations();
   const tCommon = useTranslations("common");
 
-  const { name, squadType, ageGroup, club, squadSize, totalMarketValue } =
-    summary;
+  const {
+    imageUrl,
+    name,
+    squadType,
+    ageGroup,
+    squadSize,
+    averageAge,
+    foreignersAmount,
+    foreignersPercentage,
+    seniorNationalTeamPlayers,
+    totalMarketValue,
+  } = summary;
 
   return (
     <EntitySummaryLayout
       title={<h1 className="text-4xl font-bold">{name}</h1>}
       image={
         <ImageWrapper
-          src={club.imageUrl}
+          src={imageUrl ?? IMAGES.COMMON.DEFAULT_CLUB}
           alt={name}
           clickable
           hoverOverlay
@@ -58,13 +69,34 @@ const ClubTeamSummary = ({ summary }: Props) => {
               text: squadSize,
             }}
           />
+
+          <RecordData
+            label={tCommon("labels.averageAge")}
+            content={{
+              text: averageAge,
+            }}
+          />
+
+          <RecordData
+            label={tCommon("labels.foreigners")}
+            content={{
+              text: `${foreignersAmount} (${foreignersPercentage}%)`,
+            }}
+          />
+
+          <RecordData
+            label={tCommon("labels.nationalTeamPlayers")}
+            content={{
+              text: seniorNationalTeamPlayers.toString(),
+            }}
+          />
         </div>
       }
       side={<></>}
       footer={
         <MarketValueCard
           value={totalMarketValue}
-          subtitle={`Total ${tCommon("labels.marketValue")}`}
+          subtitle={`${tCommon("labels.totalMarketValue")}`}
         />
       }
     />

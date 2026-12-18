@@ -4,13 +4,13 @@ import {
   ClubTeamListItem,
   ClubTeamResponse,
   DbClubTeamDetailRow,
+  DbClubTeamDetailRpcRow,
   DbClubTeamListRow,
   DbClubTeamRow,
 } from "@/types/club-team";
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
 import { formatClubName } from "./formatter";
-import { mapClubResponse } from "../clubs/mapper";
 import { formatEuroValue } from "../formatters/currency";
 import { CompetitionSeasonWinnerResponse } from "@/types/competition-season";
 
@@ -42,36 +42,34 @@ export function mapClubTeamEditResponse(
 }
 
 export function mapClubTeamDetailResponse(
-  clubTeam: DbClubTeamDetailRow,
+  clubTeam: DbClubTeamDetailRpcRow,
 ): ClubTeamDetailResponse {
-  const { id, squad_type, age_group, club, player_club_team_careers } =
-    clubTeam;
-
-  // Get players that still play here currently
-  const filteredPlayerClubTeamCareers = player_club_team_careers.filter(
-    (pctc) => pctc.player_career.left_at === null,
-  );
-
-  const squadSize = filteredPlayerClubTeamCareers.length;
-
-  const marketValues = filteredPlayerClubTeamCareers.map(
-    (pcc) => pcc.player_career.player.market_value,
-  );
-
-  const totalMarketValue = marketValues.reduce((acc, curr) => {
-    return acc + curr;
-  }, 0);
+  const {
+    id,
+    image_url,
+    name,
+    squad_type,
+    age_group,
+    squad_size,
+    average_age,
+    foreigners_amount,
+    foreigners_percentage,
+    senior_national_team_players,
+    total_market_value,
+  } = clubTeam;
 
   return {
     id,
-    name: formatClubName(clubTeam),
+    imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, image_url),
+    name,
     squadType: squad_type,
     ageGroup: age_group ?? null,
-
-    club: mapClubResponse(club),
-
-    squadSize: String(squadSize),
-    totalMarketValue: formatEuroValue(totalMarketValue),
+    squadSize: squad_size,
+    averageAge: average_age ?? null,
+    foreignersAmount: foreigners_amount,
+    foreignersPercentage: foreigners_percentage,
+    seniorNationalTeamPlayers: senior_national_team_players,
+    totalMarketValue: formatEuroValue(total_market_value),
   };
 }
 
