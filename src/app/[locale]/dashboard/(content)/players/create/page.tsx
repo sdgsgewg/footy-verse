@@ -4,15 +4,17 @@ import PlayerForm from "@/components/forms/players/PlayerForm";
 import { usePlayerSubmit } from "@/hooks/dashboard/players";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useRouter } from "@/navigation";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud/useNavigateBackAfterSubmit";
 import { ROUTES } from "@/constants/routes";
 
 export default function CreatePlayerPage() {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { submit, isSubmitting } = usePlayerSubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE,
+  );
 
   return (
     <FormPageLayout
@@ -22,12 +24,11 @@ export default function CreatePlayerPage() {
         <PlayerForm
           mode="create"
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               payload,
-              onSuccess: () => {
-                router.push(ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE);
-              },
+              onSuccess: navigateBack,
             })
           }
         />

@@ -34,11 +34,18 @@ interface Props {
   player?: PlayerEditResponse;
 
   loading?: boolean;
+  disableGuard?: boolean;
 
   onSubmit: (payload: FormData) => void;
 }
 
-const PlayerForm = ({ mode, player, loading = false, onSubmit }: Props) => {
+const PlayerForm = ({
+  mode,
+  player,
+  loading = false,
+  disableGuard = false,
+  onSubmit,
+}: Props) => {
   const t = useTranslations("dashboard.players");
 
   const tPrefFoot = useTranslations(
@@ -67,7 +74,7 @@ const PlayerForm = ({ mode, player, loading = false, onSubmit }: Props) => {
   };
 
   return (
-    <FormWrapper isDirty={isDirty}>
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
       {/* <form
         onSubmit={(event) => {
           event.preventDefault();

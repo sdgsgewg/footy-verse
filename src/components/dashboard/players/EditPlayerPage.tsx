@@ -7,8 +7,9 @@ import ErrorState from "@/components/feedback/ErrorState";
 import PlayerForm from "@/components/forms/players/PlayerForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useRouter } from "@/navigation";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud/useNavigateBackAfterSubmit";
 import { ROUTES } from "@/constants/routes";
+import { useRouter } from "@/navigation";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -23,6 +24,10 @@ export default function EditPlayerPage({ playerLookup, redirectTo }: Props) {
   const { player, isLoading, error, refetch } = usePlayerEdit(playerLookup.id);
 
   const { submit, isSubmitting } = usePlayerSubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE,
+  );
 
   // Initial request is still loading and no cached player data is available yet.
   if (!player && isLoading) {
@@ -48,14 +53,17 @@ export default function EditPlayerPage({ playerLookup, redirectTo }: Props) {
           mode="edit"
           player={player}
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               id: player.id,
               payload,
               onSuccess: () => {
-                router.push(
-                  redirectTo ?? ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE,
-                );
+                if (redirectTo) {
+                  router.push(redirectTo);
+                } else {
+                  navigateBack();
+                }
               },
             })
           }

@@ -27,25 +27,35 @@ interface Props {
  */
 const UnsavedChangesGuard = ({ when }: Props) => {
   const t = useTranslations("common.unsavedChanges");
+
   const [isOpen, setIsOpen] = useState(false);
+
+  // Stores the navigation action to perform if the user confirms leaving.
   const [pendingNavigation, setPendingNavigation] =
     useState<PendingNavigation>(null);
+
+  // Keeps the latest "when" value accessible to event listeners without re-registering them.
   const whenRef = useRef(when);
+
+  // Tracks whether a history entry has been added to intercept browser Back.
   const hasHistoryGuardRef = useRef(false);
+
+  // Allows browser Back to proceed after the user confirms leaving.
   const allowHistoryNavigationRef = useRef(false);
 
+  // Updates the ref whenever the form's dirty state changes.
   useEffect(() => {
     whenRef.current = when;
   }, [when]);
 
+  // Registers navigation guards while the form has unsaved changes.
   useEffect(() => {
     if (!when) {
       hasHistoryGuardRef.current = false;
       return;
     }
 
-    // Add a same-URL history entry. Pressing Back lands on the original entry,
-    // so we can ask before the browser reaches the previous page.
+    // Adds a same-URL history entry so browser Back can be intercepted.
     if (!hasHistoryGuardRef.current) {
       window.history.pushState(
         { ...window.history.state, unsavedChangesGuard: true },
@@ -55,11 +65,13 @@ const UnsavedChangesGuard = ({ when }: Props) => {
       hasHistoryGuardRef.current = true;
     }
 
+    // Saves the requested navigation and opens the confirmation dialog.
     const requestNavigation = (nextNavigation: PendingNavigation) => {
       setPendingNavigation(nextNavigation);
       setIsOpen(true);
     };
 
+    // Intercepts normal link clicks and asks for confirmation before leaving.
     const handleDocumentClick = (event: MouseEvent) => {
       if (
         !whenRef.current ||
@@ -76,6 +88,7 @@ const UnsavedChangesGuard = ({ when }: Props) => {
 
       const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
 
+      // Ignores links that should keep their normal browser behavior.
       if (
         !anchor ||
         anchor.target ||
@@ -87,15 +100,19 @@ const UnsavedChangesGuard = ({ when }: Props) => {
 
       const destination = new URL(anchor.href, window.location.href);
 
+      // Allows navigation to the current URL without showing a warning.
       if (destination.href === window.location.href) {
         return;
       }
 
       event.preventDefault();
       event.stopPropagation();
+
+      // Pauses navigation until the user makes a decision.
       requestNavigation({ type: "href", href: destination.href });
     };
 
+    // Intercepts browser Back and asks for confirmation before navigating.
     const handlePopState = () => {
       if (allowHistoryNavigationRef.current || !whenRef.current) {
         return;
@@ -104,6 +121,7 @@ const UnsavedChangesGuard = ({ when }: Props) => {
       requestNavigation({ type: "history" });
     };
 
+    // Shows the browser's native warning when closing or refreshing the page.
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
       if (!whenRef.current) {
         return;
@@ -113,10 +131,12 @@ const UnsavedChangesGuard = ({ when }: Props) => {
       event.returnValue = "";
     };
 
+    // Registers listeners for link clicks, browser Back, and page unload.
     document.addEventListener("click", handleDocumentClick, true);
     window.addEventListener("popstate", handlePopState);
     window.addEventListener("beforeunload", handleBeforeUnload);
 
+    // Removes listeners when the guard is disabled or the component unmounts.
     return () => {
       document.removeEventListener("click", handleDocumentClick, true);
       window.removeEventListener("popstate", handlePopState);
@@ -124,7 +144,9 @@ const UnsavedChangesGuard = ({ when }: Props) => {
     };
   }, [when]);
 
+  // Closes the dialog and keeps the user on the current page.
   const stayOnPage = () => {
+    // Restores the guard entry so browser Back can be intercepted again.
     if (pendingNavigation?.type === "history") {
       window.history.pushState(
         { ...window.history.state, unsavedChangesGuard: true },
@@ -137,20 +159,23 @@ const UnsavedChangesGuard = ({ when }: Props) => {
     setPendingNavigation(null);
   };
 
+  // Closes the dialog and proceeds with the user's requested navigation.
   const leavePage = () => {
     const navigation = pendingNavigation;
 
-    // Disable guard checks since the user has explicitly confirmed they want to leave
+    // Disables guard checks since the user has confirmed they want to leave.
     whenRef.current = false;
 
     setIsOpen(false);
     setPendingNavigation(null);
 
+    // Navigates to the requested URL.
     if (navigation?.type === "href") {
       window.location.assign(navigation.href);
       return;
     }
 
+    // Allows browser Back to proceed without showing the dialog again.
     if (navigation?.type === "history") {
       allowHistoryNavigationRef.current = true;
       window.history.back();

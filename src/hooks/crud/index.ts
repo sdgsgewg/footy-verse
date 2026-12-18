@@ -3,6 +3,7 @@ export * from "./useCrudFilterDialog";
 
 export * from "./useCrudFormState";
 export * from "./useCrudFormTranslations";
+export * from "./useNavigateBackAfterSubmit";
 
 export * from "./useImageField";
 

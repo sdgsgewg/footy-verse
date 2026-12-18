@@ -1,5 +1,4 @@
 import EditPlayerPage from "@/components/dashboard/players/EditPlayerPage";
-import { ROUTES } from "@/constants/routes";
 import { getPlayerLookupService } from "@/lib/services/players.service";
 import { notFound } from "next/navigation";
 
@@ -24,10 +23,5 @@ export default async function Page({ params, searchParams }: Props) {
     return notFound();
   }
 
-  return (
-    <EditPlayerPage
-      playerLookup={playerLookup}
-      redirectTo={returnTo ?? ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}
-    />
-  );
+  return <EditPlayerPage playerLookup={playerLookup} redirectTo={returnTo} />;
 }

@@ -1,6 +1,5 @@
 import ImageWrapper from "@/components/shared/ImageWrapper";
 import { Card, CardContent } from "@/components/ui/card";
-import { IMAGES } from "@/constants/images";
 import { TeamType } from "@/enums/TeamType";
 import { PlayerListItem } from "@/types/player";
 import Image from "next/image";
