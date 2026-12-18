@@ -3,16 +3,18 @@
 import ClubForm from "@/components/forms/clubs/ClubForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { ROUTES } from "@/constants/routes";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { useClubSubmit } from "@/hooks/dashboard/clubs";
-import { useRouter } from "@/navigation";
 
 export default function CreateClubPage() {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { submit, isSubmitting } = useClubSubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ROUTES.DASHBOARD.CONTENT.CLUBS.BASE,
+  );
 
   return (
     <FormPageLayout
@@ -22,12 +24,11 @@ export default function CreateClubPage() {
         <ClubForm
           mode="create"
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               payload,
-              onSuccess: () => {
-                router.push(ROUTES.DASHBOARD.CONTENT.CLUBS.BASE);
-              },
+              onSuccess: navigateBack,
             })
           }
         />

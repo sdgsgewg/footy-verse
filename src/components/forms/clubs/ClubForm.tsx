@@ -16,11 +16,18 @@ interface Props {
   club?: ClubEditResponse;
 
   loading?: boolean;
+  disableGuard?: boolean;
 
   onSubmit: (payload: FormData) => void;
 }
 
-const ClubForm = ({ mode, club, loading = false, onSubmit }: Props) => {
+const ClubForm = ({
+  mode,
+  club,
+  loading = false,
+  disableGuard = false,
+  onSubmit,
+}: Props) => {
   const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
     useCrudFormTranslations("club");
 
@@ -95,7 +102,7 @@ const ClubForm = ({ mode, club, loading = false, onSubmit }: Props) => {
   };
 
   return (
-    <FormWrapper isDirty={isDirty}>
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
       <form
         onSubmit={(e) => {
           e.preventDefault();

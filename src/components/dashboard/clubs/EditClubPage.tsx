@@ -7,21 +7,23 @@ import { useClubEdit, useClubSubmit } from "@/hooks/dashboard/clubs";
 import { ClubLookupResponse } from "@/types/club";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useRouter } from "@/navigation";
 import { ROUTES } from "@/constants/routes";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 
 interface Props {
   clubLookup: ClubLookupResponse;
 }
 
 const EditClubPage = ({ clubLookup }: Props) => {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { club, isLoading, error, refetch } = useClubEdit(clubLookup.id);
 
   const { submit, isSubmitting } = useClubSubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ROUTES.DASHBOARD.CONTENT.CLUBS.BASE,
+  );
 
   // Initial request is still loading and no cached club data is available yet.
   if (!club && isLoading) {
@@ -47,13 +49,12 @@ const EditClubPage = ({ clubLookup }: Props) => {
           mode="edit"
           club={club}
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               id: club.id,
               payload,
-              onSuccess: () => {
-                router.push(ROUTES.DASHBOARD.CONTENT.CLUBS.BASE);
-              },
+              onSuccess: navigateBack,
             })
           }
         />
