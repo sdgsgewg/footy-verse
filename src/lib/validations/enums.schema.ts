@@ -13,7 +13,7 @@ import { ActivityLogAction } from "@/enums/ActivityLogAction";
 
 // Shared
 
-export const genderSchema = z.enum([Gender.MEN, Gender.WOMEN]);
+export const genderSchema = z.enum(Gender);
 
 // Club
 
@@ -21,12 +21,7 @@ export const clubSortBySchema = z.enum(["shortName"]);
 
 // Club Team
 
-export const squadTypeSchema = z.enum([
-  SquadType.FIRST_TEAM,
-  SquadType.B_TEAM,
-  SquadType.RESERVE,
-  SquadType.ACADEMY,
-]);
+export const squadTypeSchema = z.enum(SquadType);
 
 // Nationality
 
@@ -34,22 +29,9 @@ export const nationalitySortBySchema = z.enum(["name", "fifaCode"]);
 
 // Both Club and National Team
 
-export const nationalTeamTypeSchema = z.enum([
-  NationalTeamType.STANDARD,
-  NationalTeamType.OLYMPIC,
-]);
+export const nationalTeamTypeSchema = z.enum(NationalTeamType);
 
-export const ageGroupSchema = z.enum([
-  AgeGroup.SENIOR,
-  AgeGroup.U23,
-  AgeGroup.U21,
-  AgeGroup.U20,
-  AgeGroup.U19,
-  AgeGroup.U18,
-  AgeGroup.U17,
-  AgeGroup.U16,
-  AgeGroup.YOUTH,
-]);
+export const ageGroupSchema = z.enum(AgeGroup);
 
 // Position Related
 
@@ -69,10 +51,7 @@ export const prefFootSchema = z.enum(PreferredFoot);
 
 // Player Career
 
-export const careerTypeSchema = z.enum([
-  CareerType.CLUB,
-  CareerType.NATIONAL_TEAM,
-]);
+export const careerTypeSchema = z.enum(CareerType);
 
 // Player Shirt Number
 
@@ -80,15 +59,7 @@ export const playerShirtNumberSortBySchema = z.enum(["start_date", "end_date"]);
 
 // Player Club Career
 
-export const transferTypeSchema = z.enum([
-  TransferType.TRANSFER,
-  TransferType.LOAN,
-  TransferType.LOAN_RETURN,
-  TransferType.FREE,
-  TransferType.RELEASED,
-  TransferType.YOUTH_PROMOTION,
-  TransferType.RETIRED,
-]);
+export const transferTypeSchema = z.enum(TransferType);
 
 // Player Transfer
 
@@ -129,10 +100,7 @@ export const competitionScopeSortBySchema = z.enum(["name", "created_at"]);
 
 // Competition
 
-export const participantTypeSchema = z.enum([
-  ParticipantType.CLUB,
-  ParticipantType.NATIONAL_TEAM,
-]);
+export const participantTypeSchema = z.enum(ParticipantType);
 
 export const competitionSortBySchema = z.enum(["name", "created_at"]);
 
@@ -140,19 +108,13 @@ export const competitionSeasonSortBySchema = z.enum(["name", "created_at"]);
 
 // Competition Squad Player
 
-export const competitionSquadPlayerStatusSchema = z.enum([
-  CompetitionSquadPlayerStatus.REGISTERED,
-  CompetitionSquadPlayerStatus.WITHDRAWN,
-  CompetitionSquadPlayerStatus.REPLACED,
-]);
+export const competitionSquadPlayerStatusSchema = z.enum(
+  CompetitionSquadPlayerStatus,
+);
 
 // Activity Log
 
-export const activityLogActionSchema = z.enum([
-  ActivityLogAction.CREATE,
-  ActivityLogAction.UPDATE,
-  ActivityLogAction.DELETE,
-]);
+export const activityLogActionSchema = z.enum(ActivityLogAction);
 
 export const activityLogSortBySchema = z.enum(["created_at"]);
 

@@ -21,5 +21,7 @@ export const getSquadTypeLabel = (type: SquadType, t: Translate): string => {
       return t("dashboard.clubTeams.form.options.squadType.reserve");
     case SquadType.ACADEMY:
       return t("dashboard.clubTeams.form.options.squadType.academy");
+    case SquadType.YOUTH:
+      return t("dashboard.clubTeams.form.options.squadType.youth");
   }
 };
