@@ -17,6 +17,9 @@ export function formatClubName(
     case SquadType.B_TEAM:
       return `${club.short_name} B`;
     case SquadType.ACADEMY:
+      if (age_group === "YOUTH") {
+        return `${club.short_name} Youth`;
+      }
       return `${club.short_name} ${age_group}`;
     case SquadType.RESERVE:
       return `${club.short_name} Reserve`;

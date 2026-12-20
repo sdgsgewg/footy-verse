@@ -3,7 +3,6 @@ export enum SquadType {
   B_TEAM = "B_TEAM",
   RESERVE = "RESERVE",
   ACADEMY = "ACADEMY",
-  YOUTH = "YOUTH",
 }
 
 export const SquadTypeLabels: Record<SquadType, string> = {
@@ -11,5 +10,4 @@ export const SquadTypeLabels: Record<SquadType, string> = {
   [SquadType.B_TEAM]: "B Team",
   [SquadType.RESERVE]: "Reserve Team",
   [SquadType.ACADEMY]: "Academy Team",
-  [SquadType.YOUTH]: "Youth Team",
 };
