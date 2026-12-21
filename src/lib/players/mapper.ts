@@ -140,7 +140,11 @@ export function mapGroupedPlayers(
     .map((group) => ({
       category: group.category,
       players: [...group.players]
-        .sort((a, b) => a.positionDisplayOrder - b.positionDisplayOrder)
+        .sort(
+          (a, b) =>
+            a.positionDisplayOrder - b.positionDisplayOrder ||
+            b.item.marketValue - a.item.marketValue,
+        )
         .map((p) => p.item),
     }))
     .sort((a, b) => a.category.displayOrder - b.category.displayOrder);
