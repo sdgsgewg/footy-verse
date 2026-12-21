@@ -5,7 +5,6 @@ import { playerShirtNumberSortBySchema, sortOrderSchema } from "./enums.schema";
 
 export const playerShirtNumberMutationSchema = z
   .object({
-    player_career_id: idSchema.optional(),
     shirt_number: z.number().positive().min(1).max(99).nullable(),
     start_date: z.string().min(1),
     end_date: nullableDate.optional(),
@@ -15,12 +14,9 @@ export const playerShirtNumberMutationSchema = z
     path: ["start_date"],
   });
 
-export const createPlayerShirtNumberSchema = playerShirtNumberMutationSchema;
-
-export const updatePlayerShirtNumberSchema = playerShirtNumberMutationSchema;
-
 export const playerShirtNumberSchema = playerShirtNumberMutationSchema.extend({
   id: idSchema,
+  player_career_id: idSchema,
   created_at: z.string(),
   updated_at: z.string().nullable(),
 });

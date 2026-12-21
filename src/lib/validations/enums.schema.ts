@@ -49,6 +49,10 @@ export const playerSortBySchema = z.enum(["shortName", "dob", "marketValue"]);
 
 export const prefFootSchema = z.enum(PreferredFoot);
 
+// Player Market Value
+
+export const playerMarketValueSortBySchema = z.enum(["date", "market_value"]);
+
 // Player Career
 
 export const careerTypeSchema = z.enum(CareerType);

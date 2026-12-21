@@ -12,6 +12,10 @@
       "title": "Edit {entity} {entityName}",
       "subtitle": "Edit {entity}"
     },
+    "upsert": {
+      "title": "Modifikasi {entity} {entityName}",
+      "subtitle": "Modifikasi {entity}"
+    },
     "reorder": {
       "title": "Urutkan {entity}",
       "subtitle": "Urutkan {entity}"
@@ -22,6 +26,7 @@
     "success": {
       "create": "Berhasil menambahkan {entity}",
       "update": "Berhasil memperbarui {entity}",
+      "upsert": "Berhasil memodifikasi {entity}",
       "reorder": "Berhasil mengurutkan {entity}",
       "delete": "Berhasil menghapus {entity}"
     },
@@ -141,6 +146,7 @@
     "view": "Lihat",
     "update": "Perbarui",
     "edit": "Edit",
+    "upsert": "Modifikasi",
     "filter": "Filter",
     "remove": "Hapus",
     "clear": "Hapus",

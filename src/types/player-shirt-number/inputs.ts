@@ -1,7 +1,4 @@
-import {
-  createPlayerShirtNumberSchema,
-  playerShirtNumbersQuerySchema,
-} from "@/lib/validations/player-shirt-numbers.schema";
+import { playerShirtNumbersQuerySchema } from "@/lib/validations/player-shirt-numbers.schema";
 import z from "zod";
 
 /**
@@ -16,8 +13,4 @@ export type PlayerShirtNumberQuery = Partial<
  */
 export type PlayerShirtNumberFilter = z.infer<
   typeof playerShirtNumbersQuerySchema
->;
-
-export type PlayerShirtNumberCreateInput = z.infer<
-  typeof createPlayerShirtNumberSchema
 >;

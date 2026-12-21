@@ -44,7 +44,13 @@ export interface CrudListPageFormProps {
 
 // Mutation
 
-export type CrudAction = "create" | "edit" | "update" | "reorder" | "delete";
+export type CrudAction =
+  | "create"
+  | "edit"
+  | "update"
+  | "upsert"
+  | "reorder"
+  | "delete";
 
 export interface CrudMutationError {
   error: unknown;

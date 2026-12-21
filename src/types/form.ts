@@ -1,6 +1,6 @@
 import z from "zod";
 
-export type FormMode = "create" | "edit";
+export type FormMode = "create" | "edit" | "upsert";
 
 export type FormSize = "small" | "medium" | "large";
 

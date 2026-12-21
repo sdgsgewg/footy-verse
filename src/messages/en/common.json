@@ -12,6 +12,10 @@
       "title": "Edit {entity} {entityName}",
       "subtitle": "Edit {entity}"
     },
+    "upsert": {
+      "title": "Modify {entity} {entityName}",
+      "subtitle": "Modify {entity}"
+    },
     "reorder": {
       "title": "Reorder {entity}",
       "subtitle": "Reorder {entity}"
@@ -22,6 +26,7 @@
     "success": {
       "create": "Successfully created {entity}",
       "update": "Successfully updated {entity}",
+      "upsert": "Successfully modified {entity}",
       "reorder": "Successfully reordered {entity}",
       "delete": "Successfully deleted {entity}"
     },
@@ -141,6 +146,8 @@
     "view": "View",
     "update": "Update",
     "edit": "Edit",
+    "upsert": "Modify",
+    "save": "Save",
     "filter": "Filter",
     "remove": "Remove",
     "clear": "Clear",
@@ -157,6 +164,7 @@
   "states": {
     "creating": "Creating...",
     "updating": "Updating...",
+    "saving": "Saving...",
 
     "loadOlderData": "Load Older Data...",
     "loading": "Loading...",

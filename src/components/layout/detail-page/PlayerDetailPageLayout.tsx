@@ -9,6 +9,7 @@ import PlayerSummary from "@/components/players/summary/PlayerSummary";
 import PlayerData from "@/components/players/sections/PlayerData";
 import PlayerTransfer from "@/components/players/sections/PlayerTransfer";
 import PlayerShirtNumber from "@/components/players/sections/PlayerShirtNumber";
+import PlayerMarketValueHistory from "@/components/players/sections/PlayerMarketValueHistory";
 
 interface Props {
   title: string;
@@ -31,6 +32,9 @@ const PlayerDetailPageLayout = ({
     <>
       {/* Profile + Position */}
       <PlayerData player={player} />
+
+      {/* Player Market Value History */}
+      <PlayerMarketValueHistory playerLookup={playerLookup} />
 
       {/* Player Club and National Team Career */}
       <PlayerCareerHistory playerLookup={playerLookup} />

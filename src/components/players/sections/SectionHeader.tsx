@@ -1,14 +1,15 @@
 import React from "react";
 import { Button } from "../../ui/button";
 import { useTranslations } from "next-intl";
-import { Plus } from "lucide-react";
+import { Edit, Plus } from "lucide-react";
 
 interface Props {
   title: string;
   onAdd?: () => void;
+  onUpsert?: () => void;
 }
 
-const SectionHeader = ({ title, onAdd }: Props) => {
+const SectionHeader = ({ title, onAdd, onUpsert }: Props) => {
   const tCommonActions = useTranslations("common.actions");
 
   return (
@@ -25,6 +26,17 @@ const SectionHeader = ({ title, onAdd }: Props) => {
         >
           <Plus />
           {tCommonActions("add")}
+        </Button>
+      )}
+      {onUpsert && (
+        <Button
+          variant="default"
+          size="sm"
+          onClick={onUpsert}
+          className="flex items-center gap-1"
+        >
+          <Edit />
+          {tCommonActions("upsert")}
         </Button>
       )}
     </div>

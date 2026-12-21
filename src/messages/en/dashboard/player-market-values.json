@@ -1,0 +1,29 @@
+{
+  "form": {
+    "title": "Market Value History",
+    "noData": "No market value history added.",
+    "instruction": "Please add at least one market value.",
+    "addInstruction": "Complete all fields in the current record before adding another market value.",
+
+    "labels": {
+      "date": "Date",
+      "marketValue": "Market Value (Euro)"
+    },
+
+    "placeholders": {
+      "date": "Select Date",
+      "marketValue": "Input Market Value"
+    }
+  },
+
+  "table": {
+    "title": "Market Value History",
+
+    "columns": {
+      "date": "Date",
+      "marketValue": "Market Value",
+      "club": "Club",
+      "age": "Age"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 {
   "player": "Player",
+  "playerMarketValue": "Player Market Value",
   "playerPosition": "Player Position",
   "playerNationality": "Player Nationality",
   "playerCareer": "Player Career",

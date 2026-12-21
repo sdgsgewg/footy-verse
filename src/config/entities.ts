@@ -80,6 +80,12 @@ export const ENTITY_CONFIG = {
     activityType: "PLAYER",
   },
 
+  playerMarketValue: {
+    table: "player_market_values",
+    label: "Player Market Value",
+    activityType: "PLAYER_MARKET_VALUE",
+  },
+
   playerPosition: {
     table: "player_positions",
     label: "Player Position",

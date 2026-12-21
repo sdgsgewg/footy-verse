@@ -4,7 +4,6 @@ import {
   DbPlayerNationalTeamShirtNumberListRow,
   PlayerClubTeamShirtNumberListItem,
   PlayerNationalTeamShirtNumberListItem,
-  PlayerShirtNumberCreateInput,
   PlayerShirtNumberFilter,
 } from "@/types/player-shirt-number";
 import { createClient } from "@/utils/supabase/server";
@@ -134,45 +133,4 @@ export async function getPlayerNationalTeamShirtNumbersRepo(
   if (!data || data.length === 0) return [];
 
   return data.map(mapPlayerNationalTeamShirtNumberListItem);
-}
-
-/**
- *
- * @param playerCareerId
- * @param playerShirtNumbers
- */
-export async function createPlayerShirtNumbersRepo(
-  playerCareerId: string,
-  playerShirtNumbers: PlayerShirtNumberCreateInput[],
-) {
-  const supabase = await getSupabase();
-
-  const playerShirtNumberInserts: PlayerShirtNumberCreateInput[] =
-    playerShirtNumbers.map((psn) => ({
-      player_career_id: playerCareerId,
-      shirt_number: psn.shirt_number,
-      start_date: psn.start_date,
-      end_date: psn.end_date,
-    }));
-
-  const { error: playerShirtNumberError } = await supabase
-    .from(getTable())
-    .insert(playerShirtNumberInserts);
-  if (playerShirtNumberError) throw playerShirtNumberError;
-}
-
-/**
- *
- * @param playerCareerId
- * @param playerShirtNumbers
- */
-export async function deletePlayerShirtNumberRepo(playerCareerId: string) {
-  const supabase = await getSupabase();
-
-  const { error: deleteShirtNumberError } = await supabase
-    .from(getTable())
-    .delete()
-    .eq("player_career_id", playerCareerId);
-
-  if (deleteShirtNumberError) throw deleteShirtNumberError;
 }

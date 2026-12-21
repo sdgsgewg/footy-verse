@@ -1,0 +1,29 @@
+{
+  "form": {
+    "title": "Riwayat Nilai Pasar",
+    "noData": "Belum ada riwayat nilai pasar yang ditambahkan.",
+    "instruction": "Mohon tambahkan minimal satu nilai pasar.",
+    "addInstruction": "Lengkapi semua kolom dalam catatan saat ini sebelum menambahkan nilai pasar lainnya.",
+
+    "labels": {
+      "date": "Tanggal",
+      "marketValue": "Nilai Pasar (Euro)"
+    },
+
+    "placeholders": {
+      "date": "Pilih Tanggal",
+      "marketValue": "Masukkan Nilai Pasar"
+    }
+  },
+
+  "table": {
+    "title": "Riwayat Nilai Pasar",
+
+    "columns": {
+      "date": "Tanggal",
+      "marketValue": "Nilai Pasar",
+      "club": "Klub",
+      "age": "Umur"
+    }
+  }
+}

@@ -31,6 +31,10 @@ async function getMessages(locale: string) {
     players: (await import(`./messages/${locale}/dashboard/players.json`))
       .default,
 
+    playerMarketValues: (
+      await import(`./messages/${locale}/dashboard/player-market-values.json`)
+    ).default,
+
     playerCareers: (
       await import(`./messages/${locale}/dashboard/player-careers.json`)
     ).default,

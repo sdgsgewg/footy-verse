@@ -1,8 +1,4 @@
-import {
-  createPlayerTransferSchema,
-  playerTransfersQuerySchema,
-  updatePlayerTransferSchema,
-} from "@/lib/validations/player-transfers.schema";
+import { playerTransfersQuerySchema } from "@/lib/validations/player-transfers.schema";
 import z from "zod";
 
 /**
@@ -16,11 +12,3 @@ export type PlayerTransferQuery = Partial<
  * Khusus dipakai setelah parse, termasuk state React
  */
 export type PlayerTransferFilter = z.infer<typeof playerTransfersQuerySchema>;
-
-export type PlayerTransferCreateInput = z.infer<
-  typeof createPlayerTransferSchema
->;
-
-export type PlayerTransferUpdateInput = z.infer<
-  typeof updatePlayerTransferSchema
->;

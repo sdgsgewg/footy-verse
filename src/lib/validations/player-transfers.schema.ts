@@ -7,17 +7,12 @@ import {
 } from "./enums.schema";
 
 export const playerTransferMutationSchema = z.object({
-  player_club_team_career_id: idSchema.optional(),
   from_club_team_id: idSchema,
   to_club_team_id: idSchema,
   transfer_type: z.union([transferTypeSchema, z.literal("")]),
   transfer_fee: z.number().nonnegative().nullable(),
   transfer_date: z.string(),
 });
-
-export const createPlayerTransferSchema = playerTransferMutationSchema;
-
-export const updatePlayerTransferSchema = playerTransferMutationSchema;
 
 export const playerTransferSchema = playerTransferMutationSchema.extend({
   id: idSchema,

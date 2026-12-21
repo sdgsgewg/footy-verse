@@ -16,15 +16,7 @@ const FormHeader = ({ loading = false, mode, canSubmit, onSubmit }: Props) => {
   const tCommonActions = useTranslations("common.actions");
   const tCommonUi = useTranslations("common.ui");
 
-  const isCreate = mode === "create";
-
-  const buttonText = loading
-    ? isCreate
-      ? tCommonStates("creating")
-      : tCommonStates("updating")
-    : isCreate
-      ? tCommonActions("create")
-      : tCommonActions("update");
+  const buttonText = loading ? tCommonStates("saving") : tCommonActions("save");
 
   const handleSubmit = () => {
     if (!onSubmit) return;
@@ -34,15 +26,20 @@ const FormHeader = ({ loading = false, mode, canSubmit, onSubmit }: Props) => {
   return (
     <div className="flex flex-row items-center justify-between px-6 py-4 bg-muted/20 border-b border-border/50">
       <div className="flex items-center gap-2">
-        {isCreate ? (
+        {mode === "create" ? (
           <>
             <Plus className="w-4 h-4" />
             {tCommonActions("add")} {tCommonUi("entry")}
           </>
-        ) : (
+        ) : mode === "edit" ? (
           <>
             <Pencil className="w-4 h-4" />
             {tCommonActions("edit")} {tCommonUi("entry")}
+          </>
+        ) : (
+          <>
+            <Pencil className="w-4 h-4" />
+            {tCommonActions("upsert")} {tCommonUi("entry")}
           </>
         )}
       </div>
