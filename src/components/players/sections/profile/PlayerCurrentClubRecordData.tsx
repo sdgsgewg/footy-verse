@@ -18,7 +18,7 @@ const PlayerCurrentClubRecordData = ({
           src={imageUrl}
           alt={name}
           className={{
-            container: "w-8 h-8",
+            container: "w-7 h-7",
             image: "object-contain",
           }}
         />

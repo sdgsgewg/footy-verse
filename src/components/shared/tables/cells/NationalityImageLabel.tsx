@@ -14,7 +14,7 @@ const NationalityImageLabel = ({ imageUrl, label }: Props) => {
         alt: label,
         aspectRatio: "video",
         className: {
-          container: "w-8 h-6 rounded-sm border",
+          container: "w-7 h-5 rounded-sm border",
           image: "object-cover",
         },
       }}

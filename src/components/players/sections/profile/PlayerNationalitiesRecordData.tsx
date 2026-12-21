@@ -11,14 +11,14 @@ const PlayerNationalitiesRecordData = ({
 }: PlayerNationalitiesRecordDataProps) => {
   return (
     <RecordRow label="Nationality">
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1.5">
         {nationalities.map((nation, index) => (
           <div key={index} className="flex flex-row items-center gap-2">
             <ImageWrapper
               src={nation.imageUrl}
               alt={nation.name}
               className={{
-                container: "w-8 h-5 rounded-sm border",
+                container: "w-7 h-5 rounded-sm border",
                 image: "object-cover",
               }}
             />

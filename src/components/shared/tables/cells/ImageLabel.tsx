@@ -21,7 +21,7 @@ export function ImageLabel({ image, label }: ImageLabelProps) {
   const { src, alt, aspectRatio, className } = image;
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2.5">
       <ImageWrapper
         src={src}
         alt={alt}

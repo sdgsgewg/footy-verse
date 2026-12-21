@@ -15,14 +15,14 @@ const RecordData = ({ label, content }: Props) => {
         {label}
       </p>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5">
         {content.imageUrl && (
           <Image
             src={content.imageUrl}
             alt={content.text?.toString() ?? "-"}
             width={20}
             height={14}
-            className="rounded-sm border"
+            className="rounded-xs border"
           />
         )}
 

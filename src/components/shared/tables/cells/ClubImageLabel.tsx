@@ -14,7 +14,7 @@ const ClubImageLabel = ({ imageUrl, label }: Props) => {
         alt: label,
         aspectRatio: "none",
         className: {
-          container: "w-7 h-7",
+          container: "w-6 h-6",
           image: "object-contain",
         },
       }}
