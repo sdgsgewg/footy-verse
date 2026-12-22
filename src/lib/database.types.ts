@@ -1185,6 +1185,10 @@ export type Database = {
         }
         Returns: string
       }
+      create_player_market_value_trx: {
+        Args: { p_market_values: Json; p_player_id: string }
+        Returns: boolean
+      }
       create_player_national_team_careers_trx: {
         Args: { p_careers: Json; p_player_id: string }
         Returns: undefined
@@ -1255,20 +1259,35 @@ export type Database = {
           slug: string
         }[]
       }
+      get_player_market_values: {
+        Args: {
+          p_player_id?: string
+          p_sort_by?: string
+          p_sort_order?: string
+        }
+        Returns: {
+          club_team_image: string
+          club_team_name: string
+          date: string
+          id: string
+          market_value: number
+          player_age: number
+        }[]
+      }
       get_player_summary: {
         Args: { p_player_id: string }
         Returns: {
           club_team_shirt_number: number
           contract_end: string
-          current_club_team_image_url: string
+          current_club_team_image: string
           current_club_team_name: string
-          current_national_team_image_url: string
+          current_national_team_image: string
           current_national_team_name: string
-          current_nationality_image_url: string
+          current_nationality_image: string
           current_nationality_name: string
           dob: string
           height: number
-          image_url: string
+          image: string
           joined_at: string
           main_position: string
           market_value: number
@@ -1290,13 +1309,13 @@ export type Database = {
         }
         Returns: {
           club_team_shirt_number: number
-          current_club_team_image_url: string
+          current_club_team_image: string
           current_club_team_name: string
-          current_nationality_image_url: string
+          current_nationality_image: string
           current_nationality_name: string
           dob: string
           id: string
-          image_url: string
+          image: string
           main_position_display_order: number
           main_position_id: string
           main_position_name: string
@@ -1344,6 +1363,10 @@ export type Database = {
         }
         Returns: string
       }
+      update_player_market_value_trx: {
+        Args: { p_market_values: Json; p_player_id: string }
+        Returns: boolean
+      }
       update_player_national_team_career_trx: {
         Args: {
           p_career: Json
@@ -1361,6 +1384,10 @@ export type Database = {
           p_position_id: string
           p_slug: string
         }
+        Returns: undefined
+      }
+      upsert_player_market_value_trx: {
+        Args: { p_market_values: Json; p_player_id: string }
         Returns: undefined
       }
     }

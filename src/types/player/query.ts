@@ -34,7 +34,7 @@ export interface DbPlayerListRpcRow {
   club_team_shirt_number: number | null;
   national_team_shirt_number: number | null;
 
-  image_url: string | null;
+  image: string | null;
   short_name: string;
   slug: string;
 
@@ -48,11 +48,11 @@ export interface DbPlayerListRpcRow {
 
   dob: string;
 
+  current_club_team_image: string | null;
   current_club_team_name: string | null;
-  current_club_team_image_url: string | null;
 
+  current_nationality_image: string;
   current_nationality_name: string;
-  current_nationality_image_url: string;
 
   market_value: number;
 
@@ -109,13 +109,13 @@ export interface DbPlayerSummaryRpcRow {
   club_team_shirt_number: number | null;
   national_team_shirt_number: number | null;
 
-  image_url: string | null;
+  image: string | null;
   short_name: string;
 
   dob: string;
   pob: string;
 
-  current_nationality_image_url: string;
+  current_nationality_image: string;
   current_nationality_name: string;
 
   height: number;
@@ -123,11 +123,11 @@ export interface DbPlayerSummaryRpcRow {
 
   market_value: number;
 
+  current_club_team_image: string | null;
   current_club_team_name: string | null;
-  current_club_team_image_url: string | null;
 
+  current_national_team_image: string | null;
   current_national_team_name: string | null;
-  current_national_team_image_url: string | null;
 
   joined_at: string | null;
   contract_end: string | null;

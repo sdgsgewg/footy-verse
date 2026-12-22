@@ -51,13 +51,13 @@ export function mapPlayerListItem(player: DbPlayerListRpcRow): PlayerListItem {
   };
 
   const currentClubTeam: ClubTeamResponse | null =
-    player.current_club_team_image_url || player.current_club_team_name
+    player.current_club_team_image || player.current_club_team_name
       ? {
-          imageUrl: player.current_club_team_image_url
+          imageUrl: player.current_club_team_image
             ? getImageUrl(
                 "club",
                 STORAGE_BUCKETS.CLUBS,
-                player.current_club_team_image_url,
+                player.current_club_team_image,
               )
             : IMAGES.COMMON.DEFAULT_CLUB,
           name: player.current_club_team_name ?? "",
@@ -68,7 +68,7 @@ export function mapPlayerListItem(player: DbPlayerListRpcRow): PlayerListItem {
     imageUrl: getImageUrl(
       "nationality",
       STORAGE_BUCKETS.NATIONALITIES,
-      player.current_nationality_image_url,
+      player.current_nationality_image,
     ),
     name: player.current_nationality_name,
   };
@@ -79,7 +79,7 @@ export function mapPlayerListItem(player: DbPlayerListRpcRow): PlayerListItem {
       clubTeam: player.club_team_shirt_number,
       nationalTeam: player.national_team_shirt_number,
     },
-    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image_url),
+    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image),
     shortName: short_name,
     dob: formatDateOfBirth(player.dob),
     mainPosition,
@@ -234,14 +234,14 @@ export function mapPlayerSummaryResponse(
       clubTeam: player.club_team_shirt_number,
       nationalTeam: player.national_team_shirt_number,
     },
-    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image_url),
+    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image),
     shortName: player.short_name,
     dob,
     pob: player.pob,
     currentNationalityImageUrl: getImageUrl(
       "nationality",
       STORAGE_BUCKETS.NATIONALITIES,
-      player.current_nationality_image_url,
+      player.current_nationality_image,
     ),
     currentNationalityName: player.current_nationality_name,
     height,
@@ -251,13 +251,13 @@ export function mapPlayerSummaryResponse(
     currentClubTeamImageUrl: getImageUrl(
       "club",
       STORAGE_BUCKETS.CLUBS,
-      player.current_club_team_image_url,
+      player.current_club_team_image,
     ),
     currentNationalTeamName: player.current_national_team_name,
     currentNationalTeamImageUrl: getImageUrl(
       "nationality",
       STORAGE_BUCKETS.NATIONALITIES,
-      player.current_national_team_image_url,
+      player.current_national_team_image,
     ),
     joinedAt: player.joined_at ? formatDate(player.joined_at) : null,
     contractEnd: player.contract_end ? formatDate(player.contract_end) : null,
