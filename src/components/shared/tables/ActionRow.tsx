@@ -35,7 +35,7 @@ export function ActionRow<T extends DataRow>({
       {onDelete && (
         <button
           onClick={() => onDelete(item)}
-          className="p-2 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
+          className="p-2 text-destructive hover:bg-destructive/10 rounded-lg transition-colors cursor-pointer"
           title={tCommonActions("delete")}
         >
           <Trash2 className="w-4 h-4" />

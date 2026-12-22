@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/navigation";
+import { useRouter } from "next/navigation";
 import { AlertCircle, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmailField, PasswordField } from "../fields";
@@ -14,14 +14,11 @@ import { motion } from "framer-motion";
 import { createClient } from "@/utils/supabase/client";
 
 interface LoginFormProps {
-  next?: string;
+  next: string;
   callbackError?: string | null;
 }
 
-export default function LoginForm({
-  next = "/",
-  callbackError,
-}: LoginFormProps) {
+export default function LoginForm({ next, callbackError }: LoginFormProps) {
   const t = useTranslations("auth");
   const router = useRouter();
   const supabase = createClient();

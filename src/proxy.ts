@@ -20,7 +20,11 @@ export default async function proxy(request: NextRequest) {
   const response = intlMiddleware(request);
 
   // Jika next-intl sudah menghasilkan redirect (misal redirect ke default locale), langsung return
-  if (response.headers.get("location") || response.status === 307 || response.status === 308) {
+  if (
+    response.headers.get("location") ||
+    response.status === 307 ||
+    response.status === 308
+  ) {
     return response;
   }
 

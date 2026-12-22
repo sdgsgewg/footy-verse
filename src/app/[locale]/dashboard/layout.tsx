@@ -22,8 +22,8 @@ export default function DashboardLayout({
         <Sidebar pathname={pathname} />
 
         {/* Scrollable Content */}
-        <main className="flex-1 overflow-y-auto">
-          <div className="w-full h-full space-y-6 p-6">{children}</div>
+        <main className="flex-1 min-h-0 overflow-y-auto">
+          <div className="w-full h-fit space-y-6 p-6">{children}</div>
         </main>
       </div>
     </div>

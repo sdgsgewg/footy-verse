@@ -24,7 +24,7 @@ const PageNotFound = ({ message, className }: PageNotFoundProps) => {
 
   return (
     <div
-      className={`relative flex h-full flex-col items-center justify-center overflow-hidden text-center text-foreground ${
+      className={`relative flex ${isDashboard ? "min-h-[calc(93vh-4rem)]" : ""} h-full flex-col items-center justify-center overflow-hidden text-center text-foreground ${
         className
       }`}
     >
