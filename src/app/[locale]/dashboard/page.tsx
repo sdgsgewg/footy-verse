@@ -54,7 +54,7 @@ export default function DashboardHomePage() {
   const totalRecords = players + clubs + nationalities + competitions;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 pb-6">
       <DashboardHeader />
 
       <DashboardStats stats={stats} />

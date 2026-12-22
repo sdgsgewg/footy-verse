@@ -13,7 +13,7 @@ export default function PositionPageLayout({
   const tPositionCategory = useTranslations("dashboard.positionCategories");
 
   return (
-    <div className="min-h-screen space-y-6 bg-background">
+    <div className="space-y-6">
       <TabsNavigation
         items={[
           {

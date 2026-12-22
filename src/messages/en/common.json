@@ -19,6 +19,15 @@
     "reorder": {
       "title": "Reorder {entity}",
       "subtitle": "Reorder {entity}"
+    },
+    "notFound": {
+      "badge": "Full-time · Page Not Found",
+      "title": "Oops! We missed the goal.",
+      "description": "The page you're looking for seems to have gone off the pitch. Let's get you back in the game.",
+      "backToHome": "Back to Home",
+      "explorePlayers": "Explore Players",
+      "imageAlt": "Football page not found",
+      "deafultMessage": "Page Not Found"
     }
   },
 

@@ -19,6 +19,15 @@
     "reorder": {
       "title": "Urutkan {entity}",
       "subtitle": "Urutkan {entity}"
+    },
+    "notFound": {
+      "badge": "Full-time · Halaman Tidak Ditemukan",
+      "title": "Oops! Kita gagal mencetak gol.",
+      "description": "Halaman yang kamu cari sepertinya sudah keluar lapangan. Ayo kembali ke permainan!",
+      "backToHome": "Kembali ke Beranda",
+      "explorePlayers": "Jelajahi Pemain",
+      "imageAlt": "Halaman sepakbola tidak ditemukan",
+      "defaultMessage": "Halaman Tidak Ditemukan"
     }
   },
 
@@ -147,6 +156,7 @@
     "update": "Perbarui",
     "edit": "Edit",
     "upsert": "Modifikasi",
+    "save": "Simpan",
     "filter": "Filter",
     "remove": "Hapus",
     "clear": "Hapus",
@@ -163,6 +173,7 @@
   "states": {
     "creating": "Membuat...",
     "updating": "Memperbarui...",
+    "saving": "Menyimpan...",
 
     "loadOlderData": "Muat Data Lama...",
     "loading": "Memuat...",
