@@ -22,7 +22,6 @@ export interface NationalTeamEditResponse {
   gender: string;
   ageGroup: string;
   teamType: string;
-  nationId: string;
 }
 
 // Model for Detail

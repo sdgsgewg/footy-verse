@@ -8,11 +8,9 @@ import { useNationalTeams } from "@/hooks/national-teams";
 import NationalityDetailPageLayout from "@/components/layout/detail-page/NationalityDetailPageLayout";
 import SectionHeader from "@/components/players/sections/SectionHeader";
 import { useTranslations } from "next-intl";
-import { useParams } from "next/navigation";
-import { useRouter } from "@/navigation";
-import { ROUTES } from "@/constants/routes";
 import { NationalTeamTable } from "@/components/dashboard/nationalities/table";
 import NationalitySummary from "@/components/dashboard/nationalities/summary/NationalitySummary";
+import { useNationalTeamActions } from "@/hooks/dashboard/national-teams";
 
 interface Props {
   nationalityLookup: NationalityLookupResponse;
@@ -20,12 +18,6 @@ interface Props {
 }
 
 const NationalityDetailPage = ({ nationalityLookup, returnTo }: Props) => {
-  const { nationSlug } = useParams() as {
-    nationSlug: string;
-  };
-
-  const router = useRouter();
-
   const tNationalTeamTable = useTranslations("dashboard.nationalTeams.table");
 
   const { nationality, isLoading, error, refetch } = useNationalityDetail(
@@ -35,6 +27,9 @@ const NationalityDetailPage = ({ nationalityLookup, returnTo }: Props) => {
   const { nationalTeams } = useNationalTeams({
     nationId: nationalityLookup.id,
   });
+
+  const { handleUpsert: handleUpsertNationalTeam } =
+    useNationalTeamActions(nationalityLookup);
 
   // Initial request is still loading and no cached nationality data is available yet.
   if (!nationality && isLoading) {
@@ -51,12 +46,6 @@ const NationalityDetailPage = ({ nationalityLookup, returnTo }: Props) => {
     return <ErrorState onRetry={() => void refetch()} />;
   }
 
-  const handleAddNationalTeam = () => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}/${nationSlug}/teams/create`,
-    );
-  };
-
   const summary = <NationalitySummary summary={nationality} />;
 
   const content = (
@@ -64,7 +53,7 @@ const NationalityDetailPage = ({ nationalityLookup, returnTo }: Props) => {
       <section>
         <SectionHeader
           title={tNationalTeamTable("title")}
-          onAdd={handleAddNationalTeam}
+          onUpsert={handleUpsertNationalTeam}
         />
         <NationalTeamTable
           nationalityLookup={nationalityLookup}

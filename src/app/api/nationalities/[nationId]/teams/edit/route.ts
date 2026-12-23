@@ -3,7 +3,7 @@ import { NotFoundError } from "@/lib/errors/http-error";
 import { getNationalTeamEditService } from "@/lib/services/national-teams.service";
 
 type NationalTeamRouteContext = {
-  params: Promise<{ nationId: string; teamId: string }>;
+  params: Promise<{ nationId: string }>;
 };
 
 export async function GET(
@@ -11,11 +11,11 @@ export async function GET(
   context: NationalTeamRouteContext,
 ) {
   try {
-    const { teamId } = await context.params;
-    const data = await getNationalTeamEditService(teamId);
+    const { nationId } = await context.params;
+    const data = await getNationalTeamEditService(nationId);
 
     if (!data) {
-      return errorResponse(new NotFoundError("National team not found"));
+      return errorResponse(new NotFoundError("National teams not found"));
     }
 
     return successResponse(data);

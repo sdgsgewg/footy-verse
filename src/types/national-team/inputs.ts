@@ -1,9 +1,8 @@
 import {
   createNationalTeamSchema,
-  nationalTeamMutationSchema,
   nationalTeamsQuerySchema,
-  updateNationalTeamSchema,
-} from "@/lib/validations/national-teams.schema";
+  upsertNationalTeamsSchema,
+} from "@/lib/validations/national-teams/national-teams.schema";
 import z from "zod";
 
 // Repo Request (from zod)
@@ -21,9 +20,8 @@ export type NationalTeamQuery = Partial<
 export type NationalTeamFilter = z.infer<typeof nationalTeamsQuerySchema>;
 
 export type NationalTeamCreateInput = z.infer<typeof createNationalTeamSchema>;
-export type NationalTeamUpdateInput = z.infer<typeof updateNationalTeamSchema>;
 
 // Mutation
-export type UpsertNationalTeamInput = z.infer<
-  typeof nationalTeamMutationSchema
+export type UpsertNationalTeamsInput = z.infer<
+  typeof upsertNationalTeamsSchema
 >;

@@ -13,9 +13,9 @@ export interface DbPlayerMarketValueListRpcRow {
   player_age: number;
 }
 
-// Player Market Value Detail
+// Player Market Value Edit
 
-export type DbPlayerMarketValueDetailRow = Pick<
+export type DbPlayerMarketValueEditRow = Pick<
   PlayerMarketValue,
   "id" | "date" | "market_value"
 >;

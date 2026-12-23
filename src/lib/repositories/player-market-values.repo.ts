@@ -1,6 +1,6 @@
 import { ENTITY_CONFIG } from "@/config/entities";
 import {
-  DbPlayerMarketValueDetailRow,
+  DbPlayerMarketValueEditRow,
   DbPlayerMarketValueListRpcRow,
   PlayerMarketValueEditResponse,
   PlayerMarketValueFilter,
@@ -40,14 +40,6 @@ export async function getPlayerMarketValuesRepo(
   return rows.map(mapPlayerMarketValueListItem);
 }
 
-function getPlayerDetailBaseQuery() {
-  return `
-    id,
-    date,
-    market_value
-  `;
-}
-
 /**
  *
  * @param playerId
@@ -60,9 +52,9 @@ export async function getPlayerMarketValueEditRepo(
 
   const { data, error } = await supabase
     .from(getTable())
-    .select(getPlayerDetailBaseQuery())
+    .select("id, date, market_value")
     .eq("player_id", playerId)
-    .overrideTypes<DbPlayerMarketValueDetailRow[]>();
+    .overrideTypes<DbPlayerMarketValueEditRow[]>();
 
   if (error) throw error;
   if (!data) return [];

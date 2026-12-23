@@ -68,7 +68,6 @@ export interface PlayerEditResponse {
   weight: number;
 
   preferredFoot: string;
-  marketValue: number;
 
   positions: PlayerPositionResponse[];
   nationalities: PlayerNationalityResponse[];

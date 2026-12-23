@@ -20,7 +20,7 @@ export interface PlayerMarketValueListItem {
 // Model for Edit
 
 export interface PlayerMarketValueEditResponse {
-  // id: string;
+  id: string;
   date: string;
   marketValue: number;
 }

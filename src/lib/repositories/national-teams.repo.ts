@@ -3,14 +3,14 @@ import { requireEntity } from "./helpers/require-entity";
 import { ENTITY_CONFIG } from "@/config/entities";
 import {
   DbNationalTeamDetailRow,
+  DbNationalTeamEditRow,
   DbNationalTeamListRow,
-  NationalTeamCreateInput,
   NationalTeamDetailResponse,
   NationalTeamEditResponse,
   NationalTeamListItem,
   NationalTeamLookupResponse,
   NationalTeamQuery,
-  NationalTeamUpdateInput,
+  UpsertNationalTeamsInput,
 } from "@/types/national-team";
 import {
   mapNationalTeamDetailResponse,
@@ -19,7 +19,6 @@ import {
 } from "../national-teams/mapper";
 import { createEntityActivityLog } from "./activity-logs.repo";
 import { ActivityLogAction } from "@/enums/ActivityLogAction";
-import { getChangedFields } from "./helpers/get-changed-field";
 
 async function getSupabase() {
   return createClient();
@@ -120,24 +119,24 @@ function getNationalTeamDetailBaseQuery() {
 
 /**
  *
- * @param id
+ * @param nationId
  * @returns NationalTeamEditResponse | null
  */
 export async function getNationalTeamEditRepo(
-  id: string,
-): Promise<NationalTeamEditResponse | null> {
+  nationId: string,
+): Promise<NationalTeamEditResponse[]> {
   const supabase = await getSupabase();
 
   const { data, error } = await supabase
     .from(getNationalTeamTable())
-    .select("*")
-    .eq("id", id)
-    .maybeSingle();
+    .select("id, gender, age_group, team_type")
+    .eq("nation_id", nationId)
+    .overrideTypes<DbNationalTeamEditRow[]>();
 
   if (error) throw error;
-  if (!data) return null;
+  if (!data) return [];
 
-  return mapNationalTeamEditResponse(data);
+  return data.map(mapNationalTeamEditResponse);
 }
 
 /**
@@ -188,91 +187,20 @@ export async function getNationalTeamLookupRepo(
 /**
  *
  * @param nationId
- * @param NationalTeam
- * @returns NationalTeamDetailResponse
+ * @param nationalTeams
  */
-export async function createNationalTeamRepo(
+export async function upsertNationalTeamsRepo(
   nationId: string,
-  nationalTeam: NationalTeamCreateInput,
-): Promise<NationalTeamDetailResponse> {
+  nationalTeams: UpsertNationalTeamsInput,
+): Promise<void> {
   const supabase = await getSupabase();
 
-  const { data: insertedNationalTeam, error } = await supabase
-    .from(getNationalTeamTable())
-    .insert({ ...nationalTeam, nation_id: nationId })
-    .select(`*`)
-    .single();
-
-  if (error) throw error;
-
-  const result = await getNationalTeamDetailRepo(insertedNationalTeam.id);
-  if (!result) {
-    throw new Error("Failed to retrieve created national team");
-  }
-
-  await createEntityActivityLog({
-    action: ActivityLogAction.CREATE,
-    entity: "nationalTeam",
-    entityId: result.id,
-    name: result.name,
+  const { error } = await supabase.rpc("upsert_national_teams_trx", {
+    p_nation_id: nationId,
+    p_national_teams: nationalTeams ?? [],
   });
 
-  return result;
-}
-
-/**
- *
- * @param teamId
- * @param nationId
- * @param nationalTeam
- * @returns NationalTeamEditResponse
- */
-export async function updateNationalTeamRepo(
-  teamId: string,
-  nationId: string,
-  nationalTeam: NationalTeamUpdateInput,
-): Promise<NationalTeamEditResponse> {
-  const supabase = await getSupabase();
-
-  const oldNationalTeam = await requireEntity(
-    getNationalTeamEditRepo,
-    teamId,
-    getNationalTeamLabel(),
-  );
-
-  const { error } = await supabase
-    .from(getNationalTeamTable())
-    .update({
-      ...nationalTeam,
-      nation_id: nationId,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", teamId);
-
   if (error) throw error;
-
-  const result = await getNationalTeamEditRepo(teamId);
-  if (!result) {
-    throw new Error("Failed to retrieve updated national team");
-  }
-
-  const changes = getChangedFields(oldNationalTeam, result, [
-    "gender",
-    "ageGroup",
-    "teamType",
-    "nationId",
-  ] as const);
-
-  await createEntityActivityLog({
-    action: ActivityLogAction.UPDATE,
-    entity: "nationalTeam",
-    entityId: result.id,
-    metadata: {
-      changes,
-    },
-  });
-
-  return result;
 }
 
 /**

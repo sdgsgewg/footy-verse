@@ -157,7 +157,6 @@ export function mapPlayerEditResponse(
     full_name,
     short_name,
     preferred_foot,
-    market_value,
     player_positions,
     player_nationalities,
   } = player;
@@ -169,7 +168,6 @@ export function mapPlayerEditResponse(
     shortName: short_name,
 
     preferredFoot: preferred_foot,
-    marketValue: market_value,
 
     positions: player_positions.map((pp) => ({
       positionId: pp.position.id,
@@ -189,7 +187,7 @@ export function mapPlayerDetailResponse(
   const dob = formatDateOfBirth(player.dob);
   const height = formatPlayerHeight(player.height);
   const weight = formatPlayerWeight(player.weight);
-  const marketValue = formatEuroValue(player.market_value);
+  const marketValue = formatEuroValue(player.market_value ?? 0);
 
   const mainPosition = getMainPosition(player.player_positions);
   const otherPositions = getOtherPositions(player.player_positions);

@@ -1,100 +1,46 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import FormWrapper from "../base/FormWrapper";
-import FormHeader from "../base/FormHeader";
-import FormContentWrapper from "../base/FormContentWrapper";
-import { SelectField } from "../fields";
-import { getAgeGroupOptions, getGenderOptions } from "@/lib/constants/options";
 import {
   NationalTeamEditResponse,
-  UpsertNationalTeamInput,
+  UpsertNationalTeamsInput,
 } from "@/types/national-team";
+
+import FormHeader from "../base/FormHeader";
+import FormWrapper from "../base/FormWrapper";
+import FormContentWrapper from "../base/FormContentWrapper";
+
 import { useNationalTeamForm } from "@/hooks/dashboard/national-teams";
-import { getNationalTeamTypeOptions } from "@/lib/national-teams/options";
 import { useCrudFormState } from "@/hooks/crud";
-import { FormMode } from "@/types/form";
+import NationalTeamSection from "./NationalTeamSection";
 
 interface Props {
-  mode: FormMode;
-  nationalTeam?: NationalTeamEditResponse;
+  nationalTeams?: NationalTeamEditResponse[];
 
   loading?: boolean;
-
-  onSubmit: (payload: UpsertNationalTeamInput) => void;
+  onSubmit: (payload: UpsertNationalTeamsInput) => void;
 }
 
 const NationalTeamForm = ({
-  mode,
-  nationalTeam,
+  nationalTeams,
   loading = false,
   onSubmit,
 }: Props) => {
-  const t = useTranslations("");
-
-  const tLabels = useTranslations("dashboard.nationalTeams.form.labels");
-
-  const tPlaceholders = useTranslations(
-    "dashboard.nationalTeams.form.placeholders",
-  );
-
-  const form = useNationalTeamForm({ nationalTeam, onSubmit });
+  const form = useNationalTeamForm({ nationalTeams, onSubmit });
 
   const { isDirty, canSubmit } = useCrudFormState({ form });
-
-  const genderOptions = getGenderOptions(t);
-  const ageGroupOptions = getAgeGroupOptions(t);
-  const teamTypeOptions = getNationalTeamTypeOptions(t);
 
   return (
     <FormWrapper isDirty={isDirty}>
       <form
-        onSubmit={(e) => {
-          e.preventDefault();
+        onSubmit={(event) => {
+          event.preventDefault();
           form.handleSubmit();
         }}
       >
-        <FormHeader loading={loading} mode={mode} canSubmit={canSubmit} />
+        <FormHeader loading={loading} mode="upsert" canSubmit={canSubmit} />
 
         <FormContentWrapper className="space-y-5">
-          {/* Gender */}
-          <form.Field name="gender">
-            {(field) => (
-              <SelectField
-                field={field}
-                label={tLabels("gender")}
-                placeholder={tPlaceholders("gender")}
-                options={genderOptions}
-                required
-              />
-            )}
-          </form.Field>
-
-          {/* Age Group */}
-          <form.Field name="age_group">
-            {(field) => (
-              <SelectField
-                field={field}
-                label={tLabels("ageGroup")}
-                placeholder={tPlaceholders("ageGroup")}
-                options={ageGroupOptions}
-                required
-              />
-            )}
-          </form.Field>
-
-          {/* Team type */}
-          <form.Field name="team_type">
-            {(field) => (
-              <SelectField
-                field={field}
-                label={tLabels("teamType")}
-                placeholder={tPlaceholders("teamType")}
-                options={teamTypeOptions}
-                required
-              />
-            )}
-          </form.Field>
+          <NationalTeamSection form={form} minItems={1} />
         </FormContentWrapper>
       </form>
     </FormWrapper>

@@ -6,6 +6,7 @@ import {
   NationalTeamListItem,
   NationalTeamResponse,
   DbNationalTeamRow,
+  DbNationalTeamEditRow,
 } from "@/types/national-team";
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
@@ -34,16 +35,15 @@ export function mapNationalTeamListItem(
 }
 
 export function mapNationalTeamEditResponse(
-  nationalTeam: DbNationalTeamDetailRow,
+  nationalTeam: DbNationalTeamEditRow,
 ): NationalTeamEditResponse {
-  const { id, gender, age_group, team_type, nation_id } = nationalTeam;
+  const { id, gender, age_group, team_type } = nationalTeam;
 
   return {
     id,
     gender,
     ageGroup: age_group,
     teamType: team_type,
-    nationId: nation_id,
   };
 }
 
@@ -66,13 +66,15 @@ export function mapNationalTeamDetailResponse(
 
   const squadSize = filteredPlayerNationalTeamCareers.length;
 
-  const marketValues = filteredPlayerNationalTeamCareers.map(
-    (pntc) => pntc.player_career.player.market_value,
-  );
+  // const marketValues = filteredPlayerNationalTeamCareers.map(
+  //   (pntc) => pntc.player_career.player.market_value,
+  // );
 
-  const totalMarketValue = marketValues.reduce((acc, curr) => {
-    return acc + curr;
-  }, 0);
+  // const totalMarketValue = marketValues.reduce((acc, curr) => {
+  //   return acc + curr;
+  // }, 0);
+
+  const totalMarketValue = 0;
 
   return {
     id,

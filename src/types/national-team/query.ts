@@ -16,6 +16,13 @@ export type DbNationalTeamListRow = Pick<
   nation: NationalitySummary;
 };
 
+// National Team Edit
+
+export type DbNationalTeamEditRow = Pick<
+  NationalTeam,
+  "id" | "gender" | "age_group" | "team_type"
+>;
+
 // National Team Detail
 
 export type DbNationalTeamDetailRow = NationalTeam & {

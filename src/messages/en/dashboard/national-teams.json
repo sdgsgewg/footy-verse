@@ -1,5 +1,10 @@
 {
   "form": {
+    "title": "National Teams",
+    "noData": "No national teams added.",
+    "instruction": "Please add at least one national team.",
+    "addInstruction": "Complete all fields in the current record before adding another national team.",
+
     "labels": {
       "gender": "Gender",
       "ageGroup": "Age Group",

@@ -29,17 +29,15 @@ export const fetchNationalTeams = async (
 /**
  *
  * @param nationId
- * @param teamId
  * @returns NationalTeamEditResponse
  */
 export const fetchNationalTeamEdit = async (
   nationId: string,
-  teamId: string,
-): Promise<NationalTeamEditResponse> => {
+): Promise<NationalTeamEditResponse[]> => {
   const { data } = await apiClient.get<{
     success: boolean;
-    data: NationalTeamEditResponse;
-  }>(`${baseRoute}/${nationId}/teams/${teamId}/edit`);
+    data: NationalTeamEditResponse[];
+  }>(`${baseRoute}/${nationId}/teams/edit`);
 
   return data.data;
 };
@@ -67,25 +65,11 @@ export const fetchNationalTeamDetail = async (
  * @param nationId
  * @param payload
  */
-export const createNationalTeam = async (
+export const upsertNationalTeams = async (
   nationId: string,
   payload: unknown,
 ) => {
   await apiClient.post(`${baseRoute}/${nationId}/teams`, payload);
-};
-
-/**
- *
- * @param nationId
- * @param teamId
- * @param payload
- */
-export const updateNationalTeam = async (
-  nationId: string,
-  teamId: string,
-  payload: unknown,
-) => {
-  await apiClient.put(`${baseRoute}/${nationId}/teams/${teamId}`, payload);
 };
 
 /**

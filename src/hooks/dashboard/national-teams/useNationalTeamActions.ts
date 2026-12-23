@@ -15,21 +15,15 @@ export function useNationalTeamActions(
 
   const deleteMutation = useDeleteNationalTeam(nationalityLookup.id);
 
-  const handleCreate = () => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}/${nationalityLookup.slug}/teams/create`,
-    );
-  };
-
   const handleView = (teamId: string) => {
     router.push(
       `${ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}/${nationalityLookup.slug}/teams/${teamId}`,
     );
   };
 
-  const handleEdit = (teamId: string) => {
+  const handleUpsert = () => {
     router.push(
-      `${ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}/${nationalityLookup.slug}/teams/${teamId}/edit`,
+      `${ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}/${nationalityLookup.slug}/teams/modify`,
     );
   };
 
@@ -43,9 +37,8 @@ export function useNationalTeamActions(
   });
 
   return {
-    handleCreate,
     handleView,
-    handleEdit,
+    handleUpsert,
     handleDelete,
   };
 }

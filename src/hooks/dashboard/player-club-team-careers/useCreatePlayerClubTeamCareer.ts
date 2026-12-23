@@ -5,6 +5,7 @@ import { PlayerLookupResponse } from "@/types/player";
 import { playerKeys } from "@/lib/react-query/keys/playerKeys";
 import { playerTransferKeys } from "@/lib/react-query/keys/playerTransferKeys";
 import { playerShirtNumberKeys } from "@/lib/react-query/keys/playerShirtNumberKeys";
+import { playerMarketValueKeys } from "@/lib/react-query/keys/playerMarketValueKeys";
 
 interface CreatePlayerClubTeamCareerPayload {
   data: unknown;
@@ -22,6 +23,8 @@ export function useCreatePlayerClubTeamCareer(
       { queryKey: playerKeys.lists() },
       { queryKey: playerKeys.detail(playerLookup.id) },
       { queryKey: playerKeys.summary(playerLookup.id) },
+
+      { queryKey: playerMarketValueKeys.list(playerLookup.id) },
 
       { queryKey: playerTransferKeys.playerList(playerLookup.id) },
 

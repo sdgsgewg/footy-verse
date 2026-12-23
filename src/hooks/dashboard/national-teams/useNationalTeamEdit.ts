@@ -3,26 +3,16 @@ import { queryConfig } from "@/lib/react-query/config/queryConfig";
 import { nationalTeamKeys } from "@/lib/react-query/keys/nationalTeamKeys";
 import { fetchNationalTeamEdit } from "@/lib/api/national-team";
 
-interface UseNationalTeamOptions {
-  nationId: string;
-  teamId: string;
-  enabled?: boolean;
-}
-
-export function useNationalTeamEdit({
-  nationId,
-  teamId,
-  enabled = true,
-}: UseNationalTeamOptions) {
+export function useNationalTeamEdit(nationId: string, enabled = true) {
   const query = useQuery({
-    queryKey: nationalTeamKeys.edit(nationId, teamId),
-    queryFn: () => fetchNationalTeamEdit(nationId, teamId),
-    enabled: enabled && !!nationId && !!teamId,
+    queryKey: nationalTeamKeys.edit(nationId),
+    queryFn: () => fetchNationalTeamEdit(nationId),
+    enabled: enabled && !!nationId,
     ...queryConfig,
   });
 
   return {
     ...query,
-    nationalTeam: query.data ?? null,
+    editNationalTeams: query.data ?? [],
   };
 }

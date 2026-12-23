@@ -597,7 +597,6 @@ export async function updatePlayerRepo(
     "preferredFoot",
     "height",
     "weight",
-    "marketValue",
     "positions",
     "nationalities",
   ] as const);

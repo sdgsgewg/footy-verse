@@ -1,6 +1,6 @@
 import {
   ClubTeamResponse,
-  DbPlayerMarketValueDetailRow,
+  DbPlayerMarketValueEditRow,
   DbPlayerMarketValueListRpcRow,
   PlayerMarketValueEditResponse,
   PlayerMarketValueListItem,
@@ -41,7 +41,7 @@ export function mapPlayerMarketValueListItem(
 }
 
 export function mapPlayerMarketValueEditResponse(
-  playerMarketValue: DbPlayerMarketValueDetailRow,
+  playerMarketValue: DbPlayerMarketValueEditRow,
 ): PlayerMarketValueEditResponse {
   const { market_value } = playerMarketValue;
 

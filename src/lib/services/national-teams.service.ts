@@ -1,22 +1,17 @@
-import {
-  NationalTeamCreateInput,
-  NationalTeamUpdateInput,
-} from "@/types/national-team";
 import { idSchema } from "../validations/primitives.schema";
 import {
-  createNationalTeamSchema,
   nationalTeamsQuerySchema,
-  updateNationalTeamSchema,
-} from "../validations/national-teams.schema";
+  upsertNationalTeamsSchema,
+} from "../validations/national-teams/national-teams.schema";
 import {
-  createNationalTeamRepo,
   deleteNationalTeamRepo,
   getNationalTeamDetailRepo,
   getNationalTeamEditRepo,
   getNationalTeamLookupRepo,
   getNationalTeamsRepo,
-  updateNationalTeamRepo,
+  upsertNationalTeamsRepo,
 } from "../repositories/national-teams.repo";
+import { UpsertNationalTeamsInput } from "@/types/national-team";
 
 export async function getNationalTeamsService(query: unknown) {
   const parsed = nationalTeamsQuerySchema.parse(query);
@@ -24,10 +19,10 @@ export async function getNationalTeamsService(query: unknown) {
   return getNationalTeamsRepo(parsed);
 }
 
-export async function getNationalTeamEditService(id: string) {
-  const parsedId = idSchema.parse(id);
+export async function getNationalTeamEditService(nationId: string) {
+  const parsedNationId = idSchema.parse(nationId);
 
-  return getNationalTeamEditRepo(parsedId);
+  return getNationalTeamEditRepo(parsedNationId);
 }
 
 export async function getNationalTeamDetailService(id: string) {
@@ -42,26 +37,14 @@ export async function getNationalTeamLookupService(id: string) {
   return getNationalTeamLookupRepo(parsedId);
 }
 
-export async function createNationalTeamService(
-  clubId: string,
-  input: NationalTeamCreateInput,
+export async function upsertNationalTeamsService(
+  nationId: string,
+  input: UpsertNationalTeamsInput,
 ) {
-  const parsedClubId = idSchema.parse(clubId);
-  const parsed = createNationalTeamSchema.parse(input);
+  const parsedNationId = idSchema.parse(nationId);
+  const parsed = upsertNationalTeamsSchema.parse(input);
 
-  return createNationalTeamRepo(parsedClubId, parsed);
-}
-
-export async function updateNationalTeamService(
-  teamId: string,
-  clubId: string,
-  input: NationalTeamUpdateInput,
-) {
-  const parsedTeamId = idSchema.parse(teamId);
-  const parsedClubId = idSchema.parse(clubId);
-  const parsed = updateNationalTeamSchema.parse(input);
-
-  return updateNationalTeamRepo(parsedTeamId, parsedClubId, parsed);
+  return upsertNationalTeamsRepo(parsedNationId, parsed);
 }
 
 export async function deleteNationalTeamService(id: string) {

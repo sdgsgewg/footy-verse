@@ -6,7 +6,7 @@ import {
 } from "@/lib/api/response";
 import { authorizeManageContent } from "@/lib/auth/api-authorization";
 import {
-  createNationalTeamService,
+  upsertNationalTeamsService,
   getNationalTeamsService,
 } from "@/lib/services/national-teams.service";
 import { NationalTeamQuery } from "@/types/national-team";
@@ -42,7 +42,7 @@ export async function POST(
     const { nationId } = await context.params;
 
     const body = await request.json();
-    const data = await createNationalTeamService(nationId, body);
+    const data = await upsertNationalTeamsService(nationId, body);
 
     return createdResponse(data);
   } catch (error) {

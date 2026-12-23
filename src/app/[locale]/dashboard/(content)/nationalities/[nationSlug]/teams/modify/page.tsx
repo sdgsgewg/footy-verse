@@ -1,6 +1,6 @@
-import CreateNationalTeamPage from "@/components/dashboard/national-teams/CreateNationalTeamPage";
-import { getNationalityLookupService } from "@/lib/services/nationalities.service";
 import { notFound } from "next/navigation";
+import { getNationalityLookupService } from "@/lib/services/nationalities.service";
+import UpsertNationalTeamPage from "@/components/dashboard/national-teams/UpsertNationalTeamPage";
 
 export default async function Page({
   params,
@@ -15,5 +15,5 @@ export default async function Page({
     return notFound();
   }
 
-  return <CreateNationalTeamPage nationalityLookup={nationalityLookup} />;
+  return <UpsertNationalTeamPage nationalityLookup={nationalityLookup} />;
 }

@@ -1,42 +1,26 @@
-import { UpsertNationalTeamInput } from "@/types/national-team";
+import { UpsertNationalTeamsInput } from "@/types/national-team";
 import { NationalityLookupResponse } from "@/types/nationality";
-import { useCreateNationalTeam } from "./useCreateNationalTeam";
-import { useUpdateNationalTeam } from "./useUpdateNationalTeam";
+import { useUpsertNationalTeams } from "./useUpsertNationalTeams";
 
 type SubmitOptions = {
-  teamId?: string;
-  payload: UpsertNationalTeamInput;
+  payload: UpsertNationalTeamsInput;
 
   onSuccess?: () => void;
 };
 
-export function useNationalTeamSubmit(nation: NationalityLookupResponse) {
-  const createMutation = useCreateNationalTeam(nation);
-  const updateMutation = useUpdateNationalTeam(nation);
+export function useNationalTeamSubmit(
+  nationalityLookup: NationalityLookupResponse,
+) {
+  const upsertMutation = useUpsertNationalTeams(nationalityLookup);
 
-  const isSubmitting = createMutation.isPending || updateMutation.isPending;
-  const isCreating = createMutation.isPending;
-  const isUpdating = updateMutation.isPending;
+  const isSubmitting = upsertMutation.isPending;
 
-  const submit = ({ teamId, payload, onSuccess }: SubmitOptions) => {
-    if (nation.id && teamId) {
-      updateMutation.mutate(
-        {
-          teamId,
-          data: payload,
-        },
-        { onSuccess },
-      );
-      return;
-    }
-
-    createMutation.mutate({ data: payload }, { onSuccess });
+  const submit = ({ payload, onSuccess }: SubmitOptions) => {
+    upsertMutation.mutate({ data: payload }, { onSuccess });
   };
 
   return {
     submit,
     isSubmitting,
-    isCreating,
-    isUpdating,
   };
 }

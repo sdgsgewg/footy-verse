@@ -7,27 +7,13 @@ export function usePlayerMarketValueActions(
 ) {
   const router = useRouter();
 
-  const handleCreate = () => {
+  const handleUpsert = () => {
     router.push(
-      `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${playerLookup.slug}/market-values/create`,
-    );
-  };
-
-  const handleView = (nationalTeamId: string) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${playerLookup.slug}/market-values/${nationalTeamId}`,
-    );
-  };
-
-  const handleEdit = (nationalTeamId: string) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${playerLookup.slug}/market-values/${nationalTeamId}/edit`,
+      `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${playerLookup.slug}/market-values/modify`,
     );
   };
 
   return {
-    handleCreate,
-    handleView,
-    handleEdit,
+    handleUpsert,
   };
 }

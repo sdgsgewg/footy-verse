@@ -12,6 +12,11 @@ import {
   PlayerMarketValueFormValues,
 } from "@/lib/validations/player-market-values/player-market-values-form.schema";
 
+interface UsePlayerMarketValueFormOptions {
+  playerMarketValues?: PlayerMarketValueEditResponse[];
+  onSubmit: (payload: UpsertPlayerMarketValueInput) => void;
+}
+
 const createEmptyMarketValue =
   (): PlayerMarketValueFormValues["marketValues"][number] => ({
     id: null,
@@ -34,18 +39,13 @@ function mapPlayerMarketValues(
   };
 }
 
-interface UsePlayerMarketValueFormOptions {
-  playerMarketValues?: PlayerMarketValueEditResponse[];
-  onSubmit: (payload: UpsertPlayerMarketValueInput) => void;
-}
-
 export function usePlayerMarketValueForm({
   playerMarketValues,
   onSubmit,
 }: UsePlayerMarketValueFormOptions) {
   const defaultValues = useMemo(
     () =>
-      playerMarketValues
+      playerMarketValues && playerMarketValues.length > 0
         ? mapPlayerMarketValues(playerMarketValues)
         : createEmptyForm(),
     [playerMarketValues],

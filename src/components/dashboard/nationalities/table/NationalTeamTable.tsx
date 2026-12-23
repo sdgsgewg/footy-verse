@@ -27,7 +27,7 @@ const NationalTeamTable = ({
   const t = useTranslations("");
   const tColumn = useTranslations("dashboard.nationalTeams.table.columns");
 
-  const { handleView, handleEdit, handleDelete } =
+  const { handleView, handleDelete } =
     useNationalTeamActions(nationalityLookup);
 
   const columns: DataColumn<NationalTeamListItem>[] = [
@@ -75,11 +75,6 @@ const NationalTeamTable = ({
       onView={
         showActions
           ? (team: NationalTeamListItem) => handleView(team.id)
-          : undefined
-      }
-      onEdit={
-        showActions
-          ? (team: NationalTeamListItem) => handleEdit(team.id)
           : undefined
       }
       onDelete={showActions ? handleDelete : undefined}

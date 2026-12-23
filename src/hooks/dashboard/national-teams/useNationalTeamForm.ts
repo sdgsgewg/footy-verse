@@ -1,66 +1,81 @@
 "use client";
 
-import { AgeGroup } from "@/enums/AgeGroup";
-import { Gender } from "@/enums/Gender";
-import { NationalTeamType } from "@/enums/NationalTeamType";
-import { nationalTeamMutationSchema } from "@/lib/validations/national-teams.schema";
-import {
-  NationalTeamEditResponse,
-  UpsertNationalTeamInput,
-} from "@/types/national-team";
 import { useForm } from "@tanstack/react-form";
 import { useMemo } from "react";
 
+import { AgeGroup } from "@/enums/AgeGroup";
+import { Gender } from "@/enums/Gender";
+import { NationalTeamType } from "@/enums/NationalTeamType";
+
+import {
+  NationalTeamEditResponse,
+  UpsertNationalTeamsInput,
+} from "@/types/national-team";
+import {
+  nationalTeamFormSchema,
+  NationalTeamFormValues,
+} from "@/lib/validations/national-teams/national-teams-form.schema";
+
 interface UseNationalTeamFormOptions {
-  nationalTeam?: NationalTeamEditResponse;
-  onSubmit: (payload: UpsertNationalTeamInput) => void;
+  nationalTeams?: NationalTeamEditResponse[];
+  onSubmit: (payload: UpsertNationalTeamsInput) => void;
 }
 
-const createEmptyNationalTeamForm = (): UpsertNationalTeamInput => ({
-  gender: "",
-  age_group: "",
-  team_type: "",
+const createEmptyNationalTeam =
+  (): NationalTeamFormValues["nationalTeams"][number] => ({
+    id: null,
+    gender: "",
+    age_group: "",
+    team_type: "",
+  });
+
+const createEmptyForm = (): NationalTeamFormValues => ({
+  nationalTeams: [createEmptyNationalTeam()],
 });
 
-function mapNationalTeam(
-  nationalTeam: NationalTeamEditResponse,
-): UpsertNationalTeamInput {
-  const { gender, ageGroup, teamType } = nationalTeam;
-
+function mapNationalTeams(
+  nationalTeams: NationalTeamEditResponse[],
+): NationalTeamFormValues {
   return {
-    gender: gender as Gender,
-    age_group: ageGroup as AgeGroup,
-    team_type: teamType as NationalTeamType,
+    nationalTeams: nationalTeams.map((nt) => ({
+      id: nt.id,
+      gender: nt.gender as Gender,
+      age_group: nt.ageGroup as AgeGroup,
+      team_type: nt.teamType as NationalTeamType,
+    })),
   };
 }
 
 export function useNationalTeamForm({
-  nationalTeam,
+  nationalTeams,
   onSubmit,
 }: UseNationalTeamFormOptions) {
   const defaultValues = useMemo(
     () =>
-      nationalTeam
-        ? mapNationalTeam(nationalTeam)
-        : createEmptyNationalTeamForm(),
-    [nationalTeam],
+      nationalTeams && nationalTeams.length > 0
+        ? mapNationalTeams(nationalTeams)
+        : createEmptyForm(),
+    [nationalTeams],
   );
 
   const form = useForm({
     defaultValues,
 
     validators: {
-      onMount: nationalTeamMutationSchema,
-      onChange: nationalTeamMutationSchema,
-      onSubmit: nationalTeamMutationSchema,
+      onMount: nationalTeamFormSchema,
+      onChange: nationalTeamFormSchema,
+      onSubmit: nationalTeamFormSchema,
     },
 
     onSubmit: async ({ value }) => {
-      const payload: UpsertNationalTeamInput = {
-        gender: value.gender,
-        age_group: value.age_group,
-        team_type: value.team_type,
-      };
+      const payload: UpsertNationalTeamsInput = value.nationalTeams.map(
+        (nt) => ({
+          id: nt.id,
+          gender: nt.gender,
+          age_group: nt.age_group,
+          team_type: nt.team_type,
+        }),
+      );
 
       onSubmit(payload);
     },

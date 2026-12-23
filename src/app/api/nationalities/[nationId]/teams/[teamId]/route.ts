@@ -8,7 +8,6 @@ import { authorizeManageContent } from "@/lib/auth/api-authorization";
 import {
   deleteNationalTeamService,
   getNationalTeamDetailService,
-  updateNationalTeamService,
 } from "@/lib/services/national-teams.service";
 
 type NationalTeamRouteContext = {
@@ -26,27 +25,6 @@ export async function GET(
     if (!data) {
       return errorResponse(new NotFoundError("National team not found"));
     }
-
-    return successResponse(data);
-  } catch (error) {
-    return errorResponse(error);
-  }
-}
-
-export async function PUT(request: Request, context: NationalTeamRouteContext) {
-  try {
-    await authorizeManageContent();
-
-    const { nationId, teamId } = await context.params;
-
-    const currentNationalTeam = await getNationalTeamDetailService(teamId);
-
-    if (!currentNationalTeam) {
-      return errorResponse(new NotFoundError("National team not found"));
-    }
-
-    const body = await request.json();
-    const data = await updateNationalTeamService(teamId, nationId, body);
 
     return successResponse(data);
   } catch (error) {

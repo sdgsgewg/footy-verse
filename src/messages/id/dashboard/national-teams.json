@@ -1,5 +1,10 @@
 {
   "form": {
+    "title": "Tim Nasional",
+    "noData": "Belum ada tim nasional yang ditambahkan.",
+    "instruction": "Mohon tambahkan minimal satu tim nasional.",
+    "addInstruction": "Lengkapi semua kolom dalam catatan saat ini sebelum menambahkan tim nasional lainnya.",
+
     "labels": {
       "gender": "Jenis Kelamin",
       "ageGroup": "Grup Usia",

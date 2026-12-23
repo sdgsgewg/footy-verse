@@ -6,7 +6,7 @@ import { fetchPlayerMarketValueEdit } from "@/lib/api/player-market-value";
 export function usePlayerMarketValueEdit(playerId: string, enabled = true) {
   const query = useQuery({
     queryKey: playerMarketValueKeys.edit(playerId),
-    queryFn: () => fetchPlayerMarketValueEdit(playerId!),
+    queryFn: () => fetchPlayerMarketValueEdit(playerId),
     enabled: enabled && !!playerId,
     ...queryConfig,
   });

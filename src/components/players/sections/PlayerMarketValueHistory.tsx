@@ -3,16 +3,15 @@ import SectionHeader from "./SectionHeader";
 import { PlayerLookupResponse } from "@/types/player";
 import { usePlayerMarketValues } from "@/hooks/dashboard/player-market-values";
 import PlayerMarketValueHistoryTable from "../table/PlayerMarketValueHistoryTable";
-import { usePathname, useRouter } from "@/navigation";
-import { ROUTES } from "@/constants/routes";
+import { usePathname } from "@/navigation";
 import { isDashboardPath } from "@/lib/utils/navigation";
+import { usePlayerMarketValueActions } from "@/hooks/dashboard/player-market-values/usePlayerMarketValueActions";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
 }
 
 const PlayerMarketValueHistory = ({ playerLookup }: Props) => {
-  const router = useRouter();
   const pathname = usePathname();
   const isDashboard = isDashboardPath(pathname);
 
@@ -24,18 +23,14 @@ const PlayerMarketValueHistory = ({ playerLookup }: Props) => {
     playerId: playerLookup.id,
   });
 
-  const handleUpsertMarketValue = () => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${playerLookup.slug}/market-values/modify`,
-    );
-  };
+  const { handleUpsert } = usePlayerMarketValueActions(playerLookup);
 
   return (
     <section>
       {isDashboard ? (
         <SectionHeader
           title={tMarketValueTable("title")}
-          onUpsert={handleUpsertMarketValue}
+          onUpsert={handleUpsert}
         />
       ) : (
         <SectionHeader title={tMarketValueTable("title")} />
