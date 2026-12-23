@@ -5,6 +5,7 @@ import {
   getPositionCoordinate,
   getPositionLabel,
 } from "@/lib/positions/positionMetadata";
+import { useTranslations } from "next-intl";
 
 interface Props {
   mainPosition: PositionResponse;
@@ -12,6 +13,8 @@ interface Props {
 }
 
 const PlayerPositionPitch = ({ mainPosition, otherPositions }: Props) => {
+  const t = useTranslations("public.players.data.position");
+
   const mainCoordinate = getPositionCoordinate(mainPosition.name);
 
   const otherPositionMarkers = otherPositions
@@ -71,13 +74,13 @@ const PlayerPositionPitch = ({ mainPosition, otherPositions }: Props) => {
       <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
         <div className="flex items-center gap-2">
           <span className="size-3 rounded-full bg-primary" />
-          Main position
+          {t("mainPosition")}
         </div>
 
         {otherPositionMarkers.length > 0 && (
           <div className="flex items-center gap-2">
             <span className="size-3 rounded-full border-2 border-primary bg-background" />
-            Other positions
+            {t("otherPositions")}
           </div>
         )}
       </div>

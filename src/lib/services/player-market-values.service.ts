@@ -14,9 +14,10 @@ export async function getPlayerMarketValuesService(
   playerId: string,
   query: unknown,
 ) {
+  const parsedPlayerId = idSchema.parse(playerId);
   const parsed = playerMarketValuesQuerySchema.parse(query);
 
-  return getPlayerMarketValuesRepo(playerId, parsed);
+  return getPlayerMarketValuesRepo(parsedPlayerId, parsed);
 }
 
 export async function getPlayerMarketValueEditService(playerId: string) {

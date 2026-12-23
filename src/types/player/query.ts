@@ -133,6 +133,22 @@ export interface DbPlayerSummaryRpcRow {
   contract_end: string | null;
 }
 
+export interface DbPlayerProfileRpcRow {
+  full_name: string;
+  dob: string;
+  pob: string;
+  height: number;
+  weight: number;
+  main_position: string;
+  preferred_foot: string;
+  current_club_team_image: string | null;
+  current_club_team_name: string | null;
+  market_value: number;
+  joined_at: string | null;
+  contract_expires: string | null;
+  last_contract_extension: string | null;
+}
+
 // Helper
 
 export interface PlayerDuplicateCandidate {

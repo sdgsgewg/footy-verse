@@ -2,6 +2,7 @@ export * from "./usePlayers";
 
 export * from "./usePlayerDetail";
 export * from "./usePlayerSummary";
+export * from "./usePlayerProfile";
 
 export * from "./usePlayerEdit";
 

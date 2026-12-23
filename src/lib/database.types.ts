@@ -1274,6 +1274,46 @@ export type Database = {
           player_age: number
         }[]
       }
+      get_player_nationalities: {
+        Args: { p_player_id?: string }
+        Returns: {
+          display_order: number
+          id: string
+          image: string
+          name: string
+        }[]
+      }
+      get_player_positions: {
+        Args: { p_player_id?: string }
+        Returns: {
+          display_order: number
+          id: string
+          position_category_display_order: number
+          position_category_id: string
+          position_category_name: string
+          position_display_order: number
+          position_id: string
+          position_name: string
+        }[]
+      }
+      get_player_profile: {
+        Args: { p_player_id: string }
+        Returns: {
+          contract_expires: string
+          current_club_team_image: string
+          current_club_team_name: string
+          dob: string
+          full_name: string
+          height: number
+          joined_at: string
+          last_contract_extension: string
+          main_position: string
+          market_value: number
+          pob: string
+          preferred_foot: string
+          weight: number
+        }[]
+      }
       get_player_summary: {
         Args: { p_player_id: string }
         Returns: {

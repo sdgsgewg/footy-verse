@@ -1,16 +1,19 @@
-import { NationalityResponse } from "@/types/player";
 import RecordRow from "./RecordRow";
 import ImageWrapper from "@/components/shared/ImageWrapper";
+import { PlayerNationalityListItem } from "@/types/player-nationality";
+import { useTranslations } from "next-intl";
 
 interface PlayerNationalitiesRecordDataProps {
-  nationalities: NationalityResponse[];
+  nationalities: PlayerNationalityListItem[];
 }
 
 const PlayerNationalitiesRecordData = ({
   nationalities,
 }: PlayerNationalitiesRecordDataProps) => {
+  const tLabels = useTranslations("public.players.data.profile.labels");
+
   return (
-    <RecordRow label="Nationality">
+    <RecordRow label={tLabels("nationality")}>
       <div className="flex flex-col gap-1.5">
         {nationalities.map((nation, index) => (
           <div key={index} className="flex flex-row items-center gap-2">

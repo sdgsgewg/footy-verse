@@ -1,4 +1,43 @@
 {
   "title": "Pemain",
-  "description": "Jelajahi pemain sepak bola profesional."
+  "description": "Jelajahi pemain sepak bola profesional.",
+
+  "summary": {
+    "labels": {
+      "dob": "Tanggal Lahir",
+      "pob": "Tempat Lahir",
+      "height": "Tinggi",
+      "nationality": "Kebangsaan",
+      "position": "Posisi",
+      "nationalPlayer": "Pemain Nasional"
+    }
+  },
+
+  "data": {
+    "title": "Data Pemain",
+
+    "profile": {
+      "labels": {
+        "name": "Nama",
+        "dob": "Tanggal Lahir",
+        "pob": "Tempat Lahir",
+        "height": "Tinggi",
+        "weight": "Berat",
+        "position": "Posisi",
+        "preferredFoot": "Kaki Dominan",
+        "nationality": "Kebangsaan",
+        "club": "Klub",
+        "marketValue": "Nilai Pasar",
+        "joined": "Tanggal Bergabung",
+        "contractExpires": "Kontrak Berakhir",
+        "lastContractExtension": "Perpanjangan Kontrak Terakhir"
+      }
+    },
+
+    "position": {
+      "title": "Posisi",
+      "mainPosition": "Posisi Utama",
+      "otherPositions": "Posisi Lainnya"
+    }
+  }
 }

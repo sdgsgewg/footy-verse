@@ -10,14 +10,9 @@ import {
   DbGroupedPlayerListRpcRow,
   ClubTeamResponse,
   NationalityResponse,
+  DbPlayerProfileRpcRow,
+  PlayerProfileResponse,
 } from "@/types/player";
-
-import {
-  getCurrentClubTeam,
-  getMainPosition,
-  getNationalities,
-  getOtherPositions,
-} from "./selector";
 
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
@@ -184,39 +179,14 @@ export function mapPlayerEditResponse(
 export function mapPlayerDetailResponse(
   player: DbPlayerDetailRow,
 ): PlayerDetailResponse {
-  const dob = formatDateOfBirth(player.dob);
-  const height = formatPlayerHeight(player.height);
-  const weight = formatPlayerWeight(player.weight);
-  const marketValue = formatEuroValue(player.market_value ?? 0);
-
-  const mainPosition = getMainPosition(player.player_positions);
-  const otherPositions = getOtherPositions(player.player_positions);
-
-  const nationalities = getNationalities(player.player_nationalities);
-
-  const currentClubTeam = getCurrentClubTeam(player);
-
   return {
     id: player.id,
     imageUrl:
-      getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image) ?? null,
+      getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image) ??
+      IMAGES.COMMON.DEFAULT_PLAYER,
     fullName: player.full_name,
     shortName: player.short_name,
     slug: player.slug,
-
-    profile: {
-      fullName: player.full_name,
-      dob,
-      pob: player.pob,
-      height,
-      weight,
-      preferredFoot: player.preferred_foot,
-      marketValue,
-      mainPosition,
-      otherPositions,
-      nationalities,
-      currentClubTeam: currentClubTeam ?? null,
-    },
   };
 }
 
@@ -259,5 +229,47 @@ export function mapPlayerSummaryResponse(
     ),
     joinedAt: player.joined_at ? formatDate(player.joined_at) : null,
     contractEnd: player.contract_end ? formatDate(player.contract_end) : null,
+  };
+}
+
+export function mapPlayerProfileResponse(
+  player: DbPlayerProfileRpcRow,
+): PlayerProfileResponse {
+  const dob = formatDateOfBirth(player.dob);
+  const height = formatPlayerHeight(player.height);
+  const weight = formatPlayerWeight(player.weight);
+  const marketValue = formatEuroValue(player.market_value);
+
+  const currentClubTeam: ClubTeamResponse | null =
+    player.current_club_team_image || player.current_club_team_name
+      ? {
+          imageUrl: player.current_club_team_image
+            ? getImageUrl(
+                "club",
+                STORAGE_BUCKETS.CLUBS,
+                player.current_club_team_image,
+              )
+            : IMAGES.COMMON.DEFAULT_CLUB,
+          name: player.current_club_team_name ?? "",
+        }
+      : null;
+
+  return {
+    fullName: player.full_name,
+    dob,
+    pob: player.pob,
+    height,
+    weight,
+    mainPosition: player.main_position,
+    preferredFoot: player.preferred_foot,
+    currentClubTeam,
+    marketValue,
+    joinedAt: player.joined_at ? formatDate(player.joined_at) : "-",
+    contractExpires: player.contract_expires
+      ? formatDate(player.contract_expires)
+      : "-",
+    lastContractExtension: player.last_contract_extension
+      ? formatDate(player.last_contract_extension)
+      : "-",
   };
 }

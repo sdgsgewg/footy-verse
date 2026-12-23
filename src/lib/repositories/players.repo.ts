@@ -4,6 +4,7 @@ import {
   mapPlayerDetailResponse,
   mapPlayerEditResponse,
   mapPlayerListItem,
+  mapPlayerProfileResponse,
   mapPlayerSummaryResponse,
 } from "../players/mapper";
 import { ENTITY_CONFIG } from "@/config/entities";
@@ -27,6 +28,8 @@ import {
   PlayerUpdateInput,
   DbPlayerListRpcRow,
   DbGroupedPlayerListRpcRow,
+  PlayerProfileResponse,
+  DbPlayerProfileRpcRow,
 } from "@/types/player";
 import { createPaginatedResponse } from "../pagination";
 import { createEntityActivityLog } from "./activity-logs.repo";
@@ -324,6 +327,29 @@ export async function getPlayerSummaryRepo(
   const row = data[0] as DbPlayerSummaryRpcRow;
 
   return mapPlayerSummaryResponse(row);
+}
+
+/**
+ *
+ * @param id
+ * @returns PlayerProfileResponse | null
+ */
+export async function getPlayerProfileRepo(
+  id: string,
+): Promise<PlayerProfileResponse | null> {
+  const supabase = await getSupabase();
+
+  const { data, error } = await supabase.rpc("get_player_profile", {
+    p_player_id: id,
+  });
+
+  if (error) throw error;
+
+  if (!data) return null;
+
+  const row = data[0] as DbPlayerProfileRpcRow;
+
+  return mapPlayerProfileResponse(row);
 }
 
 /**

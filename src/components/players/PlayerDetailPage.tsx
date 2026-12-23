@@ -1,10 +1,12 @@
 "use client";
 
-import { usePlayerDetail, usePlayerSummary } from "@/hooks/dashboard/players";
+import { usePlayerProfile, usePlayerSummary } from "@/hooks/dashboard/players";
 import { PlayerLookupResponse } from "@/types/player";
 import PlayerDetailPageLayout from "../layout/detail-page/PlayerDetailPageLayout";
 import EntityLoading from "../feedback/loading/EntityLoading";
 import ErrorState from "../feedback/ErrorState";
+import { usePlayerNationalities } from "@/hooks/dashboard/player-nationalities";
+import { usePlayerPositions } from "@/hooks/dashboard/player-positions";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -14,19 +16,29 @@ interface Props {
 export default function PlayerDetailPage({ playerLookup, returnTo }: Props) {
   const {
     playerSummary,
-    isLoading: isLoadingPlayerSummary,
+    isLoading: isPlayerSummaryLoading,
     error: errorPlayerSummary,
     refetch: refetchPlayerSummary,
   } = usePlayerSummary(playerLookup.id);
 
   const {
-    player,
-    isLoading: isLoadingPlayerDetail,
-    error: errorPlayerDetail,
-    refetch: refetchPlayerDetail,
-  } = usePlayerDetail(playerLookup.id);
+    playerProfile,
+    isLoading: isPlayerProfileLoading,
+    error: errorPlayerProfile,
+    refetch: refetchPlayerProfile,
+  } = usePlayerProfile(playerLookup.id);
 
-  if (!playerSummary && isLoadingPlayerSummary) {
+  const { playerNationalities, isLoading: isPlayerNationalitiesLoading } =
+    usePlayerNationalities(playerLookup.id);
+
+  const {
+    playerPositions,
+    isLoading: isPlayerPositionsLoading,
+    error: errorPlayerPositions,
+    refetch: refetchPlayerPositions,
+  } = usePlayerPositions(playerLookup.id);
+
+  if (!playerSummary && isPlayerSummaryLoading) {
     return <EntityLoading entity="player" />;
   }
 
@@ -39,28 +51,49 @@ export default function PlayerDetailPage({ playerLookup, returnTo }: Props) {
   }
 
   // Initial request is still loading and no cached player data is available yet.
-  if (!player && isLoadingPlayerDetail) {
+  if (!playerProfile && isPlayerProfileLoading) {
     return <EntityLoading entity="player" />;
   }
 
   // Initial request failed before any player data could be loaded.
-  if (!player && errorPlayerDetail) {
-    return <ErrorState onRetry={() => void refetchPlayerDetail()} />;
+  if (!playerProfile && errorPlayerProfile) {
+    return <ErrorState onRetry={() => void refetchPlayerProfile()} />;
   }
 
   // Fallback: no player data is available even though loading has finished.
-  if (!player) {
-    return <ErrorState onRetry={() => void refetchPlayerDetail()} />;
+  if (!playerProfile) {
+    return <ErrorState onRetry={() => void refetchPlayerProfile()} />;
   }
 
-  const { shortName } = player;
+  if (!playerNationalities && isPlayerNationalitiesLoading) {
+    return <EntityLoading entity="player" />;
+  }
+
+  // Initial request is still loading and no cached player data is available yet.
+  if (!playerPositions && isPlayerPositionsLoading) {
+    return <EntityLoading entity="player" />;
+  }
+
+  // Initial request failed before any player data could be loaded.
+  if (!playerPositions && errorPlayerPositions) {
+    return <ErrorState onRetry={() => void refetchPlayerPositions()} />;
+  }
+
+  // Fallback: no player data is available even though loading has finished.
+  if (!playerPositions) {
+    return <ErrorState onRetry={() => void refetchPlayerPositions()} />;
+  }
+
+  const { shortName } = playerSummary;
 
   return (
     <PlayerDetailPageLayout
       title={shortName}
       playerLookup={playerLookup}
       playerSummary={playerSummary}
-      player={player}
+      playerProfile={playerProfile}
+      playerNationalities={playerNationalities}
+      playerPositions={playerPositions}
       returnTo={returnTo}
     />
   );

@@ -1,4 +1,43 @@
 {
   "title": "Players",
-  "description": "Browse professional football players."
+  "description": "Browse professional football players.",
+
+  "summary": {
+    "labels": {
+      "dob": "Date of Birth",
+      "pob": "Place of Birth",
+      "height": "Height",
+      "nationality": "Nationality",
+      "position": "Position",
+      "nationalPlayer": "National Player"
+    }
+  },
+
+  "data": {
+    "title": "Player Data",
+
+    "profile": {
+      "labels": {
+        "name": "Name",
+        "dob": "Date of Birth",
+        "pob": "Place of Birth",
+        "height": "Height",
+        "weight": "Weight",
+        "position": "Position",
+        "preferredFoot": "Preferred Foot",
+        "nationality": "Nationality",
+        "club": "Club",
+        "marketValue": "Market Value",
+        "joined": "Joined",
+        "contractExpires": "Contract Expires",
+        "lastContractExtension": "Last Contract Extension"
+      }
+    },
+
+    "position": {
+      "title": "Positions",
+      "mainPosition": "Main Position",
+      "otherPositions": "Other Positions"
+    }
+  }
 }

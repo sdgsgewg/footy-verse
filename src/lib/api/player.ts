@@ -5,6 +5,7 @@ import {
   PlayerDetailResponse,
   PlayerEditResponse,
   PlayerListResponse,
+  PlayerProfileResponse,
   PlayerQuery,
   PlayerSummaryResponse,
 } from "@/types/player";
@@ -88,6 +89,21 @@ export const fetchPlayerSummary = async (
 ): Promise<PlayerSummaryResponse> => {
   const { data } = await apiClient.get<ApiResponse<PlayerSummaryResponse>>(
     `${baseRoute}/${id}/summary`,
+  );
+
+  return data.data;
+};
+
+/**
+ *
+ * @param id
+ * @returns PlayerProfileResponse
+ */
+export const fetchPlayerProfile = async (
+  id: string,
+): Promise<PlayerProfileResponse> => {
+  const { data } = await apiClient.get<ApiResponse<PlayerProfileResponse>>(
+    `${baseRoute}/${id}/profile`,
   );
 
   return data.data;

@@ -6,12 +6,15 @@ import RecordData from "../../shared/summary/RecordData";
 import ClubCard from "./ClubCard";
 import MarketValueCard from "../../shared/summary/MarketValueCard";
 import EntitySummaryLayout from "@/components/shared/summary/EntitySummaryLayout";
+import { useTranslations } from "next-intl";
 
 interface Props {
   summary: PlayerSummaryResponse;
 }
 
 const PlayerSummary = ({ summary }: Props) => {
+  const tLabels = useTranslations("public.players.summary.labels");
+
   const {
     shortName,
     imageUrl,
@@ -61,28 +64,28 @@ const PlayerSummary = ({ summary }: Props) => {
       information={
         <div className="grid grid-cols-3 sm:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-6">
           <RecordData
-            label="Date of Birth"
+            label={tLabels("dob")}
             content={{
               text: dob,
             }}
           />
 
           <RecordData
-            label="Place of Birth"
+            label={tLabels("pob")}
             content={{
               text: pob,
             }}
           />
 
           <RecordData
-            label="Height"
+            label={tLabels("height")}
             content={{
               text: height,
             }}
           />
 
           <RecordData
-            label="Nationality"
+            label={tLabels("nationality")}
             content={{
               text: currentNationalityName,
               imageUrl: currentNationalityImageUrl,
@@ -90,7 +93,7 @@ const PlayerSummary = ({ summary }: Props) => {
           />
 
           <RecordData
-            label="Position"
+            label={tLabels("position")}
             content={{
               text: mainPosition,
             }}
@@ -98,7 +101,7 @@ const PlayerSummary = ({ summary }: Props) => {
 
           {currentNationalTeamName && (
             <RecordData
-              label="National Player"
+              label={tLabels("nationalPlayer")}
               content={{
                 text: currentNationalTeamName,
                 imageUrl: currentNationalTeamImageUrl,

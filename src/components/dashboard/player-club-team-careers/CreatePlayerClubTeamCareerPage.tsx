@@ -29,7 +29,7 @@ export default function CreatePlayerClubTeamCareerPage({
   );
 
   const { playerClubTeamCareers } = usePlayerClubTeamCareers({
-    playerId: player?.id,
+    playerId: playerLookup.id,
   });
 
   const { submit, isSubmitting } = usePlayerClubTeamCareerSubmit(playerLookup);

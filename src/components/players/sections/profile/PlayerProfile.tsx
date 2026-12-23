@@ -1,39 +1,48 @@
 import React from "react";
-import { PlayerDetailResponse } from "@/types/player";
+import { PlayerProfileResponse } from "@/types/player";
 import RecordData from "./RecordData";
 import PlayerNationalitiesRecordData from "./PlayerNationalitiesRecordData";
 import PlayerCurrentClubRecordData from "./PlayerCurrentClubRecordData";
+import { PlayerNationalityListItem } from "@/types/player-nationality";
+import { useTranslations } from "next-intl";
 
 interface Props {
-  player: PlayerDetailResponse;
+  playerProfile: PlayerProfileResponse;
+  playerNationalities: PlayerNationalityListItem[];
 }
 
-const PlayerProfile = ({ player }: Props) => {
+const PlayerProfile = ({ playerProfile, playerNationalities }: Props) => {
+  const tLabels = useTranslations("public.players.data.profile.labels");
+
   const {
     fullName,
     dob,
     pob,
     height,
     weight,
+    mainPosition,
     preferredFoot,
-    marketValue,
-    nationalities,
     currentClubTeam,
-  } = player.profile;
+    marketValue,
+    joinedAt,
+    contractExpires,
+    lastContractExtension,
+  } = playerProfile;
 
   return (
     <div className="h-full">
-      <RecordData label="Name" value={fullName} />
+      <RecordData label={tLabels("name")} value={fullName} />
 
-      <RecordData label="Date of Birth" value={dob} />
-      <RecordData label="Place of Birth" value={pob} />
-      <RecordData label="Height" value={height} />
-      <RecordData label="Weight" value={weight} />
-      <RecordData label="Preferred Foot" value={preferredFoot} />
+      <RecordData label={tLabels("dob")} value={dob} />
+      <RecordData label={tLabels("pob")} value={pob} />
+      <RecordData label={tLabels("height")} value={height} />
+      <RecordData label={tLabels("weight")} value={weight} />
+      <RecordData label={tLabels("position")} value={mainPosition} />
+      <RecordData label={tLabels("preferredFoot")} value={preferredFoot} />
 
       {/* Nationalities */}
-      {nationalities && nationalities.length > 0 && (
-        <PlayerNationalitiesRecordData nationalities={nationalities} />
+      {playerNationalities && playerNationalities.length > 0 && (
+        <PlayerNationalitiesRecordData nationalities={playerNationalities} />
       )}
 
       {/* Current Club */}
@@ -41,7 +50,14 @@ const PlayerProfile = ({ player }: Props) => {
         <PlayerCurrentClubRecordData club={currentClubTeam} />
       )}
 
-      <RecordData label="Market Value" value={marketValue} />
+      <RecordData label={tLabels("marketValue")} value={marketValue} />
+
+      <RecordData label={tLabels("joined")} value={joinedAt} />
+      <RecordData label={tLabels("contractExpires")} value={contractExpires} />
+      <RecordData
+        label={tLabels("lastContractExtension")}
+        value={lastContractExtension}
+      />
     </div>
   );
 };

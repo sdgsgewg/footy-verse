@@ -1,6 +1,4 @@
 import { PaginatedResponse } from "../api";
-import { PlayerNationalityResponse } from "../player-nationality";
-import { PlayerPositionResponse } from "../player-position";
 import { PositionResponse } from "../position";
 import { PositionCategoryResponse } from "../position-category";
 
@@ -54,6 +52,16 @@ export interface GroupedPlayerListItem {
 
 // Model For Edit
 
+interface PlayerPositionEditResponse {
+  positionId: string;
+  displayOrder: number;
+}
+
+export interface PlayerNationalityEditResponse {
+  nationId: string;
+  displayOrder: number;
+}
+
 export interface PlayerEditResponse {
   id: string;
   slug: string;
@@ -69,8 +77,8 @@ export interface PlayerEditResponse {
 
   preferredFoot: string;
 
-  positions: PlayerPositionResponse[];
-  nationalities: PlayerNationalityResponse[];
+  positions: PlayerPositionEditResponse[];
+  nationalities: PlayerNationalityEditResponse[];
 }
 
 // Model View Detail
@@ -102,27 +110,25 @@ export interface PlayerSummaryResponse {
   contractEnd: string | null;
 }
 
+export interface PlayerProfileResponse {
+  fullName: string;
+  dob: string;
+  pob: string;
+  height: string;
+  weight: string;
+  mainPosition: string;
+  preferredFoot: string;
+  currentClubTeam: ClubTeamResponse | null;
+  marketValue: string;
+  joinedAt: string;
+  contractExpires: string;
+  lastContractExtension: string;
+}
+
 export interface PlayerDetailResponse {
   id: string;
   imageUrl: string | null;
   fullName: string;
   shortName: string;
   slug: string;
-
-  profile: {
-    fullName: string;
-    dob: string;
-    pob: string;
-    height: string;
-    weight: string;
-    preferredFoot: string;
-    marketValue: string;
-
-    mainPosition: PositionResponse;
-    otherPositions: PositionResponse[];
-
-    nationalities: NationalityResponse[];
-
-    currentClubTeam: ClubTeamResponse | null;
-  };
 }

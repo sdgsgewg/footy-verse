@@ -1,6 +1,6 @@
-// Helper for other entity
+import { PositionResponse } from "../position";
 
 export interface PlayerPositionResponse {
-  positionId: string;
-  displayOrder: number;
+  mainPosition: PositionResponse;
+  otherPositions: PositionResponse[];
 }

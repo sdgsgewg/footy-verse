@@ -1,4 +1,4 @@
-import { NationalitySummary } from "../nationality";
+import { Nationality, NationalitySummary } from "../nationality";
 import { PlayerNationality } from "./database";
 
 export type DbPlayerNationalityRow = Pick<
@@ -7,3 +7,9 @@ export type DbPlayerNationalityRow = Pick<
 > & {
   nationality: NationalitySummary;
 };
+
+export type DbPlayerNationalityListRpcRow = Pick<
+  PlayerNationality,
+  "id" | "display_order"
+> &
+  Pick<Nationality, "image" | "name">;

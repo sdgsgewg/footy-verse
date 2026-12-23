@@ -6,7 +6,7 @@ import { playerKeys } from "@/lib/react-query/keys/playerKeys";
 export function usePlayerSummary(id: string, enabled = true) {
   const query = useQuery({
     queryKey: playerKeys.summary(id),
-    queryFn: () => fetchPlayerSummary(id!),
+    queryFn: () => fetchPlayerSummary(id),
     enabled: enabled && !!id,
     ...queryConfig,
   });

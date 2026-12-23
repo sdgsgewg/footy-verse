@@ -1,6 +1,6 @@
-// Helper for other entity
-
-export interface PlayerNationalityResponse {
-  nationId: string;
+export interface PlayerNationalityListItem {
+  id: string;
+  imageUrl: string;
+  name: string;
   displayOrder: number;
 }
