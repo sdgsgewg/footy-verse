@@ -35,7 +35,6 @@ const createEmptyPlayerForm = (): PlayerFormValues => ({
 
   height: null,
   weight: null,
-  market_value: null,
 
   positions: [],
   nationalities: [],
@@ -60,7 +59,6 @@ function mapPlayer(player: PlayerEditResponse): PlayerFormValues {
 
     height: player.height,
     weight: player.weight,
-    market_value: player.marketValue,
 
     positions: player.positions.map((position) => ({
       position_id: position.positionId,
@@ -99,7 +97,6 @@ export function usePlayerForm({ player, onSubmit }: UsePlayerFormOptions) {
           preferred_foot: value.preferred_foot,
           height: value.height,
           weight: value.weight,
-          market_value: value.market_value,
           positions: value.positions,
           nationalities: value.nationalities,
         },

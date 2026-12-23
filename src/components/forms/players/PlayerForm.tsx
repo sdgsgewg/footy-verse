@@ -189,18 +189,6 @@ const PlayerForm = ({
               />
             )}
           </form.Field>
-
-          {/* Market Value */}
-          <form.Field name="market_value">
-            {(field) => (
-              <NumberField
-                field={field}
-                label={tLabels("marketValue")}
-                placeholder={tPlaceholders("marketValue")}
-                required
-              />
-            )}
-          </form.Field>
         </div>
 
         <div className="space-y-5">

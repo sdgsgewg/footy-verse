@@ -12,6 +12,8 @@ export function formatEuroValue(
 ): string {
   const decimals = options?.decimals ?? 2;
 
+  if (!value) return `-`;
+
   if (value == 0) return `€${value}`;
 
   if (value >= 1_000_000_000) {

@@ -21,8 +21,6 @@ export const playerFormSchema = z.object({
 
   weight: z.number().positive().nullable(),
 
-  market_value: z.number().nonnegative().nullable(),
-
   positions: playerPositionMutationSchema.array(),
 
   nationalities: playerNationalityMutationSchema.array(),

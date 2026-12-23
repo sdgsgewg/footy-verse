@@ -19,7 +19,6 @@ export const playerMutationSchema = z.object({
   preferred_foot: z.union([prefFootSchema, z.literal("")]),
   height: z.number().positive().min(100).max(250).nullable(),
   weight: z.number().positive().nullable(),
-  market_value: z.number().nonnegative().nullable(),
   positions: playerPositionMutationSchema.array(),
   nationalities: playerNationalityMutationSchema.array(),
 });

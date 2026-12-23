@@ -994,7 +994,7 @@ export type Database = {
           height: number
           id: string
           image: string | null
-          market_value: number
+          market_value: number | null
           pob: string
           preferred_foot: string
           short_name: string
@@ -1010,7 +1010,7 @@ export type Database = {
           height: number
           id?: string
           image?: string | null
-          market_value: number
+          market_value?: number | null
           pob: string
           preferred_foot: string
           short_name: string
@@ -1025,7 +1025,7 @@ export type Database = {
           height?: number
           id?: string
           image?: string | null
-          market_value?: number
+          market_value?: number | null
           pob?: string
           preferred_foot?: string
           short_name?: string

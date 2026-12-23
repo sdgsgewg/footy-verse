@@ -14,7 +14,6 @@ export function getPlayerInputFromFormData(formData: FormData) {
     preferred_foot: parseStringField(formData, "preferred_foot"),
     height: parseNumberField(formData, "height"),
     weight: parseNumberField(formData, "weight"),
-    market_value: parseNumberField(formData, "market_value"),
     positions: parseJsonField(formData, "positions", []),
     nationalities: parseJsonField(formData, "nationalities", []),
   };
