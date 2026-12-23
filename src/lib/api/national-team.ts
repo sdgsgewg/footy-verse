@@ -29,7 +29,7 @@ export const fetchNationalTeams = async (
 /**
  *
  * @param nationId
- * @returns NationalTeamEditResponse
+ * @returns NationalTeamEditResponse[]
  */
 export const fetchNationalTeamEdit = async (
   nationId: string,

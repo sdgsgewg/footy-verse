@@ -2,53 +2,68 @@
 
 import { useForm } from "@tanstack/react-form";
 import { useMemo } from "react";
+
 import { AgeGroup } from "@/enums/AgeGroup";
 import { SquadType } from "@/enums/SquadType";
-import { clubTeamMutationSchema } from "@/lib/validations/club-teams.schema";
-import { ClubTeamEditResponse, UpsertClubTeamInput } from "@/types/club-team";
+
+import { ClubTeamEditResponse, UpsertClubTeamsInput } from "@/types/club-team";
+import {
+  clubTeamFormSchema,
+  ClubTeamFormValues,
+} from "@/lib/validations/club-teams/club-teams-form.schema";
 
 interface UseClubTeamFormOptions {
-  clubTeam?: ClubTeamEditResponse;
-  onSubmit: (payload: UpsertClubTeamInput) => void;
+  clubTeams?: ClubTeamEditResponse[];
+  onSubmit: (payload: UpsertClubTeamsInput) => void;
 }
 
-const createEmptyClubTeamForm = (): UpsertClubTeamInput => ({
+const createEmptyClubTeam = (): ClubTeamFormValues["clubTeams"][number] => ({
+  id: null,
   squad_type: "",
   age_group: "",
 });
 
-function mapClubTeam(clubTeam: ClubTeamEditResponse): UpsertClubTeamInput {
-  const { squadType, ageGroup } = clubTeam;
+const createEmptyForm = (): ClubTeamFormValues => ({
+  clubTeams: [createEmptyClubTeam()],
+});
 
+function mapClubTeams(clubTeams: ClubTeamEditResponse[]): ClubTeamFormValues {
   return {
-    squad_type: squadType as SquadType,
-    age_group: ageGroup as AgeGroup,
+    clubTeams: clubTeams.map((ct) => ({
+      id: ct.id,
+      squad_type: ct.squadType as SquadType,
+      age_group: ct.ageGroup as AgeGroup,
+    })),
   };
 }
 
 export function useClubTeamForm({
-  clubTeam,
+  clubTeams,
   onSubmit,
 }: UseClubTeamFormOptions) {
   const defaultValues = useMemo(
-    () => (clubTeam ? mapClubTeam(clubTeam) : createEmptyClubTeamForm()),
-    [clubTeam],
+    () =>
+      clubTeams && clubTeams.length > 0
+        ? mapClubTeams(clubTeams)
+        : createEmptyForm(),
+    [clubTeams],
   );
 
   const form = useForm({
     defaultValues,
 
     validators: {
-      onMount: clubTeamMutationSchema,
-      onChange: clubTeamMutationSchema,
-      onSubmit: clubTeamMutationSchema,
+      onMount: clubTeamFormSchema,
+      onChange: clubTeamFormSchema,
+      onSubmit: clubTeamFormSchema,
     },
 
     onSubmit: async ({ value }) => {
-      const payload: UpsertClubTeamInput = {
-        squad_type: value.squad_type,
-        age_group: value.age_group,
-      };
+      const payload: UpsertClubTeamsInput = value.clubTeams.map((ct) => ({
+        id: ct.id,
+        squad_type: ct.squad_type,
+        age_group: ct.age_group,
+      }));
 
       onSubmit(payload);
     },

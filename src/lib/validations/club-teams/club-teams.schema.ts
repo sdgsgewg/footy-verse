@@ -1,10 +1,11 @@
 import { z } from "zod";
-import { idSchema } from "./primitives.schema";
-import { ageGroupSchema, squadTypeSchema } from "./enums.schema";
+import { idSchema } from "../primitives.schema";
+import { ageGroupSchema, squadTypeSchema } from "../enums.schema";
 import { SquadType } from "@/enums/SquadType";
 
 export const clubTeamMutationSchema = z
   .object({
+    id: idSchema.optional().nullable(),
     squad_type: z.union([squadTypeSchema, z.literal("")]),
     age_group: z
       .union([ageGroupSchema, z.literal("")])
@@ -36,15 +37,7 @@ export const clubTeamMutationSchema = z
 
 export const createClubTeamSchema = clubTeamMutationSchema;
 
-export const updateClubTeamSchema = clubTeamMutationSchema;
-
-export const clubTeamSchema = clubTeamMutationSchema.extend({
-  id: idSchema,
-  created_at: z.string(),
-  updated_at: z.string().nullable(),
-});
-
-export const clubTeamsSchema = z.array(clubTeamSchema);
+export const upsertClubTeamsSchema = clubTeamMutationSchema.array().min(1);
 
 export const clubTeamsQuerySchema = z.object({
   squadType: squadTypeSchema.optional(),

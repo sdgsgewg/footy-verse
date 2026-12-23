@@ -11,11 +11,11 @@ import FormContentWrapper from "../base/FormContentWrapper";
 
 import { useNationalTeamForm } from "@/hooks/dashboard/national-teams";
 import { useCrudFormState } from "@/hooks/crud";
+
 import NationalTeamSection from "./NationalTeamSection";
 
 interface Props {
   nationalTeams?: NationalTeamEditResponse[];
-
   loading?: boolean;
   onSubmit: (payload: UpsertNationalTeamsInput) => void;
 }

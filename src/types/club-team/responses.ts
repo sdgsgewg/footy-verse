@@ -18,7 +18,6 @@ export interface ClubTeamEditResponse {
   id: string;
   squadType: string;
   ageGroup: string | null;
-  clubId: string;
 }
 
 // Model for Detail

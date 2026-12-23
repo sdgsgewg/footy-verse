@@ -8,7 +8,6 @@ import { authorizeManageContent } from "@/lib/auth/api-authorization";
 import {
   deleteClubTeamService,
   getClubTeamDetailService,
-  updateClubTeamService,
 } from "@/lib/services/club-teams.service";
 
 type ClubTeamRouteContext = {
@@ -23,27 +22,6 @@ export async function GET(_request: Request, context: ClubTeamRouteContext) {
     if (!data) {
       return errorResponse(new NotFoundError("Club team not found"));
     }
-
-    return successResponse(data);
-  } catch (error) {
-    return errorResponse(error);
-  }
-}
-
-export async function PUT(request: Request, context: ClubTeamRouteContext) {
-  try {
-    await authorizeManageContent();
-
-    const { clubId, teamId } = await context.params;
-
-    const currentClubTeam = await getClubTeamDetailService(teamId);
-
-    if (!currentClubTeam) {
-      return errorResponse(new NotFoundError("Club team not found"));
-    }
-
-    const body = await request.json();
-    const data = await updateClubTeamService(teamId, clubId, body);
 
     return successResponse(data);
   } catch (error) {

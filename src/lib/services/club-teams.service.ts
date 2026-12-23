@@ -1,19 +1,17 @@
-import { ClubTeamCreateInput, ClubTeamUpdateInput } from "@/types/club-team";
+import { UpsertClubTeamsInput } from "@/types/club-team";
 import {
-  createClubTeamRepo,
   deleteClubTeamRepo,
   getClubTeamDetailRepo,
   getClubTeamEditRepo,
   getClubTeamLookupRepo,
   getClubTeamsRepo,
-  updateClubTeamRepo,
+  upsertClubTeamsRepo,
 } from "../repositories/club-teams.repo";
 import { idSchema } from "../validations/primitives.schema";
 import {
   clubTeamsQuerySchema,
-  createClubTeamSchema,
-  updateClubTeamSchema,
-} from "../validations/club-teams.schema";
+  upsertClubTeamsSchema,
+} from "../validations/club-teams/club-teams.schema";
 
 export async function getClubTeamsService(query: unknown) {
   const parsed = clubTeamsQuerySchema.parse(query);
@@ -21,10 +19,10 @@ export async function getClubTeamsService(query: unknown) {
   return getClubTeamsRepo(parsed);
 }
 
-export async function getClubTeamEditService(id: string) {
-  const parsedId = idSchema.parse(id);
+export async function getClubTeamEditService(clubId: string) {
+  const parsedClubId = idSchema.parse(clubId);
 
-  return getClubTeamEditRepo(parsedId);
+  return getClubTeamEditRepo(parsedClubId);
 }
 
 export async function getClubTeamDetailService(id: string) {
@@ -33,32 +31,20 @@ export async function getClubTeamDetailService(id: string) {
   return getClubTeamDetailRepo(parsedId);
 }
 
-export async function getClubTeamLookupService(slug: string) {
-  const parsedId = idSchema.parse(slug);
+export async function getClubTeamLookupService(id: string) {
+  const parsedId = idSchema.parse(id);
 
   return getClubTeamLookupRepo(parsedId);
 }
 
-export async function createClubTeamService(
+export async function upsertClubTeamsService(
   clubId: string,
-  input: ClubTeamCreateInput,
+  input: UpsertClubTeamsInput,
 ) {
   const parsedClubId = idSchema.parse(clubId);
-  const parsed = createClubTeamSchema.parse(input);
+  const parsed = upsertClubTeamsSchema.parse(input);
 
-  return createClubTeamRepo(parsedClubId, parsed);
-}
-
-export async function updateClubTeamService(
-  teamId: string,
-  clubId: string,
-  input: ClubTeamUpdateInput,
-) {
-  const parsedTeamId = idSchema.parse(teamId);
-  const parsedClubId = idSchema.parse(clubId);
-  const parsed = updateClubTeamSchema.parse(input);
-
-  return updateClubTeamRepo(parsedTeamId, parsedClubId, parsed);
+  return upsertClubTeamsRepo(parsedClubId, parsed);
 }
 
 export async function deleteClubTeamService(id: string) {

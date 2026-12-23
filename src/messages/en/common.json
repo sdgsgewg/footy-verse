@@ -43,6 +43,7 @@
     "error": {
       "create": "Failed to add {entity}.",
       "update": "Failed to update {entity}.",
+      "upsert": "Failed to modify {entity}",
       "reorder": "Failed to reorder {entity}.",
       "delete": "Failed to delete {entity}.",
       "validation": "Please correct the highlighted fields.",

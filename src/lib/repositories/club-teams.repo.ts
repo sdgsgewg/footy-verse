@@ -2,16 +2,15 @@ import { createClient } from "@/utils/supabase/server";
 import { requireEntity } from "./helpers/require-entity";
 import { ENTITY_CONFIG } from "@/config/entities";
 import {
-  ClubTeamCreateInput,
   ClubTeamDetailResponse,
   ClubTeamEditResponse,
   ClubTeamFilter,
   ClubTeamListItem,
   ClubTeamLookupResponse,
-  ClubTeamUpdateInput,
-  DbClubTeamDetailRow,
   DbClubTeamDetailRpcRow,
+  DbClubTeamEditRow,
   DbClubTeamListRow,
+  UpsertClubTeamsInput,
 } from "@/types/club-team";
 import {
   mapClubTeamDetailResponse,
@@ -20,7 +19,6 @@ import {
 } from "../club-teams/mapper";
 import { createEntityActivityLog } from "./activity-logs.repo";
 import { ActivityLogAction } from "@/enums/ActivityLogAction";
-import { getChangedFields } from "./helpers/get-changed-field";
 
 async function getSupabase() {
   return createClient();
@@ -86,50 +84,26 @@ export async function getClubTeamsRepo(
   return (data ?? []).map(mapClubTeamListItem);
 }
 
-function getClubTeamDetailBaseQuery() {
-  return `
-    *,
-
-    club:clubs!club_teams_club_id_fkey(
-      id,
-      short_name,
-      image
-    ),
-
-    player_club_team_careers (
-      player_career:player_careers (
-        left_at,
-        
-        player:players (
-          id,
-          market_value
-        )
-      )
-    )
-  `;
-}
-
 /**
  *
- * @param id
- * @returns ClubTeamEditResponse | null
+ * @param clubId
+ * @returns ClubTeamEditResponse[]
  */
 export async function getClubTeamEditRepo(
-  id: string,
-): Promise<ClubTeamEditResponse | null> {
+  clubId: string,
+): Promise<ClubTeamEditResponse[]> {
   const supabase = await getSupabase();
 
   const { data, error } = await supabase
     .from(getClubTeamTable())
-    .select(getClubTeamDetailBaseQuery())
-    .eq("id", id)
-    .maybeSingle()
-    .overrideTypes<DbClubTeamDetailRow>();
+    .select("id, squad_type, age_group")
+    .eq("club_id", clubId)
+    .overrideTypes<DbClubTeamEditRow[]>();
 
   if (error) throw error;
-  if (!data) return null;
+  if (!data) return [];
 
-  return mapClubTeamEditResponse(data);
+  return data.map(mapClubTeamEditResponse);
 }
 
 /**
@@ -150,9 +124,9 @@ export async function getClubTeamDetailRepo(
 
   if (!data) return null;
 
-    const row = data[0] as DbClubTeamDetailRpcRow;
-  
-    return mapClubTeamDetailResponse(row);
+  const row = data[0] as DbClubTeamDetailRpcRow;
+
+  return mapClubTeamDetailResponse(row);
 }
 
 /**
@@ -180,90 +154,20 @@ export async function getClubTeamLookupRepo(
 /**
  *
  * @param clubId
- * @param clubTeam
- * @returns ClubTeamDetailResponse
+ * @param clubTeams
  */
-export async function createClubTeamRepo(
+export async function upsertClubTeamsRepo(
   clubId: string,
-  clubTeam: ClubTeamCreateInput,
-): Promise<ClubTeamDetailResponse> {
+  clubTeams: UpsertClubTeamsInput,
+): Promise<void> {
   const supabase = await getSupabase();
 
-  const { data: insertedClubTeam, error } = await supabase
-    .from(getClubTeamTable())
-    .insert({ ...clubTeam, club_id: clubId })
-    .select(`*`)
-    .single();
-
-  if (error) throw error;
-
-  const result = await getClubTeamDetailRepo(insertedClubTeam.id);
-  if (!result) {
-    throw new Error("Failed to retrieve created club team");
-  }
-
-  await createEntityActivityLog({
-    action: ActivityLogAction.CREATE,
-    entity: "clubTeam",
-    entityId: result.id,
-    name: result.name,
+  const { error } = await supabase.rpc("upsert_club_teams_trx", {
+    p_club_id: clubId,
+    p_club_teams: clubTeams ?? [],
   });
 
-  return result;
-}
-
-/**
- *
- * @param teamId
- * @param clubId
- * @param club
- * @returns ClubTeamEditResponse
- */
-export async function updateClubTeamRepo(
-  teamId: string,
-  clubId: string,
-  clubTeam: ClubTeamUpdateInput,
-): Promise<ClubTeamEditResponse> {
-  const supabase = await getSupabase();
-
-  const oldClubTeam = await requireEntity(
-    getClubTeamEditRepo,
-    teamId,
-    getClubTeamLabel(),
-  );
-
-  const { error } = await supabase
-    .from(getClubTeamTable())
-    .update({
-      ...clubTeam,
-      club_id: clubId,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", teamId);
-
   if (error) throw error;
-
-  const result = await getClubTeamEditRepo(teamId);
-  if (!result) {
-    throw new Error("Failed to retrieve updated club team");
-  }
-
-  const changes = getChangedFields(oldClubTeam, result, [
-    "squadType",
-    "ageGroup",
-    "clubId",
-  ] as const);
-
-  await createEntityActivityLog({
-    action: ActivityLogAction.UPDATE,
-    entity: "clubTeam",
-    entityId: result.id,
-    metadata: {
-      changes,
-    },
-  });
-
-  return result;
 }
 
 /**

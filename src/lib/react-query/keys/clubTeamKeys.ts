@@ -14,6 +14,5 @@ export const clubTeamKeys = {
 
   edits: () => [...clubTeamKeys.all, "edit"] as const,
 
-  edit: (clubId: string, teamId: string) =>
-    [...clubTeamKeys.edits(), clubId, teamId] as const,
+  edit: (clubId: string) => [...clubTeamKeys.edits(), clubId] as const,
 };

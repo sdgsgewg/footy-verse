@@ -26,8 +26,7 @@ const ClubTeamTable = ({
   const t = useTranslations("");
   const tColumn = useTranslations("dashboard.clubTeams.table.columns");
 
-  const { handleView, handleEdit, handleDelete } =
-    useClubTeamActions(clubLookup);
+  const { handleView, handleDelete } = useClubTeamActions(clubLookup);
 
   const columns: DataColumn<ClubTeamListItem>[] = [
     {
@@ -74,11 +73,6 @@ const ClubTeamTable = ({
       onView={
         showActions
           ? (team: ClubTeamListItem) => handleView(team.id)
-          : undefined
-      }
-      onEdit={
-        showActions
-          ? (team: ClubTeamListItem) => handleEdit(team.id)
           : undefined
       }
       onDelete={showActions ? handleDelete : undefined}

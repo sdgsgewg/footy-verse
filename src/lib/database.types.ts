@@ -1386,6 +1386,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      upsert_club_teams_trx: {
+        Args: { p_club_id: string; p_club_teams: Json }
+        Returns: undefined
+      }
       upsert_national_teams_trx: {
         Args: { p_nation_id: string; p_national_teams: Json }
         Returns: undefined

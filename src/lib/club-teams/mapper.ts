@@ -3,8 +3,8 @@ import {
   ClubTeamEditResponse,
   ClubTeamListItem,
   ClubTeamResponse,
-  DbClubTeamDetailRow,
   DbClubTeamDetailRpcRow,
+  DbClubTeamEditRow,
   DbClubTeamListRow,
   DbClubTeamRow,
 } from "@/types/club-team";
@@ -29,15 +29,14 @@ export function mapClubTeamListItem(
 }
 
 export function mapClubTeamEditResponse(
-  clubTeam: DbClubTeamDetailRow,
+  clubTeam: DbClubTeamEditRow,
 ): ClubTeamEditResponse {
-  const { id, squad_type, age_group, club_id } = clubTeam;
+  const { id, squad_type, age_group } = clubTeam;
 
   return {
     id,
     squadType: squad_type,
     ageGroup: age_group,
-    clubId: club_id,
   };
 }
 

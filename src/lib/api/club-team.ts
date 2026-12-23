@@ -30,17 +30,15 @@ export const fetchClubTeams = async (
 /**
  *
  * @param clubId
- * @param teamId
- * @returns ClubTeamEditResponse
+ * @returns ClubTeamEditResponse[]
  */
 export const fetchClubTeamEdit = async (
   clubId: string,
-  teamId: string,
-): Promise<ClubTeamEditResponse> => {
+): Promise<ClubTeamEditResponse[]> => {
   const { data } = await apiClient.get<{
     success: boolean;
-    data: ClubTeamEditResponse;
-  }>(`${baseRoute}/${clubId}/teams/${teamId}/edit`);
+    data: ClubTeamEditResponse[];
+  }>(`${baseRoute}/${clubId}/teams/edit`);
 
   return data.data;
 };
@@ -68,22 +66,8 @@ export const fetchClubTeamDetail = async (
  * @param clubId
  * @param payload
  */
-export const createClubTeam = async (clubId: string, payload: unknown) => {
+export const upsertClubTeams = async (clubId: string, payload: unknown) => {
   await apiClient.post(`${baseRoute}/${clubId}/teams`, payload);
-};
-
-/**
- *
- * @param clubId
- * @param teamId
- * @param payload
- */
-export const updateClubTeam = async (
-  clubId: string,
-  teamId: string,
-  payload: unknown,
-) => {
-  await apiClient.put(`${baseRoute}/${clubId}/teams/${teamId}`, payload);
 };
 
 /**

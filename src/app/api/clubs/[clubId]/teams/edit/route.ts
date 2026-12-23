@@ -3,16 +3,16 @@ import { NotFoundError } from "@/lib/errors/http-error";
 import { getClubTeamEditService } from "@/lib/services/club-teams.service";
 
 type ClubTeamRouteContext = {
-  params: Promise<{ clubId: string; teamId: string }>;
+  params: Promise<{ clubId: string }>;
 };
 
 export async function GET(_request: Request, context: ClubTeamRouteContext) {
   try {
-    const { teamId } = await context.params;
-    const data = await getClubTeamEditService(teamId);
+    const { clubId } = await context.params;
+    const data = await getClubTeamEditService(clubId);
 
     if (!data) {
-      return errorResponse(new NotFoundError("Club team not found"));
+      return errorResponse(new NotFoundError("Club teams not found"));
     }
 
     return successResponse(data);

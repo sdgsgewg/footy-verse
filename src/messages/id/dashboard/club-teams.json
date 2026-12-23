@@ -1,5 +1,10 @@
 {
   "form": {
+    "title": "Tim Klub",
+    "noData": "Belum ada tim klub yang ditambahkan.",
+    "instruction": "Mohon tambahkan minimal satu tim klub.",
+    "addInstruction": "Lengkapi semua kolom dalam catatan saat ini sebelum menambahkan tim klub lainnya.",
+
     "labels": {
       "squadType": "Tipe Skuad",
       "ageGroup": "Grup Usia"

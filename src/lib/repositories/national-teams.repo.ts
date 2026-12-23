@@ -120,7 +120,7 @@ function getNationalTeamDetailBaseQuery() {
 /**
  *
  * @param nationId
- * @returns NationalTeamEditResponse | null
+ * @returns NationalTeamEditResponse[]
  */
 export async function getNationalTeamEditRepo(
   nationId: string,

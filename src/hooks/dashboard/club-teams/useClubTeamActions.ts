@@ -1,34 +1,26 @@
 import { useTranslations } from "next-intl";
-import { ROUTES } from "@/constants/routes";
 import { useRouter } from "@/navigation";
 import { useDeleteClubTeam } from "./useDeleteClubTeam";
 import { ClubLookupResponse } from "@/types/club";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
 import { ClubTeamListItem } from "@/types/club-team";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 export function useClubTeamActions(clubLookup: ClubLookupResponse) {
   const tEntities = useTranslations("entities");
 
   const router = useRouter();
 
+  const baseRoute = ENTITY_CONFIG["club"]["dashboardRoute"];
+
   const deleteMutation = useDeleteClubTeam(clubLookup.id);
 
-  const handleCreate = () => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.CLUBS.BASE}/${clubLookup.slug}/teams/create`,
-    );
-  };
-
   const handleView = (teamId: string) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.CLUBS.BASE}/${clubLookup.slug}/teams/${teamId}`,
-    );
+    router.push(`${baseRoute}/${clubLookup.slug}/teams/${teamId}`);
   };
 
-  const handleEdit = (teamId: string) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.CLUBS.BASE}/${clubLookup.slug}/teams/${teamId}/edit`,
-    );
+  const handleUpsert = () => {
+    router.push(`${baseRoute}/${clubLookup.slug}/teams/modify`);
   };
 
   const handleDelete = useDeleteAction({
@@ -41,9 +33,8 @@ export function useClubTeamActions(clubLookup: ClubLookupResponse) {
   });
 
   return {
-    handleCreate,
     handleView,
-    handleEdit,
+    handleUpsert,
     handleDelete,
   };
 }

@@ -43,6 +43,7 @@
     "error": {
       "create": "Gagal menambahkan {entity}.",
       "update": "Gagal memperbarui {entity}.",
+      "upsert": "Gagal memodifikasi {entity}",
       "reorder": "Gagal mengurutkan {entity}.",
       "delete": "Gagal menghapus {entity}.",
       "validation": "Perbaiki field yang ditandai.",

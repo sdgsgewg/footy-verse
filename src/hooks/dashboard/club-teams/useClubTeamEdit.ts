@@ -3,26 +3,16 @@ import { queryConfig } from "@/lib/react-query/config/queryConfig";
 import { clubTeamKeys } from "@/lib/react-query/keys/clubTeamKeys";
 import { fetchClubTeamEdit } from "@/lib/api/club-team";
 
-interface UseClubTeamOptions {
-  clubId: string;
-  teamId: string;
-  enabled?: boolean;
-}
-
-export function useClubTeamEdit({
-  clubId,
-  teamId,
-  enabled = true,
-}: UseClubTeamOptions) {
+export function useClubTeamEdit(clubId: string, enabled = true) {
   const query = useQuery({
-    queryKey: clubTeamKeys.edit(clubId, teamId),
-    queryFn: () => fetchClubTeamEdit(clubId, teamId),
-    enabled: enabled && !!clubId && !!teamId,
+    queryKey: clubTeamKeys.edit(clubId),
+    queryFn: () => fetchClubTeamEdit(clubId),
+    enabled: enabled && !!clubId,
     ...queryConfig,
   });
 
   return {
     ...query,
-    clubTeam: query.data ?? null,
+    editClubTeams: query.data ?? [],
   };
 }

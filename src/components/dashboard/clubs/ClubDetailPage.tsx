@@ -9,10 +9,8 @@ import { useClubTeams } from "@/hooks/club-teams";
 import { ClubTeamTable } from "@/components/dashboard/clubs/table";
 import SectionHeader from "@/components/players/sections/SectionHeader";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/navigation";
-import { useParams } from "next/navigation";
-import { ROUTES } from "@/constants/routes";
 import ClubSummary from "@/components/dashboard/clubs/summary/ClubSummary";
+import { useClubTeamActions } from "@/hooks/dashboard/club-teams";
 
 interface Props {
   clubLookup: ClubLookupResponse;
@@ -20,12 +18,6 @@ interface Props {
 }
 
 const ClubDetailPage = ({ clubLookup, returnTo }: Props) => {
-  const { clubSlug } = useParams() as {
-    clubSlug: string;
-  };
-
-  const router = useRouter();
-
   const tClubTeamTable = useTranslations("dashboard.clubTeams.table");
 
   const { club, isLoading, error, refetch } = useClubDetail(clubLookup.id);
@@ -33,6 +25,8 @@ const ClubDetailPage = ({ clubLookup, returnTo }: Props) => {
   const { clubTeams } = useClubTeams({
     clubId: clubLookup.id,
   });
+
+  const { handleUpsert: handleUpsertClubTeam } = useClubTeamActions(clubLookup);
 
   // Initial request is still loading and no cached club data is available yet.
   if (!club && isLoading) {
@@ -49,12 +43,6 @@ const ClubDetailPage = ({ clubLookup, returnTo }: Props) => {
     return <ErrorState onRetry={() => void refetch()} />;
   }
 
-  const handleAddClubTeam = () => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.CLUBS.BASE}/${clubSlug}/teams/create`,
-    );
-  };
-
   const summary = <ClubSummary summary={club} />;
 
   const content = (
@@ -62,7 +50,7 @@ const ClubDetailPage = ({ clubLookup, returnTo }: Props) => {
       <section>
         <SectionHeader
           title={tClubTeamTable("title")}
-          onAdd={handleAddClubTeam}
+          onUpsert={handleUpsertClubTeam}
         />
 
         <ClubTeamTable

@@ -13,6 +13,13 @@ export type DbClubTeamListRow = Pick<
   club: DbClubRow;
 };
 
+// Club Team Edit
+
+export type DbClubTeamEditRow = Pick<
+  ClubTeam,
+  "id" | "squad_type" | "age_group"
+>;
+
 // Club Team Detail
 
 export type DbClubTeamDetailRow = ClubTeam & {

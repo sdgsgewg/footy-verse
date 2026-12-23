@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
-import { ROUTES } from "@/constants/routes";
 import { useRouter } from "@/navigation";
 import { useDeleteNationalTeam } from "./useDeleteNationalTeam";
 import { NationalityLookupResponse } from "@/types/nationality";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
 import { NationalTeamListItem } from "@/types/national-team";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 export function useNationalTeamActions(
   nationalityLookup: NationalityLookupResponse,
@@ -13,18 +13,16 @@ export function useNationalTeamActions(
 
   const router = useRouter();
 
+  const baseRoute = ENTITY_CONFIG["nationality"]["dashboardRoute"];
+
   const deleteMutation = useDeleteNationalTeam(nationalityLookup.id);
 
   const handleView = (teamId: string) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}/${nationalityLookup.slug}/teams/${teamId}`,
-    );
+    router.push(`${baseRoute}/${nationalityLookup.slug}/teams/${teamId}`);
   };
 
   const handleUpsert = () => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}/${nationalityLookup.slug}/teams/modify`,
-    );
+    router.push(`${baseRoute}/${nationalityLookup.slug}/teams/modify`);
   };
 
   const handleDelete = useDeleteAction({

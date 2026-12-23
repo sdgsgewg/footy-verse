@@ -32,16 +32,25 @@ export default function UpsertNationalTeamPage({ nationalityLookup }: Props) {
     nationalityLookup.id,
   );
 
-  const { nationalTeams } = useNationalTeams({
+  const { nationalTeams, loading: isNationalTeamsLoading } = useNationalTeams({
     nationId: nationalityLookup.id,
   });
 
-  const { editNationalTeams } = useNationalTeamEdit(nationalityLookup.id);
+  const { editNationalTeams, isLoading: isEditNationalTeamsLoading } =
+    useNationalTeamEdit(nationalityLookup.id);
 
   const { submit, isSubmitting } = useNationalTeamSubmit(nationalityLookup);
 
   // Initial request is still loading and no cached nationality data is available yet.
   if (!nationality && isLoading) {
+    return <EntityLoading entity="nationality" />;
+  }
+
+  if (isNationalTeamsLoading) {
+    return <EntityLoading entity="nationality" />;
+  }
+
+  if (isEditNationalTeamsLoading) {
     return <EntityLoading entity="nationality" />;
   }
 

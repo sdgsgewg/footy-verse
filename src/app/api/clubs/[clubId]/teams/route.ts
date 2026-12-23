@@ -6,8 +6,8 @@ import {
 } from "@/lib/api/response";
 import { authorizeManageContent } from "@/lib/auth/api-authorization";
 import {
-  createClubTeamService,
   getClubTeamsService,
+  upsertClubTeamsService,
 } from "@/lib/services/club-teams.service";
 import { ClubTeamQuery } from "@/types/club-team";
 
@@ -38,7 +38,7 @@ export async function POST(request: Request, context: ClubTeamRouteContext) {
     const { clubId } = await context.params;
 
     const body = await request.json();
-    const data = await createClubTeamService(clubId, body);
+    const data = await upsertClubTeamsService(clubId, body);
 
     return createdResponse(data);
   } catch (error) {

@@ -1,4 +1,4 @@
-import CreateClubTeamPage from "@/components/dashboard/club-teams/CreateClubTeamPage";
+import UpsertClubTeamPage from "@/components/dashboard/club-teams/UpsertClubTeamPage";
 import { getClubLookupService } from "@/lib/services/clubs.service";
 import { notFound } from "next/navigation";
 
@@ -15,5 +15,5 @@ export default async function Page({
     return notFound();
   }
 
-  return <CreateClubTeamPage clubLookup={clubLookup} />;
+  return <UpsertClubTeamPage clubLookup={clubLookup} />;
 }

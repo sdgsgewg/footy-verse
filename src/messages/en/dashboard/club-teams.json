@@ -1,5 +1,10 @@
 {
   "form": {
+    "title": "Club Teams",
+    "noData": "No club teams added.",
+    "instruction": "Please add at least one club team.",
+    "addInstruction": "Complete all fields in the current record before adding another club team.",
+
     "labels": {
       "squadType": "Squad Type",
       "ageGroup": "Age Group"
