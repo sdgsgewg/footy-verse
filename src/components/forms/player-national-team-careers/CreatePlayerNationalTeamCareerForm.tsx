@@ -10,13 +10,13 @@ import FormContentWrapper from "../base/FormContentWrapper";
 
 import { ComboboxField, DateField } from "../fields";
 
-import { useCreatePlayerNationalTeamCareerForm } from "@/hooks/dashboard/player-national-teams";
-
-import { useNationalTeams } from "@/hooks/national-teams";
-import { getNationalTeamOptions } from "@/lib/national-teams/options";
 import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
-import DynamicFormSection from "../shared/DynamicFormSection";
+import { useCreatePlayerNationalTeamCareerForm } from "@/hooks/dashboard/player-national-teams";
+import { useNationalTeamOptions } from "@/hooks/national-teams";
+
 import { parseDateString } from "@/lib/utils/date";
+
+import DynamicFormSection from "../shared/DynamicFormSection";
 import PlayerShirtNumberSection from "../shared/PlayerShirtNumberSection";
 
 interface Props {
@@ -40,9 +40,8 @@ const CreatePlayerNationalTeamCareerForm = ({
 
   const { isDirty, canSubmit } = useCrudFormState({ form });
 
-  const { nationalTeams } = useNationalTeams();
-
-  const nationalTeamOptions = getNationalTeamOptions(nationalTeams);
+  const { nationalTeamOptions, loading: isNationalTeamOptionsLoading } =
+    useNationalTeamOptions();
 
   return (
     <FormWrapper isDirty={isDirty}>
@@ -91,6 +90,7 @@ const CreatePlayerNationalTeamCareerForm = ({
                           field={field}
                           entityKey="nationalTeam"
                           label={tLabels("career.nation")}
+                          loading={isNationalTeamOptionsLoading}
                           options={nationalTeamOptions}
                           placeholder={tPlaceholders("career.nation") || ""}
                           required

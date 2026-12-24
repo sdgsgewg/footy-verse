@@ -94,11 +94,7 @@ const NationalityDetailPage = ({ nationalityLookup }: Props) => {
 
   const content = (
     <>
-      <NationalityFilterSection
-        nationalTeams={nationalTeams}
-        filters={filters}
-        updateFilter={updateFilter}
-      />
+      <NationalityFilterSection filters={filters} updateFilter={updateFilter} />
 
       <PlayerListSection
         teamType={TeamType.NATIONAL_TEAM}

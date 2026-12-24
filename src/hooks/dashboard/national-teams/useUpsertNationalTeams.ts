@@ -16,6 +16,8 @@ export function useUpsertNationalTeams(
 
     invalidateQueries: [
       { queryKey: nationalTeamKeys.list({ nationId: nationalityLookup.id }) },
+      { queryKey: nationalTeamKeys.options() },
+      { queryKey: nationalTeamKeys.details() },
       { queryKey: nationalTeamKeys.edit(nationalityLookup.id) },
     ],
 

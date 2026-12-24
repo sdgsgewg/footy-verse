@@ -64,9 +64,10 @@ const PlayerForm = ({
 
   const preferredFootOptions = getPreferredFootOptions(tPrefFoot);
 
-  const { positionOptions, loading: isPositionLoading } = usePositionOptions();
+  const { positionOptions, loading: isPositionOptionsLoading } =
+    usePositionOptions();
 
-  const { nationalityOptions, loading: isNationalityLoading } =
+  const { nationalityOptions, loading: isNationalityOptionsLoading } =
     useNationalityOptions();
 
   const handleSubmit = () => {
@@ -199,7 +200,7 @@ const PlayerForm = ({
                 field={field}
                 label={tLabels("positions")}
                 placeholder={tPlaceholders("positions")}
-                loading={isPositionLoading}
+                loading={isPositionOptionsLoading}
                 instruction={t("form.positions.instruction")}
                 options={positionOptions}
                 getId={(item) => item.position_id}
@@ -219,7 +220,7 @@ const PlayerForm = ({
                 field={field}
                 label={tLabels("nationalities")}
                 placeholder={tPlaceholders("nationalities")}
-                loading={isNationalityLoading}
+                loading={isNationalityOptionsLoading}
                 instruction={t("form.nationalities.instruction")}
                 options={nationalityOptions}
                 getId={(item) => item.nation_id}

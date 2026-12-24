@@ -5,8 +5,11 @@ import {
   NationalTeamQuery,
 } from "@/types/national-team";
 import { apiClient } from "./client";
+import { Option } from "@/types/option";
+import { ApiResponse } from "@/types/api";
 
-const baseRoute = "/nationalities";
+const baseRouteNationality = "/nationalities";
+const baseRouteNationalTeam = "/national-teams";
 
 /**
  *
@@ -19,9 +22,21 @@ export const fetchNationalTeams = async (
   const { data } = await apiClient.get<{
     success: boolean;
     data: NationalTeamListItem[];
-  }>(`/national-teams`, {
+  }>(`${baseRouteNationalTeam}`, {
     params,
   });
+
+  return data.data;
+};
+
+/**
+ *
+ * @returns Option[]
+ */
+export const fetchNationalTeamOptions = async (): Promise<Option[]> => {
+  const { data } = await apiClient.get<ApiResponse<Option[]>>(
+    `${baseRouteNationalTeam}/options`,
+  );
 
   return data.data;
 };
@@ -37,7 +52,7 @@ export const fetchNationalTeamEdit = async (
   const { data } = await apiClient.get<{
     success: boolean;
     data: NationalTeamEditResponse[];
-  }>(`${baseRoute}/${nationId}/teams/edit`);
+  }>(`${baseRouteNationality}/${nationId}/teams/edit`);
 
   return data.data;
 };
@@ -55,7 +70,7 @@ export const fetchNationalTeamDetail = async (
   const { data } = await apiClient.get<{
     success: boolean;
     data: NationalTeamDetailResponse;
-  }>(`${baseRoute}/${nationId}/teams/${teamId}`);
+  }>(`${baseRouteNationality}/${nationId}/teams/${teamId}`);
 
   return data.data;
 };
@@ -69,7 +84,7 @@ export const upsertNationalTeams = async (
   nationId: string,
   payload: unknown,
 ) => {
-  await apiClient.post(`${baseRoute}/${nationId}/teams`, payload);
+  await apiClient.post(`${baseRouteNationality}/${nationId}/teams`, payload);
 };
 
 /**
@@ -78,5 +93,5 @@ export const upsertNationalTeams = async (
  * @param teamId
  */
 export const deleteNationalTeam = async (nationId: string, teamId: string) => {
-  await apiClient.delete(`${baseRoute}/${nationId}/teams/${teamId}`);
+  await apiClient.delete(`${baseRouteNationality}/${nationId}/teams/${teamId}`);
 };

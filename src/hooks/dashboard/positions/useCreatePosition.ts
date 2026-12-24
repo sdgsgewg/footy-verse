@@ -6,7 +6,10 @@ export function useCreatePosition() {
   return useCrudMutation({
     mutationFn: createPosition,
 
-    invalidateQueries: [{ queryKey: positionKeys.lists() }],
+    invalidateQueries: [
+      { queryKey: positionKeys.lists() },
+      { queryKey: positionKeys.options() },
+    ],
 
     entityKey: "position",
 

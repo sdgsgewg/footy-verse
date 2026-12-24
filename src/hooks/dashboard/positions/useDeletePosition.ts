@@ -11,7 +11,10 @@ export function useDeletePosition() {
   return useCrudMutation<DeletePositionPayload>({
     mutationFn: ({ id }) => deletePosition(id),
 
-    invalidateQueries: [{ queryKey: positionKeys.lists() }],
+    invalidateQueries: [
+      { queryKey: positionKeys.lists() },
+      { queryKey: positionKeys.options() },
+    ],
 
     entityKey: "position",
 

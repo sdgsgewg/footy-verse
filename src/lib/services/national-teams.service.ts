@@ -8,6 +8,7 @@ import {
   getNationalTeamDetailRepo,
   getNationalTeamEditRepo,
   getNationalTeamLookupRepo,
+  getNationalTeamOptionsRepo,
   getNationalTeamsRepo,
   upsertNationalTeamsRepo,
 } from "../repositories/national-teams.repo";
@@ -17,6 +18,10 @@ export async function getNationalTeamsService(query: unknown) {
   const parsed = nationalTeamsQuerySchema.parse(query);
 
   return getNationalTeamsRepo(parsed);
+}
+
+export async function getNationalTeamOptionsService() {
+  return getNationalTeamOptionsRepo();
 }
 
 export async function getNationalTeamEditService(nationId: string) {

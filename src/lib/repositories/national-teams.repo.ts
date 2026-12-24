@@ -19,16 +19,19 @@ import {
 } from "../national-teams/mapper";
 import { createEntityActivityLog } from "./activity-logs.repo";
 import { ActivityLogAction } from "@/enums/ActivityLogAction";
+import { Option } from "@/types/option";
+import { mapEntityOption } from "../entities/mapper";
+import { STORAGE_BUCKETS } from "../storage";
 
 async function getSupabase() {
   return createClient();
 }
 
-const getNationalTeamLabel = () => {
+const getLabel = () => {
   return ENTITY_CONFIG["nationalTeam"]["label"];
 };
 
-const getNationalTeamTable = () => {
+const getTable = () => {
   return ENTITY_CONFIG["nationalTeam"]["table"];
 };
 
@@ -60,7 +63,7 @@ export async function getNationalTeamsRepo(
 
   // Base Query
   let query = supabase
-    .from(getNationalTeamTable())
+    .from(getTable())
     .select(getNationalTeamsBaseQuery())
     .order("created_at");
 
@@ -86,6 +89,31 @@ export async function getNationalTeamsRepo(
   if (error) throw error;
 
   return (data ?? []).map(mapNationalTeamListItem);
+}
+
+/**
+ *
+ * @returns Option[]
+ */
+export async function getNationalTeamOptionsRepo(): Promise<Option[]> {
+  const supabase = await getSupabase();
+
+  const { data, error } = await supabase
+    .from(getTable())
+    .select("id, image, name")
+    .order("name", {
+      ascending: true,
+    });
+
+  if (error) {
+    throw error;
+  }
+
+  if (!data || data.length === 0) return [];
+
+  return data.map((data) =>
+    mapEntityOption(data, "nationality", STORAGE_BUCKETS.NATIONALITIES),
+  );
 }
 
 function getNationalTeamDetailBaseQuery() {
@@ -128,7 +156,7 @@ export async function getNationalTeamEditRepo(
   const supabase = await getSupabase();
 
   const { data, error } = await supabase
-    .from(getNationalTeamTable())
+    .from(getTable())
     .select("id, gender, age_group, team_type")
     .eq("nation_id", nationId)
     .overrideTypes<DbNationalTeamEditRow[]>();
@@ -150,7 +178,7 @@ export async function getNationalTeamDetailRepo(
   const supabase = await getSupabase();
 
   const { data, error } = await supabase
-    .from(getNationalTeamTable())
+    .from(getTable())
     .select(getNationalTeamDetailBaseQuery())
     .eq("id", id)
     .maybeSingle()
@@ -173,7 +201,7 @@ export async function getNationalTeamLookupRepo(
   const supabase = await getSupabase();
 
   const { data, error } = await supabase
-    .from(getNationalTeamTable())
+    .from(getTable())
     .select(`id`)
     .eq("id", id)
     .maybeSingle();
@@ -213,13 +241,10 @@ export async function deleteNationalTeamRepo(teamId: string): Promise<void> {
   const nationalTeam = await requireEntity(
     getNationalTeamDetailRepo,
     teamId,
-    getNationalTeamLabel(),
+    getLabel(),
   );
 
-  const { error } = await supabase
-    .from(getNationalTeamTable())
-    .delete()
-    .eq("id", teamId);
+  const { error } = await supabase.from(getTable()).delete().eq("id", teamId);
 
   if (error) throw error;
 

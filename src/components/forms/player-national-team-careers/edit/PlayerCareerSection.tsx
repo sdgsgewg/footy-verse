@@ -3,9 +3,8 @@
 import { useTranslations } from "next-intl";
 import FormSection from "../../base/FormSection";
 import { ComboboxField, DateField } from "../../fields";
-import { useNationalTeams } from "@/hooks/national-teams";
-import { getNationalTeamOptions } from "@/lib/national-teams/options";
 import { EditPlayerNationalTeamCareerForm } from "@/hooks/dashboard/player-national-teams";
+import { useNationalTeamOptions } from "@/hooks/national-teams";
 import { parseDateString } from "@/lib/utils/date";
 
 interface Props {
@@ -24,8 +23,8 @@ const PlayerCareerSection = ({ form }: Props) => {
     "dashboard.playerNationalTeamCareers.form.placeholders.career",
   );
 
-  const { nationalTeams, loading: isNationalTeamLoading } = useNationalTeams();
-  const nationalTeamOptions = getNationalTeamOptions(nationalTeams);
+  const { nationalTeamOptions, loading: isNationalTeamOptionsLoading } =
+    useNationalTeamOptions();
 
   return (
     <FormSection title={tForm("title")}>
@@ -37,9 +36,9 @@ const PlayerCareerSection = ({ form }: Props) => {
               field={field}
               entityKey="nationalTeam"
               label={tLabels("nation")}
+              loading={isNationalTeamOptionsLoading}
               options={nationalTeamOptions}
               placeholder={tPlaceholders("nation")}
-              loading={isNationalTeamLoading}
               required
             />
           )}

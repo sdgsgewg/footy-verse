@@ -8,6 +8,8 @@ export const nationalTeamKeys = {
   list: (params?: NationalTeamQuery) =>
     [...nationalTeamKeys.lists(), params] as const,
 
+  options: () => [...nationalTeamKeys.all, "options"] as const,
+
   details: () => [...nationalTeamKeys.all, "detail"] as const,
 
   detail: (nationId: string, teamId: string) =>

@@ -13,6 +13,7 @@ export function useUpdatePosition() {
 
     invalidateQueries: [
       { queryKey: positionKeys.lists() },
+      { queryKey: positionKeys.options() },
       { queryKey: positionKeys.details() },
       { queryKey: positionKeys.edits() },
     ],

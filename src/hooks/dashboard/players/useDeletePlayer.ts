@@ -11,7 +11,10 @@ export function useDeletePlayer() {
   return useCrudMutation<DeletePlayerPayload>({
     mutationFn: ({ id }) => deletePlayer(id),
 
-    invalidateQueries: [{ queryKey: playerKeys.lists() }],
+    invalidateQueries: [
+      { queryKey: playerKeys.lists() },
+      { queryKey: playerKeys.groupedLists() },
+    ],
 
     entityKey: "player",
 

@@ -1,14 +1,9 @@
-import { SelectField } from "@/components/shared/fields";
-
-import { getNationalTeamOptions } from "@/lib/national-teams/options";
-
-import type { GroupedPlayerFilter } from "@/types/player";
-import { NationalTeamListItem } from "@/types/national-team";
 import { useTranslations } from "next-intl";
+import { SelectField } from "@/components/shared/fields";
+import type { GroupedPlayerFilter } from "@/types/player";
+import { useNationalTeamOptions } from "@/hooks/national-teams";
 
 interface Props {
-  nationalTeams: NationalTeamListItem[];
-
   filters: GroupedPlayerFilter;
 
   updateFilter: <K extends keyof GroupedPlayerFilter>(
@@ -17,17 +12,14 @@ interface Props {
   ) => void;
 }
 
-const NationalityFilterSection = ({
-  nationalTeams,
-  filters,
-  updateFilter,
-}: Props) => {
+const NationalityFilterSection = ({ filters, updateFilter }: Props) => {
   const tLabels = useTranslations("public.nationalities.detail.filter.labels");
   const tPlaceholders = useTranslations(
     "public.nationalities.detail.filter.placeholders",
   );
 
-  const nationalTeamOptions = getNationalTeamOptions(nationalTeams);
+  const { nationalTeamOptions, loading: isNationalTeamOptionsLoading } =
+    useNationalTeamOptions();
 
   return (
     <div className="w-full">
@@ -36,6 +28,7 @@ const NationalityFilterSection = ({
         label={tLabels("nationalTeam")}
         name="national_team"
         placeholder={tPlaceholders("nationalTeam")}
+        loading={isNationalTeamOptionsLoading}
         options={nationalTeamOptions}
         value={filters.nationalTeamId ?? ""}
         onValueChange={(value) =>
