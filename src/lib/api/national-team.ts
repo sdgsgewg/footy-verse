@@ -3,6 +3,7 @@ import {
   NationalTeamEditResponse,
   NationalTeamListItem,
   NationalTeamQuery,
+  NationalTeamSummaryResponse,
 } from "@/types/national-team";
 import { apiClient } from "./client";
 import { Option } from "@/types/option";
@@ -71,6 +72,24 @@ export const fetchNationalTeamDetail = async (
     success: boolean;
     data: NationalTeamDetailResponse;
   }>(`${baseRouteNationality}/${nationId}/teams/${teamId}`);
+
+  return data.data;
+};
+
+/**
+ *
+ * @param nationId
+ * @param teamId
+ * @returns NationalTeamSummaryResponse
+ */
+export const fetchNationalTeamSummary = async (
+  nationId: string,
+  teamId: string,
+): Promise<NationalTeamSummaryResponse> => {
+  const { data } = await apiClient.get<{
+    success: boolean;
+    data: NationalTeamSummaryResponse;
+  }>(`${baseRouteNationality}/${nationId}/teams/${teamId}/summary`);
 
   return data.data;
 };

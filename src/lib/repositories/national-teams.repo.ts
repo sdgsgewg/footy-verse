@@ -6,17 +6,20 @@ import {
   DbNationalTeamEditRow,
   DbNationalTeamListRow,
   DbNationalTeamOptionRpcRow,
+  DbNationalTeamSummaryRpcRow,
   NationalTeamDetailResponse,
   NationalTeamEditResponse,
   NationalTeamListItem,
   NationalTeamLookupResponse,
   NationalTeamQuery,
+  NationalTeamSummaryResponse,
   UpsertNationalTeamsInput,
 } from "@/types/national-team";
 import {
   mapNationalTeamDetailResponse,
   mapNationalTeamEditResponse,
   mapNationalTeamListItem,
+  mapNationalTeamSummaryResponse,
 } from "../national-teams/mapper";
 import { createEntityActivityLog } from "./activity-logs.repo";
 import { ActivityLogAction } from "@/enums/ActivityLogAction";
@@ -124,17 +127,6 @@ function getNationalTeamDetailBaseQuery() {
         name,
         image
       )
-    ),
-
-    player_national_team_careers (
-      player_career:player_careers (
-        left_at,
-
-        player:players (
-          id,
-          market_value
-        )
-      )
     )
   `;
 }
@@ -182,6 +174,29 @@ export async function getNationalTeamDetailRepo(
   if (!data) return null;
 
   return mapNationalTeamDetailResponse(data);
+}
+
+/**
+ *
+ * @param id
+ * @returns NationalTeamSummaryResponse | null
+ */
+export async function getNationalTeamSummaryRepo(
+  id: string,
+): Promise<NationalTeamSummaryResponse | null> {
+  const supabase = await getSupabase();
+
+  const { data, error } = await supabase.rpc("get_national_team_summary", {
+    p_national_team_id: id,
+  });
+
+  if (error) throw error;
+
+  if (!data) return null;
+
+  const row = data[0] as DbNationalTeamSummaryRpcRow;
+
+  return mapNationalTeamSummaryResponse(row);
 }
 
 /**

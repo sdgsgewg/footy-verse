@@ -10,12 +10,17 @@ export const nationalTeamKeys = {
 
   options: () => [...nationalTeamKeys.all, "options"] as const,
 
+  edits: () => [...nationalTeamKeys.all, "edit"] as const,
+
+  edit: (nationId: string) => [...nationalTeamKeys.edits(), nationId] as const,
+
   details: () => [...nationalTeamKeys.all, "detail"] as const,
 
   detail: (nationId: string, teamId: string) =>
     [...nationalTeamKeys.details(), nationId, teamId] as const,
 
-  edits: () => [...nationalTeamKeys.all, "edit"] as const,
+  summaries: () => [...nationalTeamKeys.all, "summary"] as const,
 
-  edit: (nationId: string) => [...nationalTeamKeys.edits(), nationId] as const,
+  summary: (nationId: string, teamId: string) =>
+    [...nationalTeamKeys.summaries(), nationId, teamId] as const,
 };

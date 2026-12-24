@@ -8,28 +8,36 @@ import {
 import { AgeGroup } from "@/enums/AgeGroup";
 import { Gender } from "@/enums/Gender";
 import { getAgeGroupLabel, getGenderLabel } from "@/lib/constants/labels";
-import { NationalTeamDetailResponse } from "@/types/national-team";
+import { NationalTeamSummaryResponse } from "@/types/national-team";
 import { useTranslations } from "next-intl";
 
 interface Props {
-  summary: NationalTeamDetailResponse;
+  summary: NationalTeamSummaryResponse;
 }
 
 const NationalTeamSummary = ({ summary }: Props) => {
   const t = useTranslations();
-  const tCommon = useTranslations("common");
+  const tCommonLabels = useTranslations("common.labels.summary");
 
-  const { name, gender, ageGroup, nation, squadSize, totalMarketValue } =
-    summary;
-
-  const { confederation } = nation;
+  const {
+    imageUrl,
+    name,
+    gender,
+    ageGroup,
+    squadSize,
+    averageAge,
+    foreignersAmount,
+    foreignersPercentage,
+    confederation,
+    totalMarketValue,
+  } = summary;
 
   return (
     <EntitySummaryLayout
       title={<h1 className="text-4xl font-bold">{name}</h1>}
       image={
         <ImageWrapper
-          src={nation.imageUrl}
+          src={imageUrl}
           alt={name}
           clickable
           hoverOverlay
@@ -43,23 +51,37 @@ const NationalTeamSummary = ({ summary }: Props) => {
       information={
         <div className="grid grid-cols-3 sm:grid-cols-3 gap-x-10 gap-y-6">
           <RecordData
-            label={tCommon("labels.gender")}
+            label={tCommonLabels("gender")}
             content={{
               text: getGenderLabel(gender as Gender, t),
             }}
           />
 
           <RecordData
-            label={tCommon("labels.ageGroup")}
+            label={tCommonLabels("ageGroup")}
             content={{
               text: getAgeGroupLabel(ageGroup as AgeGroup, t),
             }}
           />
 
           <RecordData
-            label={tCommon("labels.squadSize")}
+            label={tCommonLabels("squadSize")}
             content={{
               text: squadSize,
+            }}
+          />
+
+          <RecordData
+            label={tCommonLabels("averageAge")}
+            content={{
+              text: averageAge,
+            }}
+          />
+
+          <RecordData
+            label={tCommonLabels("foreigners")}
+            content={{
+              text: `${foreignersAmount} (${foreignersPercentage}%)`,
             }}
           />
         </div>
@@ -70,7 +92,7 @@ const NationalTeamSummary = ({ summary }: Props) => {
       footer={
         <MarketValueCard
           value={totalMarketValue}
-          subtitle={`Total ${tCommon("labels.marketValue")}`}
+          subtitle={`${tCommonLabels("totalMarketValue")}`}
         />
       }
     />

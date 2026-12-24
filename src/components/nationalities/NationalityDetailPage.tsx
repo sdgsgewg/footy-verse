@@ -16,7 +16,7 @@ import { useGroupedPlayers } from "@/hooks/players";
 import useGroupedPlayerFilter from "@/hooks/players/useGroupedPlayerFilter";
 import { useNationalityDetail } from "@/hooks/dashboard/nationalities";
 import { useNationalTeams } from "@/hooks/national-teams";
-import { useNationalTeamDetail } from "@/hooks/dashboard/national-teams";
+import { useNationalTeamSummary } from "@/hooks/dashboard/national-teams";
 
 import type { NationalityLookupResponse } from "@/types/nationality";
 import NationalTeamSummarySkeleton from "../dashboard/national-teams/summary/NationalTeamSummarySkeleton";
@@ -47,8 +47,8 @@ const NationalityDetailPage = ({ nationalityLookup }: Props) => {
   const selectedNationalTeamId =
     filters.nationalTeamId ?? seniorTeam?.id ?? nationalTeams[0]?.id;
 
-  const { nationalTeam, isLoading: isNationalTeamLoading } =
-    useNationalTeamDetail({
+  const { nationalTeamSummary, isLoading: isNationalTeamSummaryLoading } =
+    useNationalTeamSummary({
       nationId: nationalityLookup.id,
       teamId: selectedNationalTeamId,
     });
@@ -84,12 +84,12 @@ const NationalityDetailPage = ({ nationalityLookup }: Props) => {
 
   const { name } = nationality;
 
-  const isTeamLoading = isNationalTeamsLoading || isNationalTeamLoading;
+  const isTeamLoading = isNationalTeamsLoading || isNationalTeamSummaryLoading;
 
   const summary = isTeamLoading ? (
     <NationalTeamSummarySkeleton />
-  ) : nationalTeam ? (
-    <NationalTeamSummary summary={nationalTeam} />
+  ) : nationalTeamSummary ? (
+    <NationalTeamSummary summary={nationalTeamSummary} />
   ) : null;
 
   const content = (

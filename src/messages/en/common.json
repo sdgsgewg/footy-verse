@@ -132,6 +132,7 @@
     "summary": {
       "squadType": "Squad Type",
       "ageGroup": "Age Group",
+      "gender": "Gender",
       "squadSize": "Squad Size",
       "averageAge": "Average Age",
       "foreigners": "Foreigners",

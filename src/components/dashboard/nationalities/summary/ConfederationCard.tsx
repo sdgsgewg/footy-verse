@@ -1,5 +1,4 @@
 import { Card, CardContent } from "@/components/ui/card";
-// import RecordData from "../../shared/summary/RecordData";
 import ImageWrapper from "@/components/shared/ImageWrapper";
 import { ConfederationResponse } from "@/types/confederation";
 

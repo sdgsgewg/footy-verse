@@ -1297,6 +1297,7 @@ export type Database = {
           age_group: string
           average_age: number
           confederation_id: string
+          confederation_image: string
           confederation_name: string
           foreigners_amount: number
           foreigners_percentage: number

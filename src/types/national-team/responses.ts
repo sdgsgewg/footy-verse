@@ -1,3 +1,4 @@
+import { ConfederationResponse } from "../confederation";
 import { NationalityWithConfederationResponse } from "../nationality";
 
 // API Response DTO
@@ -32,10 +33,23 @@ export interface NationalTeamDetailResponse {
   gender: string;
   ageGroup: string;
   teamType: string;
-
   nation: NationalityWithConfederationResponse;
+}
 
-  squadSize: string;
+// Model for Summary
+
+export interface NationalTeamSummaryResponse {
+  id: string;
+  imageUrl: string;
+  name: string;
+  gender: string;
+  ageGroup: string;
+  teamType: string;
+  squadSize: number;
+  averageAge: number | null;
+  foreignersAmount: number;
+  foreignersPercentage: number;
+  confederation: ConfederationResponse;
   totalMarketValue: string;
 }
 

@@ -1,5 +1,5 @@
 import DetailPageLayout from "./DetailPageLayout";
-import { NationalTeamDetailResponse } from "@/types/national-team";
+import { NationalTeamSummaryResponse } from "@/types/national-team";
 import NationalTeamSummary from "@/components/dashboard/national-teams/summary/NationalTeamSummary";
 import SectionHeader from "@/components/players/sections/SectionHeader";
 import { useTranslations } from "next-intl";
@@ -11,20 +11,23 @@ import { getSquadDepth } from "@/lib/teams/squad-depth";
 import { SquadDepthPitchSkeleton } from "@/components/teams/squad-depth";
 
 interface Props {
-  nationalTeam: NationalTeamDetailResponse;
+  nationalTeamSummary: NationalTeamSummaryResponse;
   returnTo: string;
 }
 
-const NationalTeamDetailPageLayout = ({ nationalTeam, returnTo }: Props) => {
+const NationalTeamDetailPageLayout = ({
+  nationalTeamSummary,
+  returnTo,
+}: Props) => {
   const tPlayerTable = useTranslations("dashboard.players.table");
 
-  const { id, name } = nationalTeam;
+  const { id, name } = nationalTeamSummary;
 
   const { groupedPlayers, isLoading: isPlayersLoading } = useGroupedPlayers({
     nationalTeamId: id,
   });
 
-  const summary = <NationalTeamSummary summary={nationalTeam} />;
+  const summary = <NationalTeamSummary summary={nationalTeamSummary} />;
 
   const players = flattenGroupedPlayers(groupedPlayers);
 

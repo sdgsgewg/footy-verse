@@ -10,6 +10,7 @@ import {
   getNationalTeamLookupRepo,
   getNationalTeamOptionsRepo,
   getNationalTeamsRepo,
+  getNationalTeamSummaryRepo,
   upsertNationalTeamsRepo,
 } from "../repositories/national-teams.repo";
 import { UpsertNationalTeamsInput } from "@/types/national-team";
@@ -34,6 +35,12 @@ export async function getNationalTeamDetailService(id: string) {
   const parsedId = idSchema.parse(id);
 
   return getNationalTeamDetailRepo(parsedId);
+}
+
+export async function getNationalTeamSummaryService(id: string) {
+  const parsedId = idSchema.parse(id);
+
+  return getNationalTeamSummaryRepo(parsedId);
 }
 
 export async function getNationalTeamLookupService(id: string) {

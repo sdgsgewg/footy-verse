@@ -14,6 +14,10 @@ export function getDefaultImage(entityKey: Entity): string {
       return IMAGES.COMMON.DEFAULT_CLUB;
     case "nationality":
       return IMAGES.COMMON.DEFAULT_NATION;
+    case "confederation":
+      return IMAGES.COMMON.DEFAULT;
+    case "region":
+      return IMAGES.COMMON.DEFAULT;
     case "competition":
       return IMAGES.COMMON.DEFAULT;
     default:

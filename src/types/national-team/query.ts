@@ -2,7 +2,6 @@ import {
   DbNationalityWithConfederationRow,
   NationalitySummary,
 } from "../nationality";
-import { DbPlayerNationalTeamCareerWithPlayerCareerRow } from "../player-national-team-career";
 import { NationalTeam } from "./database";
 
 // Supabase Query Result
@@ -35,8 +34,26 @@ export type DbNationalTeamEditRow = Pick<
 
 export type DbNationalTeamDetailRow = NationalTeam & {
   nation: DbNationalityWithConfederationRow;
-  player_national_team_careers: DbPlayerNationalTeamCareerWithPlayerCareerRow[];
 };
+
+// National Team Summary
+
+export interface DbNationalTeamSummaryRpcRow {
+  id: string;
+  image: string | null;
+  name: string;
+  gender: string;
+  age_group: string;
+  team_type: string;
+  squad_size: number;
+  average_age: number | null;
+  foreigners_amount: number;
+  foreigners_percentage: number;
+  confederation_id: string;
+  confederation_image: string | null;
+  confederation_name: string;
+  total_market_value: number;
+}
 
 // Helpers
 

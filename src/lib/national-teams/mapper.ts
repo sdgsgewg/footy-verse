@@ -7,6 +7,8 @@ import {
   NationalTeamResponse,
   DbNationalTeamRow,
   DbNationalTeamEditRow,
+  DbNationalTeamSummaryRpcRow,
+  NationalTeamSummaryResponse,
 } from "@/types/national-team";
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
@@ -14,6 +16,7 @@ import { formatNationalTeamName } from "./formatter";
 import { formatEuroValue } from "../formatters/currency";
 import { mapNationalityWithConfederationResponse } from "../nationalities/mapper";
 import { CompetitionSeasonWinnerResponse } from "@/types/competition-season";
+import { ConfederationResponse } from "@/types/confederation";
 
 export function mapNationalTeamListItem(
   nationalTeam: DbNationalTeamListRow,
@@ -50,31 +53,7 @@ export function mapNationalTeamEditResponse(
 export function mapNationalTeamDetailResponse(
   nationalTeam: DbNationalTeamDetailRow,
 ): NationalTeamDetailResponse {
-  const {
-    id,
-    gender,
-    age_group,
-    team_type,
-    nation,
-    player_national_team_careers,
-  } = nationalTeam;
-
-  // Get players that still play here currently
-  const filteredPlayerNationalTeamCareers = player_national_team_careers.filter(
-    (pntc) => pntc.player_career.left_at === null,
-  );
-
-  const squadSize = filteredPlayerNationalTeamCareers.length;
-
-  // const marketValues = filteredPlayerNationalTeamCareers.map(
-  //   (pntc) => pntc.player_career.player.market_value,
-  // );
-
-  // const totalMarketValue = marketValues.reduce((acc, curr) => {
-  //   return acc + curr;
-  // }, 0);
-
-  const totalMarketValue = 0;
+  const { id, gender, age_group, team_type, nation } = nationalTeam;
 
   return {
     id,
@@ -82,11 +61,53 @@ export function mapNationalTeamDetailResponse(
     gender,
     ageGroup: age_group,
     teamType: team_type,
-
     nation: mapNationalityWithConfederationResponse(nation),
+  };
+}
 
-    squadSize: String(squadSize),
-    totalMarketValue: formatEuroValue(totalMarketValue),
+export function mapNationalTeamSummaryResponse(
+  nationalTeam: DbNationalTeamSummaryRpcRow,
+): NationalTeamSummaryResponse {
+  const {
+    id,
+    image,
+    name,
+    gender,
+    age_group,
+    team_type,
+    squad_size,
+    average_age,
+    foreigners_amount,
+    foreigners_percentage,
+    confederation_id,
+    confederation_image,
+    confederation_name,
+    total_market_value,
+  } = nationalTeam;
+
+  const confederation: ConfederationResponse = {
+    id: confederation_id,
+    imageUrl: getImageUrl(
+      "confederation",
+      STORAGE_BUCKETS.CONFEDERATIONS,
+      confederation_image,
+    ),
+    name: confederation_name,
+  };
+
+  return {
+    id,
+    imageUrl: getImageUrl("nationality", STORAGE_BUCKETS.NATIONALITIES, image),
+    name,
+    gender,
+    ageGroup: age_group,
+    teamType: team_type,
+    squadSize: squad_size,
+    averageAge: average_age ?? null,
+    foreignersAmount: foreigners_amount,
+    foreignersPercentage: foreigners_percentage,
+    confederation,
+    totalMarketValue: formatEuroValue(total_market_value),
   };
 }
 
