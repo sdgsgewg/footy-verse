@@ -9,8 +9,7 @@ import SelectField from "../fields/SelectField";
 import NumberField from "../fields/NumberField";
 import { getTransferTypeOptions } from "@/lib/transfers/options";
 import DateField from "../fields/DateField";
-import { useClubTeams } from "@/hooks/club-teams";
-import { getClubTeamOptions } from "@/lib/club-teams/options";
+import { useClubTeamOptions } from "@/hooks/club-teams";
 import { PlayerClubTeamCareerForm } from "@/hooks/dashboard/player-club-team-careers";
 import { ArrowRight } from "lucide-react";
 import { parseDateString } from "@/lib/utils/date";
@@ -33,8 +32,8 @@ const PlayerTransferSection = ({ form }: Props) => {
 
   const transferTypeOptions: Option[] = getTransferTypeOptions(t);
 
-  const { clubTeams, loading: isClubTeamLoading } = useClubTeams();
-  const clubTeamOptions = getClubTeamOptions(clubTeams);
+  const { clubTeamOptions, loading: isClubTeamOptionsLoading } =
+    useClubTeamOptions();
 
   const fromClubTeamOptions = [...clubTeamOptions].filter(
     (option) => option.value !== form.state.values.transfer.to_club_team_id,
@@ -69,7 +68,7 @@ const PlayerTransferSection = ({ form }: Props) => {
                 label={tLabels("fromClub")}
                 options={fromClubTeamOptions}
                 placeholder={tPlaceholders("fromClub")}
-                loading={isClubTeamLoading}
+                loading={isClubTeamOptionsLoading}
                 required
               />
             )}
@@ -89,7 +88,7 @@ const PlayerTransferSection = ({ form }: Props) => {
                 label={tLabels("toClub")}
                 options={toClubTeamOptions}
                 placeholder={tPlaceholders("toClub")}
-                loading={isClubTeamLoading}
+                loading={isClubTeamOptionsLoading}
                 required
               />
             )}

@@ -92,11 +92,7 @@ const ClubDetailPage = ({ clubLookup }: Props) => {
   // Player List in grid style
   const content = (
     <>
-      <ClubFilterSection
-        clubTeams={clubTeams}
-        filters={filters}
-        updateFilter={updateFilter}
-      />
+      <ClubFilterSection filters={filters} updateFilter={updateFilter} />
 
       <PlayerListSection
         teamType={TeamType.CLUB}

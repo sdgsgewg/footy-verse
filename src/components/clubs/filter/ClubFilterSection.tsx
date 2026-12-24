@@ -1,12 +1,9 @@
 import { SelectField } from "@/components/shared/fields";
-import { getClubTeamOptions } from "@/lib/club-teams/options";
-import { ClubTeamListItem } from "@/types/club-team";
+import { useClubTeamOptions } from "@/hooks/club-teams";
 import { GroupedPlayerFilter } from "@/types/player";
 import { useTranslations } from "next-intl";
 
 interface Props {
-  clubTeams: ClubTeamListItem[];
-
   filters: GroupedPlayerFilter;
 
   updateFilter: <K extends keyof GroupedPlayerFilter>(
@@ -15,13 +12,14 @@ interface Props {
   ) => void;
 }
 
-const ClubFilterSection = ({ clubTeams, filters, updateFilter }: Props) => {
+const ClubFilterSection = ({ filters, updateFilter }: Props) => {
   const tLabels = useTranslations("public.clubs.detail.filter.labels");
   const tPlaceholders = useTranslations(
     "public.clubs.detail.filter.placeholders",
   );
 
-  const clubTeamOptions = getClubTeamOptions(clubTeams);
+  const { clubTeamOptions, loading: isClubTeamOptionsLoading } =
+    useClubTeamOptions();
 
   return (
     <div className="w-full">
@@ -30,6 +28,7 @@ const ClubFilterSection = ({ clubTeams, filters, updateFilter }: Props) => {
         name="club_team"
         value={filters.clubTeamId}
         placeholder={tPlaceholders("clubTeam")}
+        loading={isClubTeamOptionsLoading}
         options={clubTeamOptions}
         onValueChange={(value) =>
           updateFilter("clubTeamId", value || undefined)

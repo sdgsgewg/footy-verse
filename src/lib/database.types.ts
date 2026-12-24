@@ -1209,6 +1209,14 @@ export type Database = {
           total_market_value: number
         }[]
       }
+      get_club_team_options: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          image: string
+          name: string
+        }[]
+      }
       get_clubs: {
         Args: {
           p_limit?: number

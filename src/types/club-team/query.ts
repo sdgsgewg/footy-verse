@@ -13,6 +13,14 @@ export type DbClubTeamListRow = Pick<
   club: DbClubRow;
 };
 
+// Club Team Option
+
+export interface DbClubTeamOptionRpcRow {
+  id: string;
+  image: string | null;
+  name: string;
+}
+
 // Club Team Edit
 
 export type DbClubTeamEditRow = Pick<

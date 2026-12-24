@@ -4,8 +4,7 @@ import { useTranslations } from "next-intl";
 import FormSection from "../base/FormSection";
 import ComboboxField from "../fields/ComboboxField";
 import DateField from "../fields/DateField";
-import { useClubTeams } from "@/hooks/club-teams";
-import { getClubTeamOptions } from "@/lib/club-teams/options";
+import { useClubTeamOptions } from "@/hooks/club-teams";
 import { PlayerClubTeamCareerForm } from "@/hooks/dashboard/player-club-team-careers";
 import { parseDateString } from "@/lib/utils/date";
 
@@ -24,8 +23,8 @@ const PlayerClubTeamCareerSection = ({ form }: Props) => {
     "dashboard.playerClubTeamCareers.form.placeholders.career",
   );
 
-  const { clubTeams, loading: isClubTeamLoading } = useClubTeams();
-  const clubTeamOptions = getClubTeamOptions(clubTeams);
+  const { clubTeamOptions, loading: isClubTeamOptionsLoading } =
+    useClubTeamOptions();
 
   return (
     <FormSection title={tForm("title")}>
@@ -44,9 +43,9 @@ const PlayerClubTeamCareerSection = ({ form }: Props) => {
               field={field}
               entityKey="club"
               label={tLabels("club")}
+              loading={isClubTeamOptionsLoading}
               options={clubTeamOptions}
               placeholder={tPlaceholders("club")}
-              loading={isClubTeamLoading}
               required
             />
           )}

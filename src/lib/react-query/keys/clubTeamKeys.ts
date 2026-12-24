@@ -7,6 +7,8 @@ export const clubTeamKeys = {
 
   list: (params?: ClubTeamFilter) => [...clubTeamKeys.lists(), params] as const,
 
+  options: () => [...clubTeamKeys.all, "options"] as const,
+
   details: () => [...clubTeamKeys.all, "detail"] as const,
 
   detail: (clubId: string, teamId: string) =>

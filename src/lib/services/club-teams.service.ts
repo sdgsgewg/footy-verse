@@ -4,6 +4,7 @@ import {
   getClubTeamDetailRepo,
   getClubTeamEditRepo,
   getClubTeamLookupRepo,
+  getClubTeamOptionsRepo,
   getClubTeamsRepo,
   upsertClubTeamsRepo,
 } from "../repositories/club-teams.repo";
@@ -17,6 +18,10 @@ export async function getClubTeamsService(query: unknown) {
   const parsed = clubTeamsQuerySchema.parse(query);
 
   return getClubTeamsRepo(parsed);
+}
+
+export async function getClubTeamOptionsService() {
+  return getClubTeamOptionsRepo();
 }
 
 export async function getClubTeamEditService(clubId: string) {

@@ -1,25 +1,26 @@
-import { getClubTeamOptions } from "@/lib/club-teams/options";
-import { useClubTeams } from "../club-teams";
+import { useClubTeamOptions } from "../club-teams";
 import { usePositionOptions } from "../dashboard/positions";
 import { useNationalityOptions } from "../nationalities";
 
 export function usePlayerFilterOptions() {
-  const { positionOptions, loading: positionLoading } = usePositionOptions();
+  const { positionOptions, loading: isPositionOptionsLoading } =
+    usePositionOptions();
 
-  const { nationalityOptions, loading: nationalityLoading } =
+  const { nationalityOptions, loading: isNationalityOptionsLoading } =
     useNationalityOptions();
 
-  const { clubTeams, loading: clubTeamLoading } = useClubTeams();
+  const { clubTeamOptions, loading: isClubTeamOptionsLoading } =
+    useClubTeamOptions();
 
   return {
     positionOptions,
     nationalityOptions,
-    clubTeamOptions: getClubTeamOptions(clubTeams),
+    clubTeamOptions: clubTeamOptions,
 
     loading: {
-      position: positionLoading,
-      nationality: nationalityLoading,
-      clubTeam: clubTeamLoading,
+      position: isPositionOptionsLoading,
+      nationality: isNationalityOptionsLoading,
+      clubTeam: isClubTeamOptionsLoading,
     },
   };
 }

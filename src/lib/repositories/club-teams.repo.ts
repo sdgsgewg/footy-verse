@@ -10,6 +10,7 @@ import {
   DbClubTeamDetailRpcRow,
   DbClubTeamEditRow,
   DbClubTeamListRow,
+  DbClubTeamOptionRpcRow,
   UpsertClubTeamsInput,
 } from "@/types/club-team";
 import {
@@ -19,6 +20,9 @@ import {
 } from "../club-teams/mapper";
 import { createEntityActivityLog } from "./activity-logs.repo";
 import { ActivityLogAction } from "@/enums/ActivityLogAction";
+import { Option } from "@/types/option";
+import { mapEntityOption } from "../entities/mapper";
+import { STORAGE_BUCKETS } from "../storage";
 
 async function getSupabase() {
   return createClient();
@@ -82,6 +86,24 @@ export async function getClubTeamsRepo(
   if (error) throw error;
 
   return (data ?? []).map(mapClubTeamListItem);
+}
+
+/**
+ *
+ * @returns Option[]
+ */
+export async function getClubTeamOptionsRepo(): Promise<Option[]> {
+  const supabase = await getSupabase();
+
+  const { data, error } = await supabase.rpc("get_club_team_options");
+
+  if (error) throw error;
+
+  const rows = (data ?? []) as DbClubTeamOptionRpcRow[];
+
+  return rows.map((data) =>
+    mapEntityOption(data, "club", STORAGE_BUCKETS.CLUBS),
+  );
 }
 
 /**

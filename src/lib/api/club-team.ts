@@ -5,8 +5,11 @@ import {
   ClubTeamListItem,
 } from "@/types/club-team";
 import { apiClient } from "./client";
+import { Option } from "@/types/option";
+import { ApiResponse } from "@/types/api";
 
-const baseRoute = "/clubs";
+const baseRouteClub = "/clubs";
+const baseRouteClubTeam = "/club-teams";
 
 /**
  *
@@ -20,9 +23,21 @@ export const fetchClubTeams = async (
   const { data } = await apiClient.get<{
     success: boolean;
     data: ClubTeamListItem[];
-  }>(`/club-teams`, {
+  }>(`${baseRouteClubTeam}`, {
     params,
   });
+
+  return data.data;
+};
+
+/**
+ *
+ * @returns Option[]
+ */
+export const fetchClubTeamOptions = async (): Promise<Option[]> => {
+  const { data } = await apiClient.get<ApiResponse<Option[]>>(
+    `${baseRouteClubTeam}/options`,
+  );
 
   return data.data;
 };
@@ -38,7 +53,7 @@ export const fetchClubTeamEdit = async (
   const { data } = await apiClient.get<{
     success: boolean;
     data: ClubTeamEditResponse[];
-  }>(`${baseRoute}/${clubId}/teams/edit`);
+  }>(`${baseRouteClub}/${clubId}/teams/edit`);
 
   return data.data;
 };
@@ -56,7 +71,7 @@ export const fetchClubTeamDetail = async (
   const { data } = await apiClient.get<{
     success: boolean;
     data: ClubTeamDetailResponse;
-  }>(`${baseRoute}/${clubId}/teams/${teamId}`);
+  }>(`${baseRouteClub}/${clubId}/teams/${teamId}`);
 
   return data.data;
 };
@@ -67,7 +82,7 @@ export const fetchClubTeamDetail = async (
  * @param payload
  */
 export const upsertClubTeams = async (clubId: string, payload: unknown) => {
-  await apiClient.post(`${baseRoute}/${clubId}/teams`, payload);
+  await apiClient.post(`${baseRouteClub}/${clubId}/teams`, payload);
 };
 
 /**
@@ -76,5 +91,5 @@ export const upsertClubTeams = async (clubId: string, payload: unknown) => {
  * @param teamId
  */
 export const deleteClubTeam = async (clubId: string, teamId: string) => {
-  await apiClient.delete(`${baseRoute}/${clubId}/teams/${teamId}`);
+  await apiClient.delete(`${baseRouteClub}/${clubId}/teams/${teamId}`);
 };

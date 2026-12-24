@@ -77,6 +77,14 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
 
   const value = field.state.value as string | null | undefined;
 
+  const normalizeSearch = (value: string): string => {
+    return value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  };
+
   const selectedOption = options.find((item) => item.value === value);
 
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
@@ -130,7 +138,13 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
           align="start"
           className="w-[--radix-popover-trigger-width] p-0"
         >
-          <Command>
+          <Command
+            filter={(value, search) => {
+              return normalizeSearch(value).includes(normalizeSearch(search))
+                ? 1
+                : 0;
+            }}
+          >
             <CommandInput placeholder={searchPlaceholder} />
 
             <CommandList className="max-h-60 overflow-y-auto">
