@@ -1217,6 +1217,22 @@ export type Database = {
           name: string
         }[]
       }
+      get_club_team_summary: {
+        Args: { p_club_team_id: string }
+        Returns: {
+          age_group: string
+          average_age: number
+          foreigners_amount: number
+          foreigners_percentage: number
+          id: string
+          image: string
+          name: string
+          senior_national_team_players: number
+          squad_size: number
+          squad_type: string
+          total_market_value: number
+        }[]
+      }
       get_clubs: {
         Args: {
           p_limit?: number
@@ -1248,13 +1264,13 @@ export type Database = {
         }
         Returns: {
           club_team_shirt_number: number
-          current_club_team_image_url: string
+          current_club_team_image: string
           current_club_team_name: string
-          current_nationality_image_url: string
+          current_nationality_image: string
           current_nationality_name: string
           dob: string
           id: string
-          image_url: string
+          image: string
           main_position_display_order: number
           main_position_id: string
           main_position_name: string
@@ -1273,6 +1289,24 @@ export type Database = {
           id: string
           image: string
           name: string
+        }[]
+      }
+      get_national_team_summary: {
+        Args: { p_national_team_id: string }
+        Returns: {
+          age_group: string
+          average_age: number
+          confederation_id: string
+          confederation_name: string
+          foreigners_amount: number
+          foreigners_percentage: number
+          gender: string
+          id: string
+          image: string
+          name: string
+          squad_size: number
+          team_type: string
+          total_market_value: number
         }[]
       }
       get_player_market_values: {

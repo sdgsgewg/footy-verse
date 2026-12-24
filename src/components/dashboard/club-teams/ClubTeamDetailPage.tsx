@@ -4,7 +4,7 @@ import EntityLoading from "@/components/feedback/loading/EntityLoading";
 import ErrorState from "@/components/feedback/ErrorState";
 import { ClubLookupResponse } from "@/types/club";
 import { ClubTeamLookupResponse } from "@/types/club-team";
-import { useClubTeamDetail } from "@/hooks/dashboard/club-teams";
+import { useClubTeamSummary } from "@/hooks/dashboard/club-teams";
 import ClubTeamDetailPageLayout from "@/components/layout/detail-page/ClubTeamDetailPageLayout";
 
 interface Props {
@@ -18,24 +18,29 @@ const ClubTeamDetailPage = ({
   clubTeamLookup,
   returnTo,
 }: Props) => {
-  const { clubTeam, isLoading, error, refetch } = useClubTeamDetail({
+  const { clubTeamSummary, isLoading, error, refetch } = useClubTeamSummary({
     clubId: clubLookup.id,
     teamId: clubTeamLookup.id,
   });
 
-  if (!clubTeam && isLoading) {
+  if (!clubTeamSummary && isLoading) {
     return <EntityLoading entity="clubTeam" />;
   }
 
-  if (!clubTeam && error) {
+  if (!clubTeamSummary && error) {
     return <ErrorState onRetry={() => void refetch()} />;
   }
 
-  if (!clubTeam) {
+  if (!clubTeamSummary) {
     return <ErrorState onRetry={() => void refetch()} />;
   }
 
-  return <ClubTeamDetailPageLayout clubTeam={clubTeam} returnTo={returnTo} />;
+  return (
+    <ClubTeamDetailPageLayout
+      clubTeamSummary={clubTeamSummary}
+      returnTo={returnTo}
+    />
+  );
 };
 
 export default ClubTeamDetailPage;

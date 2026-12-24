@@ -1,8 +1,5 @@
 import ImageWrapper from "@/components/shared/ImageWrapper";
 import { IMAGES } from "@/constants/images";
-import React from "react";
-import RecordData from "../../shared/summary/RecordData";
-import EntitySummaryLayout from "@/components/shared/summary/EntitySummaryLayout";
 import LocationCard from "./LocationCard";
 import { CompetitionDetailResponse } from "@/types/competition";
 import { useTranslations } from "next-intl";
@@ -11,6 +8,7 @@ import { ParticipantType } from "@/enums/ParticipantType";
 import { getAgeGroupLabel, getGenderLabel } from "@/lib/constants/labels";
 import { Gender } from "@/enums/Gender";
 import { AgeGroup } from "@/enums/AgeGroup";
+import { EntitySummaryLayout, RecordData } from "@/components/shared/summary";
 
 interface Props {
   competition: CompetitionDetailResponse;

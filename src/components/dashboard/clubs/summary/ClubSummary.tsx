@@ -1,6 +1,5 @@
 import ImageWrapper from "@/components/shared/ImageWrapper";
-import EntitySummaryLayout from "@/components/shared/summary/EntitySummaryLayout";
-import RecordData from "@/components/shared/summary/RecordData";
+import { EntitySummaryLayout, RecordData } from "@/components/shared/summary";
 import { IMAGES } from "@/constants/images";
 import { ClubDetailResponse } from "@/types/club";
 

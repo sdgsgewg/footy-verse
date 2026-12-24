@@ -1,5 +1,5 @@
+import { EntitySummaryLayout } from "@/components/shared/summary";
 import { Skeleton } from "@/components/ui/skeleton";
-import EntitySummaryLayout from "@/components/shared/summary/EntitySummaryLayout";
 
 const ClubTeamSummarySkeleton = () => {
   return (

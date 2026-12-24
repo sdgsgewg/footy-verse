@@ -123,7 +123,17 @@
     "type": "Tipe",
     "season": "Musim",
     "startDate": "Tanggal Mulai",
-    "endDate": "Tanggal Akhir"
+    "endDate": "Tanggal Akhir",
+
+    "summary": {
+      "squadType": "Tipe Skuad",
+      "ageGroup": "Kelompok Usia",
+      "squadSize": "Jumlah Skuad",
+      "averageAge": "Rata-rata Umur",
+      "foreigners": "Pemain Asing",
+      "nationalTeamPlayers": "Pemain Tim Nasional",
+      "totalMarketValue": "Total Nilai Pasar"
+    }
   },
 
   "validation": {

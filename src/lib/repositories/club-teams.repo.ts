@@ -7,16 +7,19 @@ import {
   ClubTeamFilter,
   ClubTeamListItem,
   ClubTeamLookupResponse,
+  ClubTeamSummaryResponse,
   DbClubTeamDetailRpcRow,
   DbClubTeamEditRow,
   DbClubTeamListRow,
   DbClubTeamOptionRpcRow,
+  DbClubTeamSummaryRpcRow,
   UpsertClubTeamsInput,
 } from "@/types/club-team";
 import {
   mapClubTeamDetailResponse,
   mapClubTeamEditResponse,
   mapClubTeamListItem,
+  mapClubTeamSummaryResponse,
 } from "../club-teams/mapper";
 import { createEntityActivityLog } from "./activity-logs.repo";
 import { ActivityLogAction } from "@/enums/ActivityLogAction";
@@ -149,6 +152,29 @@ export async function getClubTeamDetailRepo(
   const row = data[0] as DbClubTeamDetailRpcRow;
 
   return mapClubTeamDetailResponse(row);
+}
+
+/**
+ *
+ * @param id
+ * @returns ClubTeamSummaryResponse | null
+ */
+export async function getClubTeamSummaryRepo(
+  id: string,
+): Promise<ClubTeamSummaryResponse | null> {
+  const supabase = await getSupabase();
+
+  const { data, error } = await supabase.rpc("get_club_team_summary", {
+    p_club_team_id: id,
+  });
+
+  if (error) throw error;
+
+  if (!data) return null;
+
+  const row = data[0] as DbClubTeamSummaryRpcRow;
+
+  return mapClubTeamSummaryResponse(row);
 }
 
 /**

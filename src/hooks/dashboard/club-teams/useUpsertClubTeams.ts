@@ -14,7 +14,10 @@ export function useUpsertClubTeams(clubLookup: ClubLookupResponse) {
 
     invalidateQueries: [
       { queryKey: clubTeamKeys.list({ clubId: clubLookup.id }) },
+      { queryKey: clubTeamKeys.options() },
       { queryKey: clubTeamKeys.edit(clubLookup.id) },
+      { queryKey: clubTeamKeys.details() },
+      { queryKey: clubTeamKeys.summaries() },
     ],
 
     entityKey: "clubTeam",

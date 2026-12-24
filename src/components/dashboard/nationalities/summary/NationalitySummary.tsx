@@ -1,7 +1,7 @@
 import ImageWrapper from "@/components/shared/ImageWrapper";
-import EntitySummaryLayout from "@/components/shared/summary/EntitySummaryLayout";
 import { NationalityDetailResponse } from "@/types/nationality";
 import ConfederationCard from "./ConfederationCard";
+import { EntitySummaryLayout } from "@/components/shared/summary";
 
 interface Props {
   summary: NationalityDetailResponse;

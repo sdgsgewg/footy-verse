@@ -49,6 +49,22 @@ export interface DbClubTeamDetailRpcRow {
   total_market_value: number;
 }
 
+// Club Team Summary
+
+export interface DbClubTeamSummaryRpcRow {
+  id: string;
+  image: string | null;
+  name: string;
+  squad_type: string;
+  age_group: string | null;
+  squad_size: number;
+  average_age: number | null;
+  foreigners_amount: number;
+  foreigners_percentage: number;
+  senior_national_team_players: number;
+  total_market_value: number;
+}
+
 // Helpers
 
 export type DbClubTeamRow = Pick<

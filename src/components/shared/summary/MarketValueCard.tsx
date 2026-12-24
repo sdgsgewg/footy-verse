@@ -6,7 +6,10 @@ interface Props {
   subtitle?: string;
 }
 
-const MarketValueCard = ({ value, subtitle = "Latest Value" }: Props) => {
+export const MarketValueCard = ({
+  value,
+  subtitle = "Latest Value",
+}: Props) => {
   const t = useTranslations("common");
 
   return (
@@ -23,5 +26,3 @@ const MarketValueCard = ({ value, subtitle = "Latest Value" }: Props) => {
     </Card>
   );
 };
-
-export default MarketValueCard;

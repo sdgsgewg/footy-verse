@@ -6,6 +6,7 @@ import {
   getClubTeamLookupRepo,
   getClubTeamOptionsRepo,
   getClubTeamsRepo,
+  getClubTeamSummaryRepo,
   upsertClubTeamsRepo,
 } from "../repositories/club-teams.repo";
 import { idSchema } from "../validations/primitives.schema";
@@ -34,6 +35,12 @@ export async function getClubTeamDetailService(id: string) {
   const parsedId = idSchema.parse(id);
 
   return getClubTeamDetailRepo(parsedId);
+}
+
+export async function getClubTeamSummaryService(id: string) {
+  const parsedId = idSchema.parse(id);
+
+  return getClubTeamSummaryRepo(parsedId);
 }
 
 export async function getClubTeamLookupService(id: string) {

@@ -24,7 +24,23 @@ export interface ClubTeamEditResponse {
 
 export interface ClubTeamDetailResponse {
   id: string;
-  imageUrl: string | null;
+  imageUrl: string;
+  name: string;
+  squadType: string;
+  ageGroup: string | null;
+  squadSize: number;
+  averageAge: number | null;
+  foreignersAmount: number;
+  foreignersPercentage: number;
+  seniorNationalTeamPlayers: number;
+  totalMarketValue: string;
+}
+
+// Model for Summary
+
+export interface ClubTeamSummaryResponse {
+  id: string;
+  imageUrl: string;
   name: string;
   squadType: string;
   ageGroup: string | null;

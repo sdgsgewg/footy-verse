@@ -1,12 +1,13 @@
 import ImageWrapper from "@/components/shared/ImageWrapper";
+import {
+  EntitySummaryLayout,
+  MarketValueCard,
+  RecordData,
+} from "@/components/shared/summary";
 import { IMAGES } from "@/constants/images";
 import { PlayerSummaryResponse } from "@/types/player";
-import React from "react";
-import RecordData from "../../shared/summary/RecordData";
-import ClubCard from "./ClubCard";
-import MarketValueCard from "../../shared/summary/MarketValueCard";
-import EntitySummaryLayout from "@/components/shared/summary/EntitySummaryLayout";
 import { useTranslations } from "next-intl";
+import ClubCard from "./ClubCard";
 
 interface Props {
   summary: PlayerSummaryResponse;

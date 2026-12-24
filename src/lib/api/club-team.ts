@@ -3,6 +3,7 @@ import {
   ClubTeamEditResponse,
   ClubTeamFilter,
   ClubTeamListItem,
+  ClubTeamSummaryResponse,
 } from "@/types/club-team";
 import { apiClient } from "./client";
 import { Option } from "@/types/option";
@@ -72,6 +73,24 @@ export const fetchClubTeamDetail = async (
     success: boolean;
     data: ClubTeamDetailResponse;
   }>(`${baseRouteClub}/${clubId}/teams/${teamId}`);
+
+  return data.data;
+};
+
+/**
+ *
+ * @param clubId
+ * @param teamId
+ * @returns ClubTeamSummaryResponse
+ */
+export const fetchClubTeamSummary = async (
+  clubId: string,
+  teamId: string,
+): Promise<ClubTeamSummaryResponse> => {
+  const { data } = await apiClient.get<{
+    success: boolean;
+    data: ClubTeamSummaryResponse;
+  }>(`${baseRouteClub}/${clubId}/teams/${teamId}/summary`);
 
   return data.data;
 };

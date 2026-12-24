@@ -1,22 +1,23 @@
 import ImageWrapper from "@/components/shared/ImageWrapper";
-import EntitySummaryLayout from "@/components/shared/summary/EntitySummaryLayout";
-import MarketValueCard from "@/components/shared/summary/MarketValueCard";
-import RecordData from "@/components/shared/summary/RecordData";
-import { IMAGES } from "@/constants/images";
+import {
+  EntitySummaryLayout,
+  MarketValueCard,
+  RecordData,
+} from "@/components/shared/summary";
 import { AgeGroup } from "@/enums/AgeGroup";
 import { SquadType } from "@/enums/SquadType";
 import { getSquadTypeLabel } from "@/lib/clubs/labels";
 import { getAgeGroupLabel } from "@/lib/constants/labels";
-import { ClubTeamDetailResponse } from "@/types/club-team";
+import { ClubTeamSummaryResponse } from "@/types/club-team";
 import { useTranslations } from "next-intl";
 
 interface Props {
-  summary: ClubTeamDetailResponse;
+  summary: ClubTeamSummaryResponse;
 }
 
 const ClubTeamSummary = ({ summary }: Props) => {
   const t = useTranslations();
-  const tCommon = useTranslations("common");
+  const tCommonLabels = useTranslations("common.labels.summary");
 
   const {
     imageUrl,
@@ -36,7 +37,7 @@ const ClubTeamSummary = ({ summary }: Props) => {
       title={<h1 className="text-4xl font-bold">{name}</h1>}
       image={
         <ImageWrapper
-          src={imageUrl ?? IMAGES.COMMON.DEFAULT_CLUB}
+          src={imageUrl}
           alt={name}
           clickable
           hoverOverlay
@@ -50,42 +51,42 @@ const ClubTeamSummary = ({ summary }: Props) => {
       information={
         <div className="grid grid-cols-3 sm:grid-cols-3 gap-x-10 gap-y-6">
           <RecordData
-            label={tCommon("labels.squadType")}
+            label={tCommonLabels("squadType")}
             content={{
               text: getSquadTypeLabel(squadType as SquadType, t),
             }}
           />
 
           <RecordData
-            label={tCommon("labels.ageGroup")}
+            label={tCommonLabels("ageGroup")}
             content={{
               text: getAgeGroupLabel(ageGroup as AgeGroup, t),
             }}
           />
 
           <RecordData
-            label={tCommon("labels.squadSize")}
+            label={tCommonLabels("squadSize")}
             content={{
               text: squadSize,
             }}
           />
 
           <RecordData
-            label={tCommon("labels.averageAge")}
+            label={tCommonLabels("averageAge")}
             content={{
               text: averageAge,
             }}
           />
 
           <RecordData
-            label={tCommon("labels.foreigners")}
+            label={tCommonLabels("foreigners")}
             content={{
               text: `${foreignersAmount} (${foreignersPercentage}%)`,
             }}
           />
 
           <RecordData
-            label={tCommon("labels.nationalTeamPlayers")}
+            label={tCommonLabels("nationalTeamPlayers")}
             content={{
               text: seniorNationalTeamPlayers.toString(),
             }}
@@ -96,7 +97,7 @@ const ClubTeamSummary = ({ summary }: Props) => {
       footer={
         <MarketValueCard
           value={totalMarketValue}
-          subtitle={`${tCommon("labels.totalMarketValue")}`}
+          subtitle={`${tCommonLabels("totalMarketValue")}`}
         />
       }
     />

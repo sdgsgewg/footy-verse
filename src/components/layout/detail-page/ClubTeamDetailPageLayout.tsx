@@ -4,27 +4,27 @@ import { useTranslations } from "next-intl";
 import PlayerTable from "@/components/shared/tables/PlayerTable";
 import { useGroupedPlayers } from "@/hooks/players";
 import { flattenGroupedPlayers } from "@/lib/players/player.util";
-import { ClubTeamDetailResponse } from "@/types/club-team";
+import { ClubTeamSummaryResponse } from "@/types/club-team";
 import ClubTeamSummary from "@/components/dashboard/club-teams/summary/ClubTeamSummary";
 import { getSquadDepth } from "@/lib/teams/squad-depth";
 import SquadDepthPitch from "@/components/teams/squad-depth/SquadDepthPitch";
 import { SquadDepthPitchSkeleton } from "@/components/teams/squad-depth";
 
 interface Props {
-  clubTeam: ClubTeamDetailResponse;
+  clubTeamSummary: ClubTeamSummaryResponse;
   returnTo: string;
 }
 
-const ClubTeamDetailPageLayout = ({ clubTeam, returnTo }: Props) => {
+const ClubTeamDetailPageLayout = ({ clubTeamSummary, returnTo }: Props) => {
   const tPlayerTable = useTranslations("dashboard.players.table");
 
-  const { id, name } = clubTeam;
+  const { id, name } = clubTeamSummary;
 
   const { groupedPlayers, isLoading: isPlayersLoading } = useGroupedPlayers({
     clubTeamId: id,
   });
 
-  const summary = <ClubTeamSummary summary={clubTeam} />;
+  const summary = <ClubTeamSummary summary={clubTeamSummary} />;
 
   const players = flattenGroupedPlayers(groupedPlayers);
 

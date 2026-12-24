@@ -8,7 +8,7 @@ interface Props {
   };
 }
 
-const RecordData = ({ label, content }: Props) => {
+export const RecordData = ({ label, content }: Props) => {
   return (
     <div className="space-y-1">
       <p className="text-xs uppercase tracking-wide text-muted-foreground">
@@ -31,5 +31,3 @@ const RecordData = ({ label, content }: Props) => {
     </div>
   );
 };
-
-export default RecordData;

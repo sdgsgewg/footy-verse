@@ -11,7 +11,7 @@ import { useGroupedPlayers } from "@/hooks/players";
 import { useEffect } from "react";
 import { SquadType } from "@/enums/SquadType";
 import ClubFilterSection from "./filter/ClubFilterSection";
-import { useClubTeamDetail } from "@/hooks/dashboard/club-teams";
+import { useClubTeamSummary } from "@/hooks/dashboard/club-teams";
 import ClubTeamSummary from "../dashboard/club-teams/summary/ClubTeamSummary";
 import useGroupedPlayerFilter from "@/hooks/players/useGroupedPlayerFilter";
 import ClubTeamSummarySkeleton from "../dashboard/club-teams/summary/ClubTeamSummarySkeleton";
@@ -42,10 +42,11 @@ const ClubDetailPage = ({ clubLookup }: Props) => {
   const selectedClubTeamId =
     filters.clubTeamId ?? seniorTeam?.id ?? clubTeams[0]?.id;
 
-  const { clubTeam, isLoading: isClubTeamLoading } = useClubTeamDetail({
-    clubId: clubLookup.id,
-    teamId: selectedClubTeamId,
-  });
+  const { clubTeamSummary, isLoading: isClubTeamSummaryLoading } =
+    useClubTeamSummary({
+      clubId: clubLookup.id,
+      teamId: selectedClubTeamId,
+    });
 
   const {
     groupedPlayers,
@@ -81,12 +82,12 @@ const ClubDetailPage = ({ clubLookup }: Props) => {
 
   const { shortName } = club;
 
-  const isTeamLoading = isClubTeamsLoading || isClubTeamLoading;
+  const isTeamLoading = isClubTeamsLoading || isClubTeamSummaryLoading;
 
   const summary = isTeamLoading ? (
     <ClubTeamSummarySkeleton />
-  ) : clubTeam ? (
-    <ClubTeamSummary summary={clubTeam} />
+  ) : clubTeamSummary ? (
+    <ClubTeamSummary summary={clubTeamSummary} />
   ) : null;
 
   // Player List in grid style

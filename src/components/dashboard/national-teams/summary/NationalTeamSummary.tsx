@@ -1,8 +1,10 @@
 import ConfederationCard from "@/components/dashboard/nationalities/summary/ConfederationCard";
 import ImageWrapper from "@/components/shared/ImageWrapper";
-import EntitySummaryLayout from "@/components/shared/summary/EntitySummaryLayout";
-import MarketValueCard from "@/components/shared/summary/MarketValueCard";
-import RecordData from "@/components/shared/summary/RecordData";
+import {
+  EntitySummaryLayout,
+  MarketValueCard,
+  RecordData,
+} from "@/components/shared/summary";
 import { AgeGroup } from "@/enums/AgeGroup";
 import { Gender } from "@/enums/Gender";
 import { getAgeGroupLabel, getGenderLabel } from "@/lib/constants/labels";

@@ -127,7 +127,17 @@
     "type": "Type",
     "season": "Season",
     "startDate": "Start Date",
-    "endDate": "End Date"
+    "endDate": "End Date",
+
+    "summary": {
+      "squadType": "Squad Type",
+      "ageGroup": "Age Group",
+      "squadSize": "Squad Size",
+      "averageAge": "Average Age",
+      "foreigners": "Foreigners",
+      "nationalTeamPlayers": "National Team Players",
+      "totalMarketValue": "Total Market Value"
+    }
   },
 
   "options": {

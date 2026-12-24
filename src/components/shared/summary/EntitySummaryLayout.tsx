@@ -17,7 +17,7 @@ interface Props {
   };
 }
 
-const EntitySummaryLayout = ({
+export const EntitySummaryLayout = ({
   title,
   image,
   information,
@@ -30,10 +30,7 @@ const EntitySummaryLayout = ({
       <CardContent className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
         {/* Left */}
         <div
-          className={[
-            "flex flex-col items-start gap-6",
-            className?.left,
-          ]
+          className={["flex flex-col items-start gap-6", className?.left]
             .filter(Boolean)
             .join(" ")}
         >
@@ -65,5 +62,3 @@ const EntitySummaryLayout = ({
     </Card>
   );
 };
-
-export default EntitySummaryLayout;
