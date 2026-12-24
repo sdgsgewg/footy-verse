@@ -16,6 +16,14 @@ export type DbNationalTeamListRow = Pick<
   nation: NationalitySummary;
 };
 
+// National Team Option
+
+export interface DbNationalTeamOptionRpcRow {
+  id: string;
+  image: string | null;
+  name: string;
+}
+
 // National Team Edit
 
 export type DbNationalTeamEditRow = Pick<

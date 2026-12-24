@@ -5,6 +5,7 @@ import {
   DbNationalTeamDetailRow,
   DbNationalTeamEditRow,
   DbNationalTeamListRow,
+  DbNationalTeamOptionRpcRow,
   NationalTeamDetailResponse,
   NationalTeamEditResponse,
   NationalTeamListItem,
@@ -98,20 +99,13 @@ export async function getNationalTeamsRepo(
 export async function getNationalTeamOptionsRepo(): Promise<Option[]> {
   const supabase = await getSupabase();
 
-  const { data, error } = await supabase
-    .from(getTable())
-    .select("id, image, name")
-    .order("name", {
-      ascending: true,
-    });
+  const { data, error } = await supabase.rpc("get_national_team_options");
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
-  if (!data || data.length === 0) return [];
+  const rows = (data ?? []) as DbNationalTeamOptionRpcRow[];
 
-  return data.map((data) =>
+  return rows.map((data) =>
     mapEntityOption(data, "nationality", STORAGE_BUCKETS.NATIONALITIES),
   );
 }

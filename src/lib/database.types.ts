@@ -1259,6 +1259,14 @@ export type Database = {
           slug: string
         }[]
       }
+      get_national_team_options: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          image: string
+          name: string
+        }[]
+      }
       get_player_market_values: {
         Args: {
           p_player_id?: string
