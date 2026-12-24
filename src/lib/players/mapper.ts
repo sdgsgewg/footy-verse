@@ -24,7 +24,6 @@ import {
 import { formatDate } from "../utils/date";
 import { formatEuroValue } from "../formatters/currency";
 import { PositionResponse } from "@/types/position";
-import { IMAGES } from "@/constants/images";
 
 /**
  *
@@ -48,13 +47,11 @@ export function mapPlayerListItem(player: DbPlayerListRpcRow): PlayerListItem {
   const currentClubTeam: ClubTeamResponse | null =
     player.current_club_team_image || player.current_club_team_name
       ? {
-          imageUrl: player.current_club_team_image
-            ? getImageUrl(
-                "club",
-                STORAGE_BUCKETS.CLUBS,
-                player.current_club_team_image,
-              )
-            : IMAGES.COMMON.DEFAULT_CLUB,
+          imageUrl: getImageUrl(
+            "club",
+            STORAGE_BUCKETS.CLUBS,
+            player.current_club_team_image,
+          ),
           name: player.current_club_team_name ?? "",
         }
       : null;
@@ -181,9 +178,7 @@ export function mapPlayerDetailResponse(
 ): PlayerDetailResponse {
   return {
     id: player.id,
-    imageUrl:
-      getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image) ??
-      IMAGES.COMMON.DEFAULT_PLAYER,
+    imageUrl: getImageUrl("player", STORAGE_BUCKETS.PLAYERS, player.image),
     fullName: player.full_name,
     shortName: player.short_name,
     slug: player.slug,
@@ -243,13 +238,11 @@ export function mapPlayerProfileResponse(
   const currentClubTeam: ClubTeamResponse | null =
     player.current_club_team_image || player.current_club_team_name
       ? {
-          imageUrl: player.current_club_team_image
-            ? getImageUrl(
-                "club",
-                STORAGE_BUCKETS.CLUBS,
-                player.current_club_team_image,
-              )
-            : IMAGES.COMMON.DEFAULT_CLUB,
+          imageUrl: getImageUrl(
+            "club",
+            STORAGE_BUCKETS.CLUBS,
+            player.current_club_team_image,
+          ),
           name: player.current_club_team_name ?? "",
         }
       : null;

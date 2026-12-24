@@ -4,7 +4,6 @@ import {
 } from "@/types/player-nationality";
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
-import { IMAGES } from "@/constants/images";
 
 export function mapPlayerNationalityListItem(
   playerNationality: DbPlayerNationalityListRpcRow,
@@ -13,9 +12,7 @@ export function mapPlayerNationalityListItem(
 
   return {
     id,
-    imageUrl: image
-      ? getImageUrl("nationality", STORAGE_BUCKETS.NATIONALITIES, image)
-      : IMAGES.COMMON.DEFAULT_NATION,
+    imageUrl: getImageUrl("nationality", STORAGE_BUCKETS.NATIONALITIES, image),
     name,
     displayOrder: display_order,
   };

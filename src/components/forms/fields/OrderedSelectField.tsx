@@ -250,7 +250,7 @@ const OrderedSelectField = <T extends OrderedEntity>({
                       >
                         <Plus className="mr-2 size-4" />
 
-                        {option.imageUrl && (
+                        {option.imageUrl && option.imageUrl !== "" && (
                           <Image
                             src={option.imageUrl}
                             alt={option.label}

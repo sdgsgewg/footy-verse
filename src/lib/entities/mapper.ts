@@ -10,7 +10,7 @@ import { ROUTES } from "@/constants/routes";
 import { NationalityListItem } from "@/types/nationality";
 import { PlayerListItem } from "@/types/player";
 import { CompetitionListItem } from "@/types/competition";
-import { IMAGES } from "@/constants/images";
+import { getDefaultImage } from "../images/default-image";
 
 export function mapEntityOption(
   data: DbOptionListRow,
@@ -19,30 +19,13 @@ export function mapEntityOption(
 ): Option {
   const { id, name, image } = data;
 
-  const defaultImage = () => {
-    switch (entityKey) {
-      case "player":
-        return IMAGES.COMMON.DEFAULT_PLAYER;
-        break;
-      case "club":
-        return IMAGES.COMMON.DEFAULT_CLUB;
-        break;
-      case "nationality":
-        return IMAGES.COMMON.DEFAULT_NATION;
-        break;
-      default:
-        return IMAGES.COMMON.DEFAULT;
-        break;
-    }
-  };
-
   return {
     label: name,
     value: id,
     imageUrl:
       image && storageBucket
         ? getImageUrl(entityKey, storageBucket, image)
-        : defaultImage(),
+        : getDefaultImage(entityKey),
   };
 }
 

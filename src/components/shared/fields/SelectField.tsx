@@ -82,7 +82,7 @@ const SelectField = ({
 
           {options.map((option) => (
             <SelectItem key={option.value} value={option.value}>
-              {option.imageUrl && (
+              {option.imageUrl && option.imageUrl !== "" && (
                 <Image
                   src={option.imageUrl}
                   alt={option.label}

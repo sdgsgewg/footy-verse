@@ -3,11 +3,20 @@ import { IMAGES } from "@/constants/images";
 
 /**
  *
- * @param entity
+ * @param entityKey
  * @returns
  */
-export function getDefaultImage(entity: Entity): string {
-  return entity === "player"
-    ? IMAGES.COMMON.DEFAULT_PLAYER
-    : IMAGES.COMMON.DEFAULT;
+export function getDefaultImage(entityKey: Entity): string {
+  switch (entityKey) {
+    case "player":
+      return IMAGES.COMMON.DEFAULT_PLAYER;
+    case "club":
+      return IMAGES.COMMON.DEFAULT_CLUB;
+    case "nationality":
+      return IMAGES.COMMON.DEFAULT_NATION;
+    case "competition":
+      return IMAGES.COMMON.DEFAULT;
+    default:
+      return "";
+  }
 }

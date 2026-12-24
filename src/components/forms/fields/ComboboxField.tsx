@@ -111,7 +111,7 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
             className="w-full justify-between rounded-xl font-normal"
           >
             <div className="flex items-center gap-2 overflow-hidden">
-              {selectedOption?.imageUrl && (
+              {selectedOption?.imageUrl && selectedOption.imageUrl !== "" && (
                 <ComboboxFieldImage
                   src={selectedOption.imageUrl}
                   alt={selectedOption.label}
@@ -169,7 +169,7 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
                     />
 
                     <div className="flex items-center gap-2">
-                      {option.imageUrl && (
+                      {option.imageUrl && option.imageUrl !== "" && (
                         <ComboboxFieldImage
                           src={option.imageUrl}
                           alt={option.label}

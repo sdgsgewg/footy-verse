@@ -7,7 +7,6 @@ import {
 } from "@/types/player-market-value";
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
-import { IMAGES } from "@/constants/images";
 
 export function mapPlayerMarketValueListItem(
   playerMarketValue: DbPlayerMarketValueListRpcRow,
@@ -24,9 +23,7 @@ export function mapPlayerMarketValueListItem(
   const clubTeam: ClubTeamResponse | null =
     club_team_image || club_team_name
       ? {
-          imageUrl: club_team_image
-            ? getImageUrl("club", STORAGE_BUCKETS.CLUBS, club_team_image)
-            : IMAGES.COMMON.DEFAULT_CLUB,
+          imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, club_team_image),
           name: club_team_name ?? "",
         }
       : null;
