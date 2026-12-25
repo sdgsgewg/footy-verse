@@ -163,79 +163,92 @@ export default function PlayerMarketValueSection({
                       </TableHeader>
 
                       <TableBody>
-                        {Array.from({ length: itemCount }, (_, rowIndex) => (
-                          <TableRow
-                            key={rowIndex}
-                            className="hover:bg-muted/30 transition-colors"
-                          >
-                            {/* Index */}
-                            <TableCell className="align-top py-3 text-center">
-                              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">
-                                {rowIndex + 1}
-                              </span>
-                            </TableCell>
+                        {Array.from({ length: itemCount }, (_, rowIndex) => {
+                          const previousDate = items[rowIndex - 1]?.date;
 
-                            {/* Date */}
-                            <TableCell className="align-top py-3">
-                              <form.Field
-                                name={`${arrayFieldName}[${rowIndex}].date`}
-                              >
-                                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                                {(dateField: any) => (
-                                  <DateField
-                                    field={dateField}
-                                    label={tLabels("date")}
-                                    placeholder={tPlaceholders("date") || ""}
-                                    startMonth={minCalendarDate}
-                                    endMonth={today}
-                                    maxDate={today}
-                                    required
-                                    hideLabel
-                                  />
-                                )}
-                              </form.Field>
-                            </TableCell>
+                          const minDate = previousDate
+                            ? new Date(`${previousDate}T00:00:00`)
+                            : minCalendarDate;
 
-                            {/* Market Value */}
-                            <TableCell className="align-top py-3">
-                              <form.Field
-                                name={`${arrayFieldName}[${rowIndex}].market_value`}
-                              >
-                                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                                {(marketValueField: any) => (
-                                  <NumberField
-                                    field={marketValueField}
-                                    label={tLabels("marketValue")}
-                                    placeholder={
-                                      tPlaceholders("marketValue") || ""
-                                    }
-                                    required
-                                    hideLabel
-                                  />
-                                )}
-                              </form.Field>
-                            </TableCell>
+                          if (previousDate) {
+                            minDate.setDate(minDate.getDate() + 1);
+                          }
 
-                            {/* Actions */}
-                            <TableCell className="align-top py-3 text-center">
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                disabled={!canRemove}
-                                onClick={() => field.removeValue(rowIndex)}
-                                className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
-                                title={tCommonActions("remove")}
-                              >
-                                <Trash2 className="h-4 w-4" />
-
-                                <span className="sr-only">
-                                  {tCommonActions("remove")}
+                          return (
+                            <TableRow
+                              key={rowIndex}
+                              className="hover:bg-muted/30 transition-colors"
+                            >
+                              {/* Index */}
+                              <TableCell className="align-top py-3 text-center">
+                                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">
+                                  {rowIndex + 1}
                                 </span>
-                              </Button>
-                            </TableCell>
-                          </TableRow>
-                        ))}
+                              </TableCell>
+
+                              {/* Date */}
+                              <TableCell className="align-top py-3">
+                                <form.Field
+                                  name={`${arrayFieldName}[${rowIndex}].date`}
+                                >
+                                  {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                                  {(dateField: any) => (
+                                    <DateField
+                                      field={dateField}
+                                      label={tLabels("date")}
+                                      placeholder={tPlaceholders("date") || ""}
+                                      startMonth={minCalendarDate}
+                                      endMonth={today}
+                                      minDate={minDate}
+                                      maxDate={today}
+                                      required
+                                      hideLabel
+                                    />
+                                  )}
+                                </form.Field>
+                              </TableCell>
+
+                              {/* Market Value */}
+                              <TableCell className="align-top py-3">
+                                <form.Field
+                                  name={`${arrayFieldName}[${rowIndex}].market_value`}
+                                >
+                                  {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                                  {(marketValueField: any) => (
+                                    <NumberField
+                                      field={marketValueField}
+                                      label={tLabels("marketValue")}
+                                      placeholder={
+                                        tPlaceholders("marketValue") || ""
+                                      }
+                                      required
+                                      hideLabel
+                                    />
+                                  )}
+                                </form.Field>
+                              </TableCell>
+
+                              {/* Actions */}
+                              <TableCell className="align-top py-3 text-center">
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  disabled={!canRemove}
+                                  onClick={() => field.removeValue(rowIndex)}
+                                  className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+                                  title={tCommonActions("remove")}
+                                >
+                                  <Trash2 className="h-4 w-4" />
+
+                                  <span className="sr-only">
+                                    {tCommonActions("remove")}
+                                  </span>
+                                </Button>
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
                       </TableBody>
                     </Table>
                   </div>

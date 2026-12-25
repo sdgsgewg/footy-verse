@@ -26,7 +26,7 @@ export const nationalTeamFormSchema = z
       if (!team.team_type) {
         ctx.addIssue({
           code: "custom",
-          path: ["nationalTeams", index, ".team_type"],
+          path: ["nationalTeams", index, "team_type"],
           message: "Team type is required",
         });
       }
