@@ -11,9 +11,9 @@ type Translate = (key: string) => string;
  * @returns Option[]
  */
 export const getAgeGroupOptions = (t: Translate): Option[] =>
-  Object.values(AgeGroup).map((type) => ({
-    label: getAgeGroupLabel(type, t),
-    value: type,
+  Object.values(AgeGroup).map((ag) => ({
+    label: getAgeGroupLabel(ag, t),
+    value: ag,
   }));
 
 /**

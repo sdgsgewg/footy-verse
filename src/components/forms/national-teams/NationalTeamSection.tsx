@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Plus, Trash2, TrendingUp } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 
 import { SelectField } from "../fields";
 import FormSection from "../base/FormSection";
@@ -21,6 +21,8 @@ import { getNationalTeamTypeOptions } from "@/lib/national-teams/options";
 import { Gender } from "@/enums/Gender";
 import { AgeGroup } from "@/enums/AgeGroup";
 import { NationalTeamType } from "@/enums/NationalTeamType";
+import EmptyFormState from "../shared/EmptyFormState";
+import { cn } from "@/lib/utils";
 
 export interface NationalTeamSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -107,9 +109,9 @@ export default function NationalTeamSection({
               }
 
               field.pushValue({
-                gender: "",
-                age_group: "",
-                team_type: "",
+                gender: null,
+                age_group: null,
+                team_type: null,
               });
             };
 
@@ -142,33 +144,11 @@ export default function NationalTeamSection({
                 }
               >
                 {itemCount === 0 ? (
-                  <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 bg-muted/20 p-8 text-center">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-                      <TrendingUp className="h-5 w-5 text-muted-foreground" />
-                    </div>
-
-                    <div className="space-y-1">
-                      <p className="text-sm font-medium text-foreground">
-                        {tForm("noData")}
-                      </p>
-
-                      <p className="text-xs text-muted-foreground">
-                        {tForm("instruction")}
-                      </p>
-                    </div>
-
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={handleAdd}
-                      disabled={!canAdd}
-                      className="mt-2 gap-1.5 cursor-pointer"
-                    >
-                      <Plus className="h-4 w-4" />
-                      {tCommonActions("add")}
-                    </Button>
-                  </div>
+                  <EmptyFormState
+                    namespace={namespace}
+                    canAdd={canAdd}
+                    handleAdd={handleAdd}
+                  />
                 ) : (
                   <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
                     <Table>
@@ -197,105 +177,137 @@ export default function NationalTeamSection({
                         </TableRow>
                       </TableHeader>
 
-                      <TableBody>
-                        {Array.from({ length: itemCount }, (_, rowIndex) => (
-                          <TableRow
-                            key={rowIndex}
-                            className="hover:bg-muted/30 transition-colors"
-                          >
-                            {/* Index */}
-                            <TableCell className="align-top py-3 text-center">
-                              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">
-                                {rowIndex + 1}
-                              </span>
-                            </TableCell>
+                      <form.Subscribe
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        selector={(state: any) => state.fieldMeta}
+                      >
+                        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                        {(fieldMeta: any) => (
+                          <TableBody>
+                            {Array.from(
+                              { length: itemCount },
+                              (_, rowIndex) => {
+                                const teamTypeFieldName = `${arrayFieldName}[${rowIndex}].team_type`;
 
-                            {/* Gender */}
-                            <TableCell className="align-top py-3">
-                              <form.Field
-                                name={`${arrayFieldName}[${rowIndex}].gender`}
-                              >
-                                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                                {(genderField: any) => (
-                                  <SelectField
-                                    field={genderField}
-                                    placeholder={tPlaceholders("gender") || ""}
-                                    options={genderOptions}
-                                  />
-                                )}
-                              </form.Field>
-                            </TableCell>
+                                const hasError =
+                                  fieldMeta[teamTypeFieldName]?.errors.length >
+                                  0;
 
-                            {/* Age Group */}
-                            <TableCell className="align-top py-3">
-                              <form.Field
-                                name={`${arrayFieldName}[${rowIndex}].age_group`}
-                              >
-                                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                                {(ageGroupField: any) => (
-                                  <SelectField
-                                    field={ageGroupField}
-                                    placeholder={
-                                      tPlaceholders("ageGroup") || ""
-                                    }
-                                    options={ageGroupOptions}
-                                  />
-                                )}
-                              </form.Field>
-                            </TableCell>
-
-                            {/* Team Type */}
-                            <TableCell className="align-top py-3">
-                              <form.Field
-                                name={`${arrayFieldName}[${rowIndex}].team_type`}
-                              >
-                                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                                {(teamTypeField: any) => (
-                                  <SelectField
-                                    field={teamTypeField}
-                                    placeholder={
-                                      tPlaceholders("teamType") || ""
-                                    }
-                                    options={teamTypeOptions}
-                                  />
-                                )}
-                              </form.Field>
-                            </TableCell>
-
-                            {/* Actions */}
-                            <TableCell className="align-top py-3 text-center">
-                              {(() => {
-                                const item = items[rowIndex];
-
-                                const isRequiredNationalTeam =
-                                  item?.gender === Gender.MEN &&
-                                  item?.age_group === AgeGroup.SENIOR &&
-                                  item?.team_type === NationalTeamType.STANDARD;
-
-                                const showRemoveButton =
-                                  canRemove && !isRequiredNationalTeam;
-
-                                return showRemoveButton ? (
-                                  <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="icon"
-                                    onClick={() => field.removeValue(rowIndex)}
-                                    className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
-                                    title={tCommonActions("remove")}
+                                return (
+                                  <TableRow
+                                    key={rowIndex}
+                                    className={cn(
+                                      "transition-colors",
+                                      hasError
+                                        ? "bg-destructive/5 hover:bg-destructive/10"
+                                        : "hover:bg-muted/30",
+                                    )}
                                   >
-                                    <Trash2 className="h-4 w-4" />
+                                    {/* Index */}
+                                    <TableCell className="align-top py-3 text-center">
+                                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">
+                                        {rowIndex + 1}
+                                      </span>
+                                    </TableCell>
 
-                                    <span className="sr-only">
-                                      {tCommonActions("remove")}
-                                    </span>
-                                  </Button>
-                                ) : null;
-                              })()}
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
+                                    {/* Gender */}
+                                    <TableCell className="align-top py-3">
+                                      <form.Field
+                                        name={`${arrayFieldName}[${rowIndex}].gender`}
+                                      >
+                                        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                                        {(genderField: any) => (
+                                          <SelectField
+                                            field={genderField}
+                                            placeholder={
+                                              tPlaceholders("gender") || ""
+                                            }
+                                            options={genderOptions}
+                                            disabled={rowIndex === 0}
+                                          />
+                                        )}
+                                      </form.Field>
+                                    </TableCell>
+
+                                    {/* Age Group */}
+                                    <TableCell className="align-top py-3">
+                                      <form.Field
+                                        name={`${arrayFieldName}[${rowIndex}].age_group`}
+                                      >
+                                        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                                        {(ageGroupField: any) => (
+                                          <SelectField
+                                            field={ageGroupField}
+                                            placeholder={
+                                              tPlaceholders("ageGroup") || ""
+                                            }
+                                            options={ageGroupOptions}
+                                            disabled={rowIndex === 0}
+                                          />
+                                        )}
+                                      </form.Field>
+                                    </TableCell>
+
+                                    {/* Team Type */}
+                                    <TableCell className="align-top py-3">
+                                      <form.Field
+                                        name={`${arrayFieldName}[${rowIndex}].team_type`}
+                                      >
+                                        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                                        {(teamTypeField: any) => (
+                                          <SelectField
+                                            field={teamTypeField}
+                                            placeholder={
+                                              tPlaceholders("teamType") || ""
+                                            }
+                                            options={teamTypeOptions}
+                                            disabled={rowIndex === 0}
+                                          />
+                                        )}
+                                      </form.Field>
+                                    </TableCell>
+
+                                    {/* Actions */}
+                                    <TableCell className="align-top py-3 text-center">
+                                      {(() => {
+                                        const item = items[rowIndex];
+
+                                        const isRequiredNationalTeam =
+                                          item?.gender === Gender.MEN &&
+                                          item?.age_group === AgeGroup.SENIOR &&
+                                          item?.team_type ===
+                                            NationalTeamType.STANDARD;
+
+                                        const showRemoveButton =
+                                          canRemove && !isRequiredNationalTeam;
+
+                                        return showRemoveButton ? (
+                                          <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="icon"
+                                            onClick={() =>
+                                              field.removeValue(rowIndex)
+                                            }
+                                            className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+                                            title={tCommonActions("remove")}
+                                          >
+                                            <Trash2 className="h-4 w-4" />
+
+                                            <span className="sr-only">
+                                              {tCommonActions("remove")}
+                                            </span>
+                                          </Button>
+                                        ) : null;
+                                      })()}
+                                    </TableCell>
+                                  </TableRow>
+                                );
+                              },
+                            )}
+                          </TableBody>
+                        )}
+                      </form.Subscribe>
                     </Table>
                   </div>
                 )}

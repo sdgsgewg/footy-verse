@@ -7,6 +7,7 @@ export enum AgeGroup {
   U18 = "U18",
   U17 = "U17",
   U16 = "U16",
+  U15 = "U15",
   YOUTH = "YOUTH",
 }
 
@@ -19,5 +20,6 @@ export const AgeGroupLabels: Record<AgeGroup, string> = {
   [AgeGroup.U18]: "U18 Team",
   [AgeGroup.U17]: "U17 Team",
   [AgeGroup.U16]: "U16 Team",
+  [AgeGroup.U15]: "U15 Team",
   [AgeGroup.YOUTH]: "Youth Team",
 };

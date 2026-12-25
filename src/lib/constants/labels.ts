@@ -42,6 +42,8 @@ export const getAgeGroupLabel = (type: AgeGroup, t: Translate): string => {
       return t("common.options.ageGroup.u17");
     case AgeGroup.U16:
       return t("common.options.ageGroup.u16");
+    case AgeGroup.U15:
+      return t("common.options.ageGroup.u15");
     case AgeGroup.YOUTH:
       return t("common.options.ageGroup.youth");
   }
