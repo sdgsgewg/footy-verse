@@ -6,11 +6,13 @@
     "addInstruction": "Lengkapi semua kolom dalam catatan saat ini sebelum menambahkan tim klub lainnya.",
 
     "labels": {
+      "gender": "Jenis Kelamin",
       "squadType": "Tipe Skuad",
       "ageGroup": "Grup Usia"
     },
 
     "placeholders": {
+      "gender": "Pilih Jenis Kelamin",
       "squadType": "Pilih Tipe Skuad",
       "ageGroup": "Pilih Grup Usia"
     },
@@ -30,6 +32,7 @@
 
     "columns": {
       "name": "Nama",
+      "gender": "Jenis Kelamin",
       "squadType": "Tipe Skuad",
       "ageGroup": "Grup Usia"
     }

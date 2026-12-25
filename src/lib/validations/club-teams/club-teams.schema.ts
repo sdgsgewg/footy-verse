@@ -1,12 +1,13 @@
 import { z } from "zod";
 import { idSchema } from "../primitives.schema";
-import { ageGroupSchema, squadTypeSchema } from "../enums.schema";
+import { ageGroupSchema, genderSchema, squadTypeSchema } from "../enums.schema";
 import { SquadType } from "@/enums/SquadType";
 
 export const clubTeamMutationSchema = z
   .object({
     id: idSchema.optional().nullable(),
-    squad_type: z.union([squadTypeSchema, z.literal("")]),
+    gender: z.union([genderSchema, z.literal("")]).nullable(),
+    squad_type: z.union([squadTypeSchema, z.literal("")]).nullable(),
     age_group: z
       .union([ageGroupSchema, z.literal("")])
       .nullable()
@@ -37,9 +38,32 @@ export const clubTeamMutationSchema = z
 
 export const createClubTeamSchema = clubTeamMutationSchema;
 
-export const upsertClubTeamsSchema = clubTeamMutationSchema.array().min(1);
+export const upsertClubTeamsSchema = clubTeamMutationSchema
+  .array()
+  .min(1)
+  .superRefine((clubTeams, ctx) => {
+    const seen = new Map<string, number>();
+
+    clubTeams.forEach((team, index) => {
+      const key = `${team.gender}|${team.squad_type}|${team.age_group}`;
+
+      const duplicateIndex = seen.get(key);
+
+      if (duplicateIndex !== undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: [index, "age_group"],
+          message: "Club team combination must be unique",
+        });
+      } else {
+        seen.set(key, index);
+      }
+    });
+  });
 
 export const clubTeamsQuerySchema = z.object({
+  gender: genderSchema.optional(),
+
   squadType: squadTypeSchema.optional(),
 
   ageGroup: ageGroupSchema.optional(),

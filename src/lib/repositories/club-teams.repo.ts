@@ -8,7 +8,7 @@ import {
   ClubTeamListItem,
   ClubTeamLookupResponse,
   ClubTeamSummaryResponse,
-  DbClubTeamDetailRpcRow,
+  DbClubTeamDetailRow,
   DbClubTeamEditRow,
   DbClubTeamListRow,
   DbClubTeamOptionRpcRow,
@@ -31,11 +31,11 @@ async function getSupabase() {
   return createClient();
 }
 
-const getClubTeamLabel = () => {
+const getLabel = () => {
   return ENTITY_CONFIG["clubTeam"]["label"];
 };
 
-const getClubTeamTable = () => {
+const getTable = () => {
   return ENTITY_CONFIG["clubTeam"]["table"];
 };
 
@@ -43,6 +43,7 @@ function getClubTeamsBaseQuery() {
   return `
     id,
     club_id,
+    gender,
     squad_type,
     age_group,
     created_at,
@@ -67,11 +68,15 @@ export async function getClubTeamsRepo(
 
   // Base Query
   let query = supabase
-    .from(getClubTeamTable())
+    .from(getTable())
     .select(getClubTeamsBaseQuery())
     .order("created_at");
 
   // Filter
+  if (params.gender) {
+    query = query.eq("gender", params.gender);
+  }
+
   if (params.squadType) {
     query = query.eq("squad_type", params.squadType);
   }
@@ -120,8 +125,8 @@ export async function getClubTeamEditRepo(
   const supabase = await getSupabase();
 
   const { data, error } = await supabase
-    .from(getClubTeamTable())
-    .select("id, squad_type, age_group")
+    .from(getTable())
+    .select("id, gender, squad_type, age_group")
     .eq("club_id", clubId)
     .overrideTypes<DbClubTeamEditRow[]>();
 
@@ -129,6 +134,18 @@ export async function getClubTeamEditRepo(
   if (!data) return [];
 
   return data.map(mapClubTeamEditResponse);
+}
+
+function getClubTeamDetailBaseQuery() {
+  return `
+    *,
+
+    club:clubs!club_teams_club_id_fkey(
+      id,
+      name,
+      image
+    )
+  `;
 }
 
 /**
@@ -141,17 +158,17 @@ export async function getClubTeamDetailRepo(
 ): Promise<ClubTeamDetailResponse | null> {
   const supabase = await getSupabase();
 
-  const { data, error } = await supabase.rpc("get_club_team_detail", {
-    p_club_team_id: id,
-  });
+  const { data, error } = await supabase
+    .from(getTable())
+    .select(getClubTeamDetailBaseQuery())
+    .eq("id", id)
+    .maybeSingle()
+    .overrideTypes<DbClubTeamDetailRow>();
 
   if (error) throw error;
-
   if (!data) return null;
 
-  const row = data[0] as DbClubTeamDetailRpcRow;
-
-  return mapClubTeamDetailResponse(row);
+  return mapClubTeamDetailResponse(data);
 }
 
 /**
@@ -188,7 +205,7 @@ export async function getClubTeamLookupRepo(
   const supabase = await getSupabase();
 
   const { data, error } = await supabase
-    .from(getClubTeamTable())
+    .from(getTable())
     .select(`id`)
     .eq("id", id)
     .maybeSingle();
@@ -228,13 +245,10 @@ export async function deleteClubTeamRepo(teamId: string): Promise<void> {
   const clubTeam = await requireEntity(
     getClubTeamDetailRepo,
     teamId,
-    getClubTeamLabel(),
+    getLabel(),
   );
 
-  const { error } = await supabase
-    .from(getClubTeamTable())
-    .delete()
-    .eq("id", teamId);
+  const { error } = await supabase.from(getTable()).delete().eq("id", teamId);
 
   if (error) throw error;
 

@@ -8,9 +8,9 @@ import {
 
 export const nationalTeamMutationSchema = z.object({
   id: idSchema.optional().nullable(),
-  gender: z.union([genderSchema, z.literal("")]),
-  age_group: z.union([ageGroupSchema, z.literal("")]),
-  team_type: z.union([nationalTeamTypeSchema, z.literal("")]),
+  gender: z.union([genderSchema, z.literal("")]).nullable(),
+  age_group: z.union([ageGroupSchema, z.literal("")]).nullable(),
+  team_type: z.union([nationalTeamTypeSchema, z.literal("")]).nullable(),
 });
 
 export const createNationalTeamSchema = nationalTeamMutationSchema.safeExtend({

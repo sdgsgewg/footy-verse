@@ -6,11 +6,12 @@ import { useClubTeamActions } from "@/hooks/dashboard/club-teams";
 import { ClubTeamListItem } from "@/types/club-team";
 import { getSquadTypeLabel } from "@/lib/clubs/labels";
 import { SquadType } from "@/enums/SquadType";
-import { getAgeGroupLabel } from "@/lib/constants/labels";
+import { getAgeGroupLabel, getGenderLabel } from "@/lib/constants/labels";
 import { AgeGroup } from "@/enums/AgeGroup";
 import { DataColumn } from "@/types/table";
 import { DataTable } from "@/components/shared/tables/DataTable";
 import { ClubLookupResponse } from "@/types/club";
+import { Gender } from "@/enums/Gender";
 
 interface Props {
   clubLookup: ClubLookupResponse;
@@ -47,6 +48,13 @@ const ClubTeamTable = ({
           <span>{team.name}</span>
         </div>
       ),
+    },
+
+    {
+      key: "gender",
+      label: tColumn("gender"),
+
+      render: (team) => getGenderLabel(team.gender as Gender, t),
     },
 
     {

@@ -113,24 +113,6 @@ export async function getNationalTeamOptionsRepo(): Promise<Option[]> {
   );
 }
 
-function getNationalTeamDetailBaseQuery() {
-  return `
-    *,
-
-    nation:nationalities!national_teams_nation_id_fkey(
-      id,
-      name,
-      image,
-
-      confederation:confederations (
-        id,
-        name,
-        image
-      )
-    )
-  `;
-}
-
 /**
  *
  * @param nationId
@@ -151,6 +133,24 @@ export async function getNationalTeamEditRepo(
   if (!data) return [];
 
   return data.map(mapNationalTeamEditResponse);
+}
+
+function getNationalTeamDetailBaseQuery() {
+  return `
+    *,
+
+    nation:nationalities!national_teams_nation_id_fkey(
+      id,
+      name,
+      image,
+
+      confederation:confederations (
+        id,
+        name,
+        image
+      )
+    )
+  `;
 }
 
 /**

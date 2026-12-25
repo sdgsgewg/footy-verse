@@ -11,6 +11,7 @@ import {
   clubTeamFormSchema,
   ClubTeamFormValues,
 } from "@/lib/validations/club-teams/club-teams-form.schema";
+import { Gender } from "@/enums/Gender";
 
 interface UseClubTeamFormOptions {
   clubTeams?: ClubTeamEditResponse[];
@@ -19,8 +20,9 @@ interface UseClubTeamFormOptions {
 
 const createEmptyClubTeam = (): ClubTeamFormValues["clubTeams"][number] => ({
   id: null,
-  squad_type: "",
-  age_group: "",
+  gender: null,
+  squad_type: null,
+  age_group: null,
 });
 
 const createEmptyForm = (): ClubTeamFormValues => ({
@@ -31,6 +33,7 @@ function mapClubTeams(clubTeams: ClubTeamEditResponse[]): ClubTeamFormValues {
   return {
     clubTeams: clubTeams.map((ct) => ({
       id: ct.id,
+      gender: ct.gender as Gender,
       squad_type: ct.squadType as SquadType,
       age_group: ct.ageGroup as AgeGroup,
     })),
@@ -61,6 +64,7 @@ export function useClubTeamForm({
     onSubmit: async ({ value }) => {
       const payload: UpsertClubTeamsInput = value.clubTeams.map((ct) => ({
         id: ct.id,
+        gender: ct.gender,
         squad_type: ct.squad_type,
         age_group: ct.age_group,
       }));

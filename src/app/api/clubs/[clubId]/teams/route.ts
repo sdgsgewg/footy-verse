@@ -18,6 +18,7 @@ type ClubTeamRouteContext = {
 export async function GET(request: Request) {
   try {
     const query = getQuery<ClubTeamQuery>(request, [
+      "gender",
       "squadType",
       "ageGroup",
       "clubId",

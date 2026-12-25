@@ -6,7 +6,7 @@ import { DbClubTeamListRow, DbClubTeamRow } from "@/types/club-team";
  * @param clubTeam
  * @returns string
  */
-export function formatClubName(
+export function formatClubTeamName(
   clubTeam: DbClubTeamListRow | DbClubTeamRow,
 ): string {
   const { squad_type, age_group, club } = clubTeam;

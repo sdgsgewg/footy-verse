@@ -7,7 +7,7 @@ import {
 } from "@/types/player-club-team-career";
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
-import { formatClubName } from "../club-teams/formatter";
+import { formatClubTeamName } from "../club-teams/formatter";
 import {
   mapPlayerTransferDetailResponse,
   mapPlayerTransferEditResponse,
@@ -41,7 +41,7 @@ export function mapPlayerClubTeamCareerListItem(
   return {
     id,
     imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, club_team.club.image),
-    name: formatClubName(club_team),
+    name: formatClubTeamName(club_team),
     joinedAt: joined_at,
     leftAt: left_at,
   };

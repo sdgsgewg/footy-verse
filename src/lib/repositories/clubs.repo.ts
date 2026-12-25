@@ -28,6 +28,7 @@ import { ensureUniqueFieldsRepo } from "./helpers/uniqueness";
 import { SearchResult } from "@/types/search";
 import { DbEntitySearchRow } from "@/types/entity";
 import { mapEntitySearchResult } from "../entities/mapper";
+import { Gender } from "@/enums/Gender";
 
 async function getSupabase() {
   return createClient();
@@ -227,6 +228,7 @@ async function insertClubTeam(clubId: string) {
   const supabase = await getSupabase();
 
   const clubTeamInsert: ClubTeamCreateInput = {
+    gender: Gender.MEN,
     squad_type: SquadType.FIRST_TEAM,
     age_group: "",
     club_id: clubId,

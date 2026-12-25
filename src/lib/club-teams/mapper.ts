@@ -4,7 +4,7 @@ import {
   ClubTeamListItem,
   ClubTeamResponse,
   ClubTeamSummaryResponse,
-  DbClubTeamDetailRpcRow,
+  DbClubTeamDetailRow,
   DbClubTeamEditRow,
   DbClubTeamListRow,
   DbClubTeamRow,
@@ -12,19 +12,21 @@ import {
 } from "@/types/club-team";
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
-import { formatClubName } from "./formatter";
+import { formatClubTeamName } from "./formatter";
 import { formatEuroValue } from "../formatters/currency";
 import { CompetitionSeasonWinnerResponse } from "@/types/competition-season";
+import { mapClubResponse } from "../clubs/mapper";
 
 export function mapClubTeamListItem(
   clubTeam: DbClubTeamListRow,
 ): ClubTeamListItem {
-  const { id, squad_type, age_group, club } = clubTeam;
+  const { id, gender, squad_type, age_group, club } = clubTeam;
 
   return {
     id,
     imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, club.image),
-    name: formatClubName(clubTeam),
+    name: formatClubTeamName(clubTeam),
+    gender,
     squadType: squad_type,
     ageGroup: age_group,
   };
@@ -33,44 +35,29 @@ export function mapClubTeamListItem(
 export function mapClubTeamEditResponse(
   clubTeam: DbClubTeamEditRow,
 ): ClubTeamEditResponse {
-  const { id, squad_type, age_group } = clubTeam;
+  const { id, gender, squad_type, age_group } = clubTeam;
 
   return {
     id,
+    gender,
     squadType: squad_type,
     ageGroup: age_group,
   };
 }
 
 export function mapClubTeamDetailResponse(
-  clubTeam: DbClubTeamDetailRpcRow,
+  clubTeam: DbClubTeamDetailRow,
 ): ClubTeamDetailResponse {
-  const {
-    id,
-    image_url,
-    name,
-    squad_type,
-    age_group,
-    squad_size,
-    average_age,
-    foreigners_amount,
-    foreigners_percentage,
-    senior_national_team_players,
-    total_market_value,
-  } = clubTeam;
+  const { id, gender, squad_type, age_group, club } = clubTeam;
 
   return {
     id,
-    imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, image_url),
-    name,
+    imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, club.image),
+    name: formatClubTeamName(clubTeam),
+    gender,
     squadType: squad_type,
     ageGroup: age_group ?? null,
-    squadSize: squad_size,
-    averageAge: average_age ?? null,
-    foreignersAmount: foreigners_amount,
-    foreignersPercentage: foreigners_percentage,
-    seniorNationalTeamPlayers: senior_national_team_players,
-    totalMarketValue: formatEuroValue(total_market_value),
+    club: mapClubResponse(club),
   };
 }
 
@@ -114,7 +101,7 @@ export function mapClubTeamResponse(clubTeam: DbClubTeamRow): ClubTeamResponse {
   return {
     id,
     imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, club.image),
-    name: formatClubName(clubTeam),
+    name: formatClubTeamName(clubTeam),
     squadType: squad_type,
     ageGroup: age_group,
   };
@@ -133,6 +120,6 @@ export function mapClubTeamToWinnerResponse(
   return {
     id,
     imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, club.image),
-    name: formatClubName(clubTeam),
+    name: formatClubTeamName(clubTeam),
   };
 }

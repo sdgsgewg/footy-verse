@@ -64,6 +64,7 @@ export type Database = {
           age_group: string | null
           club_id: string
           created_at: string
+          gender: Database["public"]["Enums"]["Gender"]
           id: string
           squad_type: Database["public"]["Enums"]["SquadType"]
           updated_at: string | null
@@ -73,6 +74,7 @@ export type Database = {
           age_group?: string | null
           club_id: string
           created_at?: string
+          gender: Database["public"]["Enums"]["Gender"]
           id?: string
           squad_type: Database["public"]["Enums"]["SquadType"]
           updated_at?: string | null
@@ -81,6 +83,7 @@ export type Database = {
           age_group?: string | null
           club_id?: string
           created_at?: string
+          gender?: Database["public"]["Enums"]["Gender"]
           id?: string
           squad_type?: Database["public"]["Enums"]["SquadType"]
           updated_at?: string | null
@@ -519,31 +522,31 @@ export type Database = {
       }
       national_teams: {
         Row: {
-          age_group: string
+          age_group: Database["public"]["Enums"]["AgeGroup"]
           created_at: string
-          gender: string
+          gender: Database["public"]["Enums"]["Gender"]
           id: string
           nation_id: string
-          team_type: string
+          team_type: Database["public"]["Enums"]["NationalTeamType"]
           updated_at: string | null
         }
         ComputedFields: never
         Insert: {
-          age_group: string
+          age_group: Database["public"]["Enums"]["AgeGroup"]
           created_at?: string
-          gender: string
+          gender: Database["public"]["Enums"]["Gender"]
           id?: string
           nation_id: string
-          team_type: string
+          team_type: Database["public"]["Enums"]["NationalTeamType"]
           updated_at?: string | null
         }
         Update: {
-          age_group?: string
+          age_group?: Database["public"]["Enums"]["AgeGroup"]
           created_at?: string
-          gender?: string
+          gender?: Database["public"]["Enums"]["Gender"]
           id?: string
           nation_id?: string
-          team_type?: string
+          team_type?: Database["public"]["Enums"]["NationalTeamType"]
           updated_at?: string | null
         }
         Relationships: [
@@ -1209,6 +1212,34 @@ export type Database = {
           total_market_value: number
         }[]
       }
+      get_club_team_name:
+        | {
+            Args: {
+              p_age_group: Database["public"]["Enums"]["AgeGroup"]
+              p_gender: Database["public"]["Enums"]["Gender"]
+              p_short_name: string
+              p_squad_type: Database["public"]["Enums"]["SquadType"]
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              p_age_group: string
+              p_gender: Database["public"]["Enums"]["Gender"]
+              p_short_name: string
+              p_squad_type: Database["public"]["Enums"]["SquadType"]
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              p_age_group: string
+              p_gender: string
+              p_short_name: string
+              p_squad_type: string
+            }
+            Returns: string
+          }
       get_club_team_options: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1224,6 +1255,7 @@ export type Database = {
           average_age: number
           foreigners_amount: number
           foreigners_percentage: number
+          gender: string
           id: string
           image: string
           name: string
@@ -1282,6 +1314,15 @@ export type Database = {
           short_name: string
           slug: string
         }[]
+      }
+      get_national_team_name: {
+        Args: {
+          p_age_group: Database["public"]["Enums"]["AgeGroup"]
+          p_gender: Database["public"]["Enums"]["Gender"]
+          p_name: string
+          p_team_type: Database["public"]["Enums"]["NationalTeamType"]
+        }
+        Returns: string
       }
       get_national_team_options: {
         Args: Record<PropertyKey, never>
@@ -1500,7 +1541,10 @@ export type Database = {
         | "U18"
         | "U17"
         | "U16"
+        | "U15"
         | "YOUTH"
+      Gender: "MEN" | "WOMEN"
+      NationalTeamType: "STANDARD" | "OLYMPIC"
       SquadType: "FIRST_TEAM" | "B_TEAM" | "RESERVE" | "ACADEMY"
     }
     CompositeTypes: {
@@ -1638,8 +1682,11 @@ export const Constants = {
         "U18",
         "U17",
         "U16",
+        "U15",
         "YOUTH",
       ],
+      Gender: ["MEN", "WOMEN"],
+      NationalTeamType: ["STANDARD", "OLYMPIC"],
       SquadType: ["FIRST_TEAM", "B_TEAM", "RESERVE", "ACADEMY"],
     },
   },

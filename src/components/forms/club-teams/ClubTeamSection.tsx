@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Plus, Trash2, TrendingUp } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 
 import { SelectField } from "../fields";
 import FormSection from "../base/FormSection";
@@ -16,9 +16,11 @@ import {
 } from "@/components/ui/table";
 
 import { Button } from "@/components/ui/button";
-import { getAgeGroupOptions } from "@/lib/constants/options";
+import { getAgeGroupOptions, getGenderOptions } from "@/lib/constants/options";
 import { getSquadTypeOptions } from "@/lib/clubs/options";
 import { SquadType } from "@/enums/SquadType";
+import { cn } from "@/lib/utils";
+import EmptyFormState from "../shared/EmptyFormState";
 
 export interface clubTeamSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -64,6 +66,7 @@ export default function ClubTeamSection({
 
   const arrayFieldName = namePrefix ? `${namePrefix}.clubTeams` : "clubTeams";
 
+  const genderOptions = getGenderOptions(t);
   const squadTypeOptions = getSquadTypeOptions(t);
   const ageGroupOptions = getAgeGroupOptions(t);
 
@@ -87,7 +90,11 @@ export default function ClubTeamSection({
             const canRemove = itemCount > minItems;
 
             const isAllFieldsFilled = items.every(
-              (item) => item.squad_type != null && item.squad_type !== "",
+              (item) =>
+                item.gender != null &&
+                item.gender !== "" &&
+                item.squad_type != null &&
+                item.squad_type !== "",
             );
 
             const handleAdd = () => {
@@ -96,8 +103,9 @@ export default function ClubTeamSection({
               }
 
               field.pushValue({
-                squad_type: "",
-                age_group: "",
+                gender: null,
+                squad_type: null,
+                age_group: null,
               });
             };
 
@@ -130,33 +138,11 @@ export default function ClubTeamSection({
                 }
               >
                 {itemCount === 0 ? (
-                  <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 bg-muted/20 p-8 text-center">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-                      <TrendingUp className="h-5 w-5 text-muted-foreground" />
-                    </div>
-
-                    <div className="space-y-1">
-                      <p className="text-sm font-medium text-foreground">
-                        {tForm("noData")}
-                      </p>
-
-                      <p className="text-xs text-muted-foreground">
-                        {tForm("instruction")}
-                      </p>
-                    </div>
-
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={handleAdd}
-                      disabled={!canAdd}
-                      className="mt-2 gap-1.5 cursor-pointer"
-                    >
-                      <Plus className="h-4 w-4" />
-                      {tCommonActions("add")}
-                    </Button>
-                  </div>
+                  <EmptyFormState
+                    namespace={namespace}
+                    canAdd={canAdd}
+                    handleAdd={handleAdd}
+                  />
                 ) : (
                   <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
                     <Table>
@@ -164,6 +150,11 @@ export default function ClubTeamSection({
                         <TableRow>
                           <TableHead className="w-12 text-center font-semibold">
                             #
+                          </TableHead>
+
+                          <TableHead className="min-w-50 font-semibold">
+                            {tLabels("gender")}{" "}
+                            <span className="text-destructive">*</span>
                           </TableHead>
 
                           <TableHead className="min-w-50 font-semibold">
@@ -179,91 +170,139 @@ export default function ClubTeamSection({
                         </TableRow>
                       </TableHeader>
 
-                      <TableBody>
-                        {Array.from({ length: itemCount }, (_, rowIndex) => (
-                          <TableRow
-                            key={rowIndex}
-                            className="hover:bg-muted/30 transition-colors"
-                          >
-                            {/* Index */}
-                            <TableCell className="align-top py-3 text-center">
-                              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">
-                                {rowIndex + 1}
-                              </span>
-                            </TableCell>
+                      <form.Subscribe
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        selector={(state: any) => state.fieldMeta}
+                      >
+                        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                        {(fieldMeta: any) => (
+                          <TableBody>
+                            {Array.from(
+                              { length: itemCount },
+                              (_, rowIndex) => {
+                                const ageGroupFieldName = `${arrayFieldName}[${rowIndex}].age_group`;
 
-                            {/* Squad Type */}
-                            <TableCell className="align-top py-3">
-                              <form.Field
-                                name={`${arrayFieldName}[${rowIndex}].squad_type`}
-                              >
-                                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                                {(squadTypeField: any) => (
-                                  <SelectField
-                                    field={squadTypeField}
-                                    placeholder={
-                                      tPlaceholders("squadType") || ""
-                                    }
-                                    options={squadTypeOptions}
-                                  />
-                                )}
-                              </form.Field>
-                            </TableCell>
+                                const hasError =
+                                  fieldMeta[ageGroupFieldName]?.errors.length >
+                                  0;
 
-                            {/* Age Group */}
-                            <TableCell className="align-top py-3">
-                              <form.Field
-                                name={`${arrayFieldName}[${rowIndex}].age_group`}
-                              >
-                                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                                {(ageGroupField: any) => (
-                                  <SelectField
-                                    field={ageGroupField}
-                                    placeholder={
-                                      tPlaceholders("ageGroup") || ""
-                                    }
-                                    options={ageGroupOptions}
-                                    disabled={
-                                      items[rowIndex]?.squad_type !==
-                                      SquadType.ACADEMY
-                                    }
-                                  />
-                                )}
-                              </form.Field>
-                            </TableCell>
-
-                            {/* Actions */}
-                            <TableCell className="align-top py-3 text-center">
-                              {(() => {
-                                const item = items[rowIndex];
-
-                                const isRequiredClubTeam =
-                                  item?.squad_type === SquadType.FIRST_TEAM;
-
-                                const showRemoveButton =
-                                  canRemove && !isRequiredClubTeam;
-
-                                return showRemoveButton ? (
-                                  <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="icon"
-                                    onClick={() => field.removeValue(rowIndex)}
-                                    className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
-                                    title={tCommonActions("remove")}
+                                return (
+                                  <TableRow
+                                    key={rowIndex}
+                                    className={cn(
+                                      "transition-colors",
+                                      hasError
+                                        ? "bg-destructive/5 hover:bg-destructive/10"
+                                        : "hover:bg-muted/30",
+                                    )}
                                   >
-                                    <Trash2 className="h-4 w-4" />
+                                    {/* Index */}
+                                    <TableCell className="align-top py-3 text-center">
+                                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">
+                                        {rowIndex + 1}
+                                      </span>
+                                    </TableCell>
 
-                                    <span className="sr-only">
-                                      {tCommonActions("remove")}
-                                    </span>
-                                  </Button>
-                                ) : null;
-                              })()}
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
+                                    {/* Gender */}
+                                    <TableCell className="align-top py-3">
+                                      <form.Field
+                                        name={`${arrayFieldName}[${rowIndex}].gender`}
+                                      >
+                                        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                                        {(genderField: any) => (
+                                          <SelectField
+                                            field={genderField}
+                                            placeholder={
+                                              tPlaceholders("gender") || ""
+                                            }
+                                            options={genderOptions}
+                                            disabled={rowIndex === 0}
+                                          />
+                                        )}
+                                      </form.Field>
+                                    </TableCell>
+
+                                    {/* Squad Type */}
+                                    <TableCell className="align-top py-3">
+                                      <form.Field
+                                        name={`${arrayFieldName}[${rowIndex}].squad_type`}
+                                      >
+                                        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                                        {(squadTypeField: any) => (
+                                          <SelectField
+                                            field={squadTypeField}
+                                            placeholder={
+                                              tPlaceholders("squadType") || ""
+                                            }
+                                            options={squadTypeOptions}
+                                            disabled={rowIndex === 0}
+                                          />
+                                        )}
+                                      </form.Field>
+                                    </TableCell>
+
+                                    {/* Age Group */}
+                                    <TableCell className="align-top py-3">
+                                      <form.Field
+                                        name={`${arrayFieldName}[${rowIndex}].age_group`}
+                                      >
+                                        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                                        {(ageGroupField: any) => (
+                                          <SelectField
+                                            field={ageGroupField}
+                                            placeholder={
+                                              tPlaceholders("ageGroup") || ""
+                                            }
+                                            options={ageGroupOptions}
+                                            disabled={
+                                              rowIndex === 0 ||
+                                              items[rowIndex]?.squad_type !==
+                                                SquadType.ACADEMY
+                                            }
+                                          />
+                                        )}
+                                      </form.Field>
+                                    </TableCell>
+
+                                    {/* Actions */}
+                                    <TableCell className="align-top py-3 text-center">
+                                      {(() => {
+                                        const item = items[rowIndex];
+
+                                        const isRequiredClubTeam =
+                                          item?.squad_type ===
+                                          SquadType.FIRST_TEAM;
+
+                                        const showRemoveButton =
+                                          canRemove && !isRequiredClubTeam;
+
+                                        return showRemoveButton ? (
+                                          <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="icon"
+                                            onClick={() =>
+                                              field.removeValue(rowIndex)
+                                            }
+                                            className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+                                            title={tCommonActions("remove")}
+                                          >
+                                            <Trash2 className="h-4 w-4" />
+
+                                            <span className="sr-only">
+                                              {tCommonActions("remove")}
+                                            </span>
+                                          </Button>
+                                        ) : null;
+                                      })()}
+                                    </TableCell>
+                                  </TableRow>
+                                );
+                              },
+                            )}
+                          </TableBody>
+                        )}
+                      </form.Subscribe>
                     </Table>
                   </div>
                 )}

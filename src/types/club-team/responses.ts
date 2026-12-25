@@ -1,11 +1,14 @@
 // API Response DTO
 
+import { ClubResponse } from "../club/responses";
+
 // Club Team List
 
 export interface ClubTeamListItem {
   id: string;
   imageUrl: string;
   name: string;
+  gender: string;
   squadType: string;
   ageGroup: string | null;
 }
@@ -16,6 +19,7 @@ export interface ClubTeamListItem {
 
 export interface ClubTeamEditResponse {
   id: string;
+  gender: string;
   squadType: string;
   ageGroup: string | null;
 }
@@ -26,14 +30,10 @@ export interface ClubTeamDetailResponse {
   id: string;
   imageUrl: string;
   name: string;
+  gender: string;
   squadType: string;
   ageGroup: string | null;
-  squadSize: number;
-  averageAge: number | null;
-  foreignersAmount: number;
-  foreignersPercentage: number;
-  seniorNationalTeamPlayers: number;
-  totalMarketValue: string;
+  club: ClubResponse;
 }
 
 // Model for Summary

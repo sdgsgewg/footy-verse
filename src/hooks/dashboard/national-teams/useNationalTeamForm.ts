@@ -24,9 +24,9 @@ interface UseNationalTeamFormOptions {
 const createEmptyNationalTeam =
   (): NationalTeamFormValues["nationalTeams"][number] => ({
     id: null,
-    gender: "",
-    age_group: "",
-    team_type: "",
+    gender: null,
+    age_group: null,
+    team_type: null,
   });
 
 const createEmptyForm = (): NationalTeamFormValues => ({
