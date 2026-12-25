@@ -19,6 +19,7 @@ export function useUpsertPlayerMarketValue(playerLookup: PlayerLookupResponse) {
       { queryKey: playerKeys.lists() },
       { queryKey: playerKeys.detail(playerLookup.id) },
       { queryKey: playerKeys.summary(playerLookup.id) },
+      { queryKey: playerKeys.profile(playerLookup.id) },
     ],
 
     entityKey: "playerMarketValue",

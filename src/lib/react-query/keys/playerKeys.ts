@@ -12,6 +12,10 @@ export const playerKeys = {
   groupedList: (params?: GroupedPlayerQuery) =>
     [...playerKeys.groupedLists(), params] as const,
 
+  edits: () => [...playerKeys.all, "edit"] as const,
+
+  edit: (id: string) => [...playerKeys.edits(), id] as const,
+
   details: () => [...playerKeys.all, "detail"] as const,
 
   detail: (id: string) => [...playerKeys.details(), id] as const,
@@ -23,8 +27,4 @@ export const playerKeys = {
   profiles: () => [...playerKeys.all, "profile"] as const,
 
   profile: (id: string) => [...playerKeys.profiles(), id] as const,
-
-  edits: () => [...playerKeys.all, "edit"] as const,
-
-  edit: (id: string) => [...playerKeys.edits(), id] as const,
 };

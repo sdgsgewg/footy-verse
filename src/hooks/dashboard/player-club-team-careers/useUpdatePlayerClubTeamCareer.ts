@@ -39,6 +39,7 @@ export function useUpdatePlayerClubTeamCareer(
       { queryKey: playerKeys.lists() },
       { queryKey: playerKeys.detail(playerLookup.id) },
       { queryKey: playerKeys.summary(playerLookup.id) },
+      { queryKey: playerKeys.profile(playerLookup.id) },
 
       { queryKey: playerMarketValueKeys.list(playerLookup.id) },
 

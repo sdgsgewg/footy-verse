@@ -14,8 +14,10 @@ export function useUpdatePlayer() {
     invalidateQueries: [
       { queryKey: playerKeys.lists() },
       { queryKey: playerKeys.groupedLists() },
-      { queryKey: playerKeys.details() },
       { queryKey: playerKeys.edits() },
+      { queryKey: playerKeys.details() },
+      { queryKey: playerKeys.summaries() },
+      { queryKey: playerKeys.profiles() },
     ],
 
     entityKey: "player",
