@@ -58,6 +58,7 @@ export interface ClubTeamResponse {
   id: string;
   imageUrl: string;
   name: string;
+  gender: string;
   squadType: string;
   ageGroup: string | null;
 }

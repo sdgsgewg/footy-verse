@@ -96,12 +96,13 @@ export function mapClubTeamSummaryResponse(
 // Helpers
 
 export function mapClubTeamResponse(clubTeam: DbClubTeamRow): ClubTeamResponse {
-  const { id, squad_type, age_group, club } = clubTeam;
+  const { id, gender, squad_type, age_group, club } = clubTeam;
 
   return {
     id,
     imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, club.image),
     name: formatClubTeamName(clubTeam),
+    gender,
     squadType: squad_type,
     ageGroup: age_group,
   };

@@ -54,7 +54,7 @@ export interface DbClubTeamSummaryRpcRow {
 
 export type DbClubTeamRow = Pick<
   ClubTeam,
-  "id" | "squad_type" | "age_group"
+  "id" | "gender" | "squad_type" | "age_group"
 > & {
   club: DbClubRow;
 };

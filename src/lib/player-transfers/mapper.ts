@@ -10,10 +10,34 @@ import {
 
 import { DbPlayerTransferRow } from "@/types/player-transfer";
 import { mapSeasonResponse } from "../seasons/mapper";
-import { mapClubTeamResponse } from "../club-teams/mapper";
 import { formatEuroValue } from "../formatters/currency";
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
+import { mapClubTeamResponse } from "../club-teams/mapper";
+
+// function mapFallbackTeam(transferType: string): ClubTeamResponse {
+//   if (transferType === TransferType.RELEASED) {
+//     return {
+//       id: "",
+//       imageUrl: IMAGES.COMMON.DEFAULT_CLUB,
+//       name: "Free Agent",
+//     };
+//   }
+
+//   if (transferType === TransferType.RETIRED) {
+//     return {
+//       id: "",
+//       imageUrl: IMAGES.COMMON.DEFAULT_CLUB,
+//       name: "Retired",
+//     };
+//   }
+
+//   return {
+//     id: "",
+//     imageUrl: IMAGES.COMMON.DEFAULT_CLUB,
+//     name: "Unknown",
+//   };
+// }
 
 export function mapAllPlayerTransferListItem(
   playerTransfer: DbAllPlayerTransferListRow,
@@ -43,12 +67,12 @@ export function mapAllPlayerTransferListItem(
     },
 
     transferType: transfer_type,
-    transferFee: formatEuroValue(transfer_fee),
+    transferFee: transfer_fee ? formatEuroValue(transfer_fee) : "-",
     transferDate: transfer_date,
 
     season: mapSeasonResponse(transfer_date),
-    fromClubTeam: mapClubTeamResponse(from_club_team),
-    toClubTeam: mapClubTeamResponse(to_club_team),
+    fromClubTeam: from_club_team ? mapClubTeamResponse(from_club_team) : null,
+    toClubTeam: to_club_team ? mapClubTeamResponse(to_club_team) : null,
   };
 }
 
@@ -67,12 +91,12 @@ export function mapPlayerTransferListItem(
   return {
     id,
     transferType: transfer_type,
-    transferFee: formatEuroValue(transfer_fee),
+    transferFee: transfer_fee ? formatEuroValue(transfer_fee) : "-",
     transferDate: transfer_date,
 
     season: mapSeasonResponse(transfer_date),
-    fromClubTeam: mapClubTeamResponse(from_club_team),
-    toClubTeam: mapClubTeamResponse(to_club_team),
+    fromClubTeam: from_club_team ? mapClubTeamResponse(from_club_team) : null,
+    toClubTeam: to_club_team ? mapClubTeamResponse(to_club_team) : null,
   };
 }
 
@@ -113,11 +137,11 @@ export function mapPlayerTransferDetailResponse(
   return {
     id,
     transferType: transfer_type,
-    transferFee: transfer_fee,
+    transferFee: transfer_fee ?? null,
     transferDate: transfer_date,
 
     season: mapSeasonResponse(transfer_date),
-    fromClubTeam: mapClubTeamResponse(from_club_team),
-    toClubTeam: mapClubTeamResponse(to_club_team),
+    fromClubTeam: from_club_team ? mapClubTeamResponse(from_club_team) : null,
+    toClubTeam: to_club_team ? mapClubTeamResponse(to_club_team) : null,
   };
 }

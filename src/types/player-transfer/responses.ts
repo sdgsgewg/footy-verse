@@ -1,6 +1,6 @@
-import { ClubTeamResponse } from "../club-team";
-
 // API Response DTO
+
+import { ClubTeamResponse } from "../club-team";
 
 // All Players Transfer List
 
@@ -15,12 +15,12 @@ export interface AllPlayerTransferListItem {
   };
 
   transferType: string;
-  transferFee: string;
+  transferFee: string | null;
   transferDate: string;
   season: string;
 
-  fromClubTeam: ClubTeamResponse;
-  toClubTeam: ClubTeamResponse;
+  fromClubTeam: ClubTeamResponse | null;
+  toClubTeam: ClubTeamResponse | null;
 }
 
 // Player Transfer List
@@ -32,8 +32,8 @@ export interface PlayerTransferListItem {
   transferDate: string;
 
   season: string;
-  fromClubTeam: ClubTeamResponse;
-  toClubTeam: ClubTeamResponse;
+  fromClubTeam: ClubTeamResponse | null;
+  toClubTeam: ClubTeamResponse | null;
 }
 
 // Player Transfer Detail
@@ -42,10 +42,10 @@ export interface PlayerTransferListItem {
 
 export interface PlayerTransferEditResponse {
   id: string;
-  fromClubTeamId: string;
-  toClubTeamId: string;
+  fromClubTeamId: string | null;
+  toClubTeamId: string | null;
   transferType: string;
-  transferFee: number;
+  transferFee: number | null;
   transferDate: string;
 }
 
@@ -54,10 +54,10 @@ export interface PlayerTransferEditResponse {
 export interface PlayerTransferDetailResponse {
   id: string;
   transferType: string;
-  transferFee: number;
+  transferFee: number | null;
   transferDate: string;
 
   season: string;
-  fromClubTeam: ClubTeamResponse;
-  toClubTeam: ClubTeamResponse;
+  fromClubTeam: ClubTeamResponse | null;
+  toClubTeam: ClubTeamResponse | null;
 }

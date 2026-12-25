@@ -10,8 +10,8 @@ type PlayerTransferFilterQuery = {
 };
 
 export type DbAllPlayerTransferListRow = PlayerTransfer & {
-  from_club_team: DbClubTeamRow;
-  to_club_team: DbClubTeamRow;
+  from_club_team: DbClubTeamRow | null;
+  to_club_team: DbClubTeamRow | null;
 
   player_club_team_career: {
     player_career: {
@@ -21,8 +21,8 @@ export type DbAllPlayerTransferListRow = PlayerTransfer & {
 };
 
 export type DbPlayerTransferListRow = PlayerTransfer & {
-  from_club_team: DbClubTeamRow;
-  to_club_team: DbClubTeamRow;
+  from_club_team: DbClubTeamRow | null;
+  to_club_team: DbClubTeamRow | null;
 
   player_club_team_career: PlayerTransferFilterQuery;
 };
@@ -30,13 +30,13 @@ export type DbPlayerTransferListRow = PlayerTransfer & {
 // Player Transfer Detail
 
 export type DbPlayerTransferDetailRow = PlayerTransfer & {
-  from_club_team: DbClubTeamRow;
-  to_club_team: DbClubTeamRow;
+  from_club_team: DbClubTeamRow | null;
+  to_club_team: DbClubTeamRow | null;
 };
 
 // Helper for other entity
 
 export type DbPlayerTransferRow = PlayerTransfer & {
-  from_club_team: DbClubTeamRow;
-  to_club_team: DbClubTeamRow;
+  from_club_team: DbClubTeamRow | null;
+  to_club_team: DbClubTeamRow | null;
 };

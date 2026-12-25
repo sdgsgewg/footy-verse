@@ -1,5 +1,6 @@
 import { ENTITY_CONFIG } from "@/config/entities";
 import {
+  AllPlayerTransferListItem,
   DbAllPlayerTransferListRow,
   DbPlayerTransferListRow,
   PlayerTransferFilter,
@@ -36,6 +37,7 @@ function getAllPlayerTransfersBaseQuery() {
 
     from_club_team:club_teams!transfers_from_club_team_id_fkey (
       id,
+      gender,
       squad_type,
       age_group,
 
@@ -48,6 +50,7 @@ function getAllPlayerTransfersBaseQuery() {
 
     to_club_team:club_teams!transfers_to_club_team_id_fkey (
       id,
+      gender,
       squad_type,
       age_group,
 
@@ -62,7 +65,7 @@ function getAllPlayerTransfersBaseQuery() {
 
 export async function getAllPlayerTransfersRepo(
   params: PlayerTransferFilter,
-): Promise<PlayerTransferListItem[]> {
+): Promise<AllPlayerTransferListItem[]> {
   const supabase = await getSupabase();
 
   let query = supabase
@@ -100,6 +103,7 @@ function getPlayerTransfersBaseQuery() {
 
     from_club_team:club_teams!transfers_from_club_team_id_fkey (
       id,
+      gender,
       squad_type,
       age_group,
 
@@ -112,6 +116,7 @@ function getPlayerTransfersBaseQuery() {
 
     to_club_team:club_teams!transfers_to_club_team_id_fkey (
       id,
+      gender,
       squad_type,
       age_group,
 

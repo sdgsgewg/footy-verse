@@ -8,6 +8,7 @@ import { getTransferTypeLabel } from "@/lib/transfers/labels";
 import { TransferType } from "@/enums/TransferType";
 import { DataTable } from "@/components/shared/tables/DataTable";
 import { ClubImageLabel } from "@/components/shared/tables/cells";
+import { IMAGES } from "@/constants/images";
 
 interface Props {
   playerTransfers: PlayerTransferListItem[];
@@ -37,24 +38,42 @@ const PlayerTransferHistoryTable = ({ playerTransfers, loading }: Props) => {
       key: "fromClubTeam",
       label: tColumn("left"),
 
-      render: (transfer) => (
-        <ClubImageLabel
-          imageUrl={transfer.fromClubTeam.imageUrl}
-          label={transfer.fromClubTeam.name}
-        />
-      ),
+      render: (transfer) =>
+        transfer.fromClubTeam ? (
+          <ClubImageLabel
+            imageUrl={transfer.fromClubTeam.imageUrl}
+            label={transfer.fromClubTeam.name}
+          />
+        ) : (
+          <ClubImageLabel
+            imageUrl={IMAGES.COMMON.DEFAULT_CLUB}
+            label={"Free Agent"}
+          />
+        ),
     },
 
     {
       key: "toClubTeam",
       label: tColumn("join"),
 
-      render: (transfer) => (
-        <ClubImageLabel
-          imageUrl={transfer.toClubTeam.imageUrl}
-          label={transfer.toClubTeam.name}
-        />
-      ),
+      render: (transfer) =>
+        transfer.toClubTeam ? (
+          <ClubImageLabel
+            imageUrl={transfer.toClubTeam.imageUrl}
+            label={transfer.toClubTeam.name}
+          />
+        ) : (
+          <ClubImageLabel
+            imageUrl={IMAGES.COMMON.DEFAULT_CLUB}
+            label={
+              transfer.transferType === TransferType.RELEASED
+                ? "Free Agent"
+                : transfer.transferType === TransferType.RETIRED
+                  ? "Retired"
+                  : "Unknown"
+            }
+          />
+        ),
     },
 
     {

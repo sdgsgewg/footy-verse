@@ -27,8 +27,8 @@ const createEmptyPlayerClubTeamCareerForm =
     shirt_numbers: [],
 
     transfer: {
-      from_club_team_id: "",
-      to_club_team_id: "",
+      from_club_team_id: null,
+      to_club_team_id: null,
       transfer_type: "",
       transfer_fee: null,
       transfer_date: "",

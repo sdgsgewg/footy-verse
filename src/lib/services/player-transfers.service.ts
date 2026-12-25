@@ -1,4 +1,7 @@
-import { PlayerTransferListItem } from "@/types/player-transfer";
+import {
+  AllPlayerTransferListItem,
+  PlayerTransferListItem,
+} from "@/types/player-transfer";
 import { playerTransfersQuerySchema } from "../validations/player-transfers.schema";
 import {
   getAllPlayerTransfersRepo,
@@ -8,7 +11,7 @@ import { idSchema } from "../validations/primitives.schema";
 
 export async function getAllPlayerTransfersService(
   query: unknown,
-): Promise<PlayerTransferListItem[]> {
+): Promise<AllPlayerTransferListItem[]> {
   const parsedQuery = playerTransfersQuerySchema.parse(query);
 
   return getAllPlayerTransfersRepo(parsedQuery);

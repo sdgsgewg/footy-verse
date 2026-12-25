@@ -933,36 +933,36 @@ export type Database = {
       player_transfers: {
         Row: {
           created_at: string
-          from_club_team_id: string
+          from_club_team_id: string | null
           id: string
           player_club_team_career_id: string
-          to_club_team_id: string
+          to_club_team_id: string | null
           transfer_date: string
-          transfer_fee: number
-          transfer_type: string
+          transfer_fee: number | null
+          transfer_type: Database["public"]["Enums"]["TransferType"]
           updated_at: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
-          from_club_team_id: string
+          from_club_team_id?: string | null
           id?: string
           player_club_team_career_id: string
-          to_club_team_id: string
+          to_club_team_id?: string | null
           transfer_date: string
-          transfer_fee: number
-          transfer_type: string
+          transfer_fee?: number | null
+          transfer_type: Database["public"]["Enums"]["TransferType"]
           updated_at?: string | null
         }
         Update: {
           created_at?: string
-          from_club_team_id?: string
+          from_club_team_id?: string | null
           id?: string
           player_club_team_career_id?: string
-          to_club_team_id?: string
+          to_club_team_id?: string | null
           transfer_date?: string
-          transfer_fee?: number
-          transfer_type?: string
+          transfer_fee?: number | null
+          transfer_type?: Database["public"]["Enums"]["TransferType"]
           updated_at?: string | null
         }
         Relationships: [
@@ -1546,6 +1546,14 @@ export type Database = {
       Gender: "MEN" | "WOMEN"
       NationalTeamType: "STANDARD" | "OLYMPIC"
       SquadType: "FIRST_TEAM" | "B_TEAM" | "RESERVE" | "ACADEMY"
+      TransferType:
+        | "TRANSFER"
+        | "LOAN"
+        | "LOAN_RETURN"
+        | "FREE"
+        | "RELEASED"
+        | "YOUTH_PROMOTION"
+        | "RETIRED"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1688,6 +1696,15 @@ export const Constants = {
       Gender: ["MEN", "WOMEN"],
       NationalTeamType: ["STANDARD", "OLYMPIC"],
       SquadType: ["FIRST_TEAM", "B_TEAM", "RESERVE", "ACADEMY"],
+      TransferType: [
+        "TRANSFER",
+        "LOAN",
+        "LOAN_RETURN",
+        "FREE",
+        "RELEASED",
+        "YOUTH_PROMOTION",
+        "RETIRED",
+      ],
     },
   },
 } as const

@@ -43,11 +43,12 @@ const PlayerTransferSection = ({ form }: Props) => {
     (option) => option.value !== form.state.values.transfer.from_club_team_id,
   );
 
-  const transferTypesWithZeroFee = [
-    TransferType.LOAN_RETURN,
-    TransferType.FREE,
-    TransferType.RELEASED,
+  const transferTypesWithZeroFee = [TransferType.FREE];
+
+  const transferTypesWithNoFee = [
     TransferType.YOUTH_PROMOTION,
+    TransferType.LOAN_RETURN,
+    TransferType.RELEASED,
     TransferType.RETIRED,
   ];
 
@@ -69,7 +70,6 @@ const PlayerTransferSection = ({ form }: Props) => {
                 options={fromClubTeamOptions}
                 placeholder={tPlaceholders("fromClub")}
                 loading={isClubTeamOptionsLoading}
-                required
               />
             )}
           </form.Field>
@@ -89,7 +89,6 @@ const PlayerTransferSection = ({ form }: Props) => {
                 options={toClubTeamOptions}
                 placeholder={tPlaceholders("toClub")}
                 loading={isClubTeamOptionsLoading}
-                required
               />
             )}
           </form.Field>
@@ -125,10 +124,14 @@ const PlayerTransferSection = ({ form }: Props) => {
               field={field}
               label={tLabels("transferFee")}
               placeholder={tPlaceholders("transferFee")}
-              disabled={transferTypesWithZeroFee.includes(
-                form.state.values.transfer.transfer_type as TransferType,
-              )}
-              required
+              disabled={
+                transferTypesWithZeroFee.includes(
+                  form.state.values.transfer.transfer_type as TransferType,
+                ) ||
+                transferTypesWithNoFee.includes(
+                  form.state.values.transfer.transfer_type as TransferType,
+                )
+              }
             />
           )}
         </form.Field>

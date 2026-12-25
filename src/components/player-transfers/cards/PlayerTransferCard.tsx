@@ -1,5 +1,6 @@
 import ImageWrapper from "@/components/shared/ImageWrapper";
 import { Card, CardContent } from "@/components/ui/card";
+import { IMAGES } from "@/constants/images";
 import { TransferType } from "@/enums/TransferType";
 import { getTransferTypeLabel } from "@/lib/transfers/labels";
 import { AllPlayerTransferListItem } from "@/types/player-transfer";
@@ -72,21 +73,39 @@ const PlayerTransferCard = ({ transfer, onNavigate }: Props) => {
         {/* Transfer */}
         <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-3">
           {/* From Club */}
-          <div className="flex min-w-0 flex-col items-center text-center">
-            <ImageWrapper
-              src={fromClubTeam.imageUrl}
-              alt={fromClubTeam.name}
-              aspectRatio="none"
-              className={{
-                container: "size-12",
-                image: "object-contain",
-              }}
-            />
+          {fromClubTeam ? (
+            <div className="flex min-w-0 flex-col items-center text-center">
+              <ImageWrapper
+                src={fromClubTeam.imageUrl}
+                alt={fromClubTeam.name}
+                aspectRatio="none"
+                className={{
+                  container: "size-12",
+                  image: "object-contain",
+                }}
+              />
 
-            <p className="mt-2 line-clamp-2 text-xs font-semibold">
-              {fromClubTeam.name}
-            </p>
-          </div>
+              <p className="mt-2 line-clamp-2 text-xs font-semibold">
+                {fromClubTeam.name}
+              </p>
+            </div>
+          ) : (
+            <div className="flex min-w-0 flex-col items-center text-center">
+              <ImageWrapper
+                src={IMAGES.COMMON.DEFAULT_CLUB}
+                alt={`Free Agent`}
+                aspectRatio="none"
+                className={{
+                  container: "size-12",
+                  image: "object-contain",
+                }}
+              />
+
+              <p className="mt-2 line-clamp-2 text-xs font-semibold">
+                {`Free Agent`}
+              </p>
+            </div>
+          )}
 
           {/* Arrow */}
           <div className="flex h-12 items-center">
@@ -94,21 +113,49 @@ const PlayerTransferCard = ({ transfer, onNavigate }: Props) => {
           </div>
 
           {/* To Club */}
-          <div className="flex min-w-0 flex-col items-center text-center">
-            <ImageWrapper
-              src={toClubTeam.imageUrl}
-              alt={toClubTeam.name}
-              aspectRatio="none"
-              className={{
-                container: "size-12",
-                image: "object-contain",
-              }}
-            />
+          {toClubTeam ? (
+            <div className="flex min-w-0 flex-col items-center text-center">
+              <ImageWrapper
+                src={toClubTeam.imageUrl}
+                alt={toClubTeam.name}
+                aspectRatio="none"
+                className={{
+                  container: "size-12",
+                  image: "object-contain",
+                }}
+              />
 
-            <p className="mt-2 line-clamp-2 text-xs font-semibold">
-              {toClubTeam.name}
-            </p>
-          </div>
+              <p className="mt-2 line-clamp-2 text-xs font-semibold">
+                {toClubTeam.name}
+              </p>
+            </div>
+          ) : (
+            <div className="flex min-w-0 flex-col items-center text-center">
+              <ImageWrapper
+                src={IMAGES.COMMON.DEFAULT_CLUB}
+                alt={
+                  transferType === TransferType.RELEASED
+                    ? "Free Agent"
+                    : transferType === TransferType.RETIRED
+                      ? "Retired"
+                      : "Unknown"
+                }
+                aspectRatio="none"
+                className={{
+                  container: "size-12",
+                  image: "object-contain",
+                }}
+              />
+
+              <p className="mt-2 line-clamp-2 text-xs font-semibold">
+                {transferType === TransferType.RELEASED
+                  ? "Free Agent"
+                  : transferType === TransferType.RETIRED
+                    ? "Retired"
+                    : "Unknown"}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Date */}

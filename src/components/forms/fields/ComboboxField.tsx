@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { AnyFieldApi } from "@tanstack/react-form";
-import { Check, ChevronDown, Loader2 } from "lucide-react";
+import { Check, ChevronDown, Loader2, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -63,6 +63,7 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
 }) => {
   const tCommon = useTranslations("common");
   const tEntities = useTranslations("entities");
+  const tCommonActions = useTranslations("common.actions");
   const tCommonStates = useTranslations("common.states");
 
   const searchPlaceholder = tCommon("combobox.searchEntity", {
@@ -87,6 +88,14 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
 
   const selectedOption = options.find((item) => item.value === value);
 
+  const handleClear = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    e?.preventDefault();
+
+    field.handleChange(null);
+    field.handleBlur();
+  };
+
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
   return (
@@ -99,40 +108,56 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
       )}
 
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            id={field.name}
-            type="button"
-            variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            aria-invalid={isInvalid}
-            disabled={disabled || loading}
-            className="w-full justify-between rounded-xl font-normal"
-          >
-            <div className="flex items-center gap-2 overflow-hidden">
-              {selectedOption?.imageUrl && selectedOption.imageUrl !== "" && (
-                <ComboboxFieldImage
-                  src={selectedOption.imageUrl}
-                  alt={selectedOption.label}
-                  entityKey={entityKey}
-                />
+        <div className="relative w-full">
+          <PopoverTrigger asChild>
+            <Button
+              id={field.name}
+              type="button"
+              variant="outline"
+              role="combobox"
+              aria-expanded={open}
+              aria-invalid={isInvalid}
+              disabled={disabled || loading}
+              className={cn(
+                "w-full justify-between rounded-xl font-normal",
+                value != null && !disabled && !loading && "pr-8",
               )}
+            >
+              <div className="flex items-center gap-2 overflow-hidden">
+                {selectedOption?.imageUrl && selectedOption.imageUrl !== "" && (
+                  <ComboboxFieldImage
+                    src={selectedOption.imageUrl}
+                    alt={selectedOption.label}
+                    entityKey={entityKey}
+                  />
+                )}
 
-              <span className="truncate">
-                {loading
-                  ? tCommonStates("loading")
-                  : (selectedOption?.label ?? placeholder)}
-              </span>
-            </div>
+                <span className="truncate">
+                  {loading
+                    ? tCommonStates("loading")
+                    : (selectedOption?.label ?? placeholder)}
+                </span>
+              </div>
 
-            {loading ? (
-              <Loader2 className="ml-2 h-4 w-4 shrink-0 animate-spin opacity-50" />
-            ) : (
-              <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-            )}
-          </Button>
-        </PopoverTrigger>
+              {loading ? (
+                <Loader2 className="ml-2 h-4 w-4 shrink-0 animate-spin opacity-50" />
+              ) : (
+                <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+              )}
+            </Button>
+          </PopoverTrigger>
+
+          {value != null && !disabled && !loading && (
+            <button
+              type="button"
+              aria-label={tCommonActions("clear")}
+              onClick={handleClear}
+              className="absolute right-2 top-1/2 z-10 flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
 
         <PopoverContent
           align="start"

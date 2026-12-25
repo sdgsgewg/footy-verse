@@ -7,10 +7,10 @@ import {
 } from "./enums.schema";
 
 export const playerTransferMutationSchema = z.object({
-  from_club_team_id: idSchema,
-  to_club_team_id: idSchema,
+  from_club_team_id: idSchema.nullable().optional(),
+  to_club_team_id: idSchema.nullable().optional(),
   transfer_type: z.union([transferTypeSchema, z.literal("")]),
-  transfer_fee: z.number().nonnegative().nullable(),
+  transfer_fee: z.number().nonnegative().nullable().optional(),
   transfer_date: z.string(),
 });
 
