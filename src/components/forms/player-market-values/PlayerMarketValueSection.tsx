@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/table";
 
 import { Button } from "@/components/ui/button";
+import EmptyFormState from "../shared/EmptyFormState";
 
 export interface PlayerMarketValueSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -132,33 +133,12 @@ export default function PlayerMarketValueSection({
                 }
               >
                 {itemCount === 0 ? (
-                  <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 bg-muted/20 p-8 text-center">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-                      <TrendingUp className="h-5 w-5 text-muted-foreground" />
-                    </div>
-
-                    <div className="space-y-1">
-                      <p className="text-sm font-medium text-foreground">
-                        {tForm("noData")}
-                      </p>
-
-                      <p className="text-xs text-muted-foreground">
-                        {tForm("instruction")}
-                      </p>
-                    </div>
-
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={handleAdd}
-                      disabled={!canAdd}
-                      className="mt-2 gap-1.5 cursor-pointer"
-                    >
-                      <Plus className="h-4 w-4" />
-                      {tCommonActions("add")}
-                    </Button>
-                  </div>
+                  <EmptyFormState
+                    namespace={namespace}
+                    icon={TrendingUp}
+                    canAdd={canAdd}
+                    handleAdd={handleAdd}
+                  />
                 ) : (
                   <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
                     <Table>

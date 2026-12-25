@@ -697,7 +697,7 @@ export type Database = {
           created_at: string
           id: string
           player_club_team_career_id: string
-          salary: number
+          salary: number | null
           updated_at: string | null
         }
         ComputedFields: never
@@ -707,7 +707,7 @@ export type Database = {
           created_at?: string
           id?: string
           player_club_team_career_id: string
-          salary: number
+          salary?: number | null
           updated_at?: string | null
         }
         Update: {
@@ -716,7 +716,7 @@ export type Database = {
           created_at?: string
           id?: string
           player_club_team_career_id?: string
-          salary?: number
+          salary?: number | null
           updated_at?: string | null
         }
         Relationships: [

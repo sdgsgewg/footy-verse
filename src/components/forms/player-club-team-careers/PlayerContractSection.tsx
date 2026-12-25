@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Plus, Trash2, Hash } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 
 import { DateField, NumberField } from "../fields";
 import FormSection from "../base/FormSection";
@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { parseDateString } from "@/lib/utils/date";
 import { addDays, subDays } from "date-fns";
 import { PlayerClubTeamCareerForm } from "@/hooks/dashboard/player-club-team-careers";
+import EmptyFormState from "../shared/EmptyFormState";
 
 export interface PlayerContractSectionProps {
   form: PlayerClubTeamCareerForm;
@@ -84,8 +85,7 @@ export default function PlayerContractSection({
                 item.contract_start != null &&
                 item.contract_start != "" &&
                 item.contract_end != null &&
-                item.contract_end != "" &&
-                item.salary != null
+                item.contract_end != ""
               );
             });
 
@@ -128,30 +128,11 @@ export default function PlayerContractSection({
                 }
               >
                 {itemCount === 0 ? (
-                  <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 bg-muted/20 p-8 text-center">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-                      <Hash className="h-5 w-5 text-muted-foreground" />
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-sm font-medium text-foreground">
-                        {tForm("noData")}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {tForm("instruction")}
-                      </p>
-                    </div>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={handleAdd}
-                      disabled={!canAdd}
-                      className="mt-2 gap-1.5 cursor-pointer"
-                    >
-                      <Plus className="h-4 w-4" />
-                      {tCommonActions("add")}
-                    </Button>
-                  </div>
+                  <EmptyFormState
+                    namespace={`${namespace}.contracts`}
+                    canAdd={canAdd}
+                    handleAdd={handleAdd}
+                  />
                 ) : (
                   <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
                     <Table>
@@ -169,8 +150,7 @@ export default function PlayerContractSection({
                             <span className="text-destructive">*</span>
                           </TableHead>
                           <TableHead className="min-w-40 font-semibold">
-                            {tLabels("salary")}{" "}
-                            <span className="text-destructive">*</span>
+                            {tLabels("salary")}
                           </TableHead>
                           <TableHead className="w-16 text-center font-semibold">
                             {/* {tCommonActions("remove")} */}
@@ -264,7 +244,7 @@ export default function PlayerContractSection({
                                 </form.Field>
                               </TableCell>
 
-                              {/* End Date */}
+                              {/* Contract End */}
                               <TableCell className="align-top py-3">
                                 <form.Field
                                   name={`${arrayFieldName}[${contractIndex}].contract_end`}
@@ -345,7 +325,6 @@ export default function PlayerContractSection({
                                       placeholder={
                                         tPlaceholders("salary") || ""
                                       }
-                                      required
                                       hideLabel
                                     />
                                   )}

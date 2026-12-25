@@ -1,21 +1,27 @@
 import { Button } from "@/components/ui/button";
-import { Plus, TrendingUp } from "lucide-react";
+import { Hash, LucideIcon, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 interface Props {
   namespace: string;
+  icon?: LucideIcon;
   canAdd: boolean;
   handleAdd: () => void;
 }
 
-const EmptyFormState = ({ namespace, canAdd, handleAdd }: Props) => {
+const EmptyFormState = ({
+  namespace,
+  icon: Icon = Hash,
+  canAdd,
+  handleAdd,
+}: Props) => {
   const tForm = useTranslations(namespace);
   const tCommonActions = useTranslations("common.actions");
 
   return (
     <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 bg-muted/20 p-8 text-center">
       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-        <TrendingUp className="h-5 w-5 text-muted-foreground" />
+        <Icon className="h-5 w-5 text-muted-foreground" />
       </div>
 
       <div className="space-y-1">

@@ -4,7 +4,7 @@ import { idSchema } from "./primitives.schema";
 export const playerContractMutationSchema = z.object({
   contract_start: z.string(),
   contract_end: z.string(),
-  salary: z.number().nonnegative().min(0).nullable(),
+  salary: z.number().nonnegative().min(0).nullable().optional(),
 });
 
 export const playerContractSchema = playerContractMutationSchema.safeExtend({
