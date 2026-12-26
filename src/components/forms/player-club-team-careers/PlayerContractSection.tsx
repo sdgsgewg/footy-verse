@@ -93,7 +93,7 @@ export default function PlayerContractSection({
               const joinedAt = form.getFieldValue(joinedAtFieldName);
 
               field.pushValue({
-                contract_start: itemCount === 0 ? joinedAt : "",
+                contract_start: itemCount === 0 && joinedAt ? joinedAt : "",
                 contract_end: "",
                 salary: null,
               });

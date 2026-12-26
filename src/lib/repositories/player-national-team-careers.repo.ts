@@ -78,8 +78,8 @@ export async function getPlayerNationalTeamCareersRepo(
   if (!data || data.length === 0) return [];
 
   const sortedData = [...data].sort((a, b) => {
-    const dateA = a.player_career?.joined_at ?? "";
-    const dateB = b.player_career?.joined_at ?? "";
+    const dateA = a.player_career?.left_at ?? a.player_career?.joined_at ?? "";
+    const dateB = b.player_career?.left_at ?? b.player_career?.joined_at ?? "";
 
     return dateB.localeCompare(dateA);
   });

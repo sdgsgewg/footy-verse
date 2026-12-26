@@ -24,7 +24,7 @@ export interface PlayerClubTeamCareerListItem {
   id: string;
   imageUrl: string;
   name: string;
-  joinedAt: string;
+  joinedAt: string | null;
   leftAt: string | null;
 }
 
@@ -34,7 +34,7 @@ export interface PlayerClubTeamCareerListItem {
 
 export interface PlayerClubTeamCareerEditResponse {
   id: string;
-  clubTeamId: string;
+  clubTeamId: string | null;
   playerCareerId: string;
 
   career: PlayerCareerEditResponse;
@@ -48,7 +48,7 @@ export interface PlayerClubTeamCareerEditResponse {
 export interface PlayerClubTeamCareerDetailResponse {
   id: string;
 
-  clubTeam: ClubTeamResponse;
+  clubTeam: ClubTeamResponse | null;
   career: PlayerCareerDetailResponse;
   contracts: PlayerContractDetailResponse[];
   shirtNumbers: PlayerShirtNumberDetailResponse[];

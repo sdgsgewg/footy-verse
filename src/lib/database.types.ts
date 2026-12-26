@@ -613,29 +613,29 @@ export type Database = {
       }
       player_careers: {
         Row: {
-          career_type: string
+          career_type: Database["public"]["Enums"]["CareerType"]
           created_at: string
           id: string
-          joined_at: string
+          joined_at: string | null
           left_at: string | null
           player_id: string
           updated_at: string | null
         }
         ComputedFields: never
         Insert: {
-          career_type: string
+          career_type: Database["public"]["Enums"]["CareerType"]
           created_at?: string
           id?: string
-          joined_at: string
+          joined_at?: string | null
           left_at?: string | null
           player_id: string
           updated_at?: string | null
         }
         Update: {
-          career_type?: string
+          career_type?: Database["public"]["Enums"]["CareerType"]
           created_at?: string
           id?: string
-          joined_at?: string
+          joined_at?: string | null
           left_at?: string | null
           player_id?: string
           updated_at?: string | null
@@ -652,7 +652,7 @@ export type Database = {
       }
       player_club_team_careers: {
         Row: {
-          club_team_id: string
+          club_team_id: string | null
           created_at: string
           id: string
           player_career_id: string
@@ -660,14 +660,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          club_team_id: string
+          club_team_id?: string | null
           created_at?: string
           id?: string
           player_career_id: string
           updated_at?: string | null
         }
         Update: {
-          club_team_id?: string
+          club_team_id?: string | null
           created_at?: string
           id?: string
           player_career_id?: string
@@ -1181,10 +1181,10 @@ export type Database = {
         Args: {
           p_career: Json
           p_club_team_id: string
-          p_contracts?: Json
+          p_contracts: Json
           p_player_id: string
-          p_shirt_numbers?: Json
-          p_transfer?: Json
+          p_shirt_numbers: Json
+          p_transfer: Json
         }
         Returns: string
       }
@@ -1487,11 +1487,11 @@ export type Database = {
         Args: {
           p_career: Json
           p_club_team_id: string
-          p_contracts?: Json
+          p_contracts: Json
           p_player_club_team_career_id: string
           p_player_id: string
-          p_shirt_numbers?: Json
-          p_transfer?: Json
+          p_shirt_numbers: Json
+          p_transfer: Json
         }
         Returns: string
       }
@@ -1543,6 +1543,7 @@ export type Database = {
         | "U16"
         | "U15"
         | "YOUTH"
+      CareerType: "CLUB_TEAM" | "NATIONAL_TEAM"
       Gender: "MEN" | "WOMEN"
       NationalTeamType: "STANDARD" | "OLYMPIC"
       SquadType: "FIRST_TEAM" | "B_TEAM" | "RESERVE" | "ACADEMY"
@@ -1693,6 +1694,7 @@ export const Constants = {
         "U15",
         "YOUTH",
       ],
+      CareerType: ["CLUB_TEAM", "NATIONAL_TEAM"],
       Gender: ["MEN", "WOMEN"],
       NationalTeamType: ["STANDARD", "OLYMPIC"],
       SquadType: ["FIRST_TEAM", "B_TEAM", "RESERVE", "ACADEMY"],

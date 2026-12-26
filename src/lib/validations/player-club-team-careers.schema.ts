@@ -7,7 +7,7 @@ import { playerCareerMutationSchema } from "./player-careers.schema";
 
 export const playerClubTeamCareerMutationSchema = z
   .object({
-    club_team_id: idSchema,
+    club_team_id: idSchema.nullable().optional(),
     player_career_id: z.string().nullable().optional(),
     career: playerCareerMutationSchema,
     contracts: playerContractMutationSchema.array().optional(),
@@ -42,7 +42,12 @@ export const playerClubTeamCareerMutationSchema = z
       }
 
       // Contract must start after/equal to career join
-      if (index > 0 && contract_start && contract_start < joined_at) {
+      if (
+        index > 0 &&
+        joined_at &&
+        contract_start &&
+        contract_start < joined_at
+      ) {
         ctx.addIssue({
           code: "custom",
           message: "Contract start cannot be before career join date",
@@ -70,7 +75,7 @@ export const playerClubTeamCareerMutationSchema = z
       const { start_date, end_date } = shirtNumber;
 
       // Shirt number start cannot be before career join
-      if (start_date < joined_at) {
+      if (joined_at && start_date < joined_at) {
         ctx.addIssue({
           code: "custom",
           message: "Shirt number start date cannot be before career join date",
@@ -88,7 +93,7 @@ export const playerClubTeamCareerMutationSchema = z
       }
 
       // Shirt number end cannot be before career join
-      if (end_date && end_date < joined_at) {
+      if (joined_at && end_date && end_date < joined_at) {
         ctx.addIssue({
           code: "custom",
           message: "Shirt number end date cannot be before career join date",
@@ -124,7 +129,7 @@ export const playerClubTeamCareerMutationSchema = z
     }
 
     // Transfer date cannot be before career join
-    if (transfer_date < joined_at) {
+    if (joined_at && transfer_date < joined_at) {
       ctx.addIssue({
         code: "custom",
         message: "Transfer date cannot be before career join date",

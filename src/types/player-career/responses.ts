@@ -3,7 +3,7 @@
 // Model for Edit
 
 export interface PlayerCareerEditResponse {
-  joinedAt: string;
+  joinedAt: string | null;
   leftAt: string | null;
 }
 
@@ -11,7 +11,7 @@ export interface PlayerCareerEditResponse {
 
 export interface PlayerCareerDetailResponse {
   id: string;
-  joinedAt: string;
+  joinedAt: string | null;
   leftAt: string | null;
 }
 

@@ -14,12 +14,12 @@ const createEmptyPlayerClubTeamCareerForm =
   (): UpsertPlayerClubTeamCareerInput => ({
     id: "",
 
-    club_team_id: "",
+    club_team_id: null,
     player_career_id: "",
 
     career: {
-      joined_at: "",
-      left_at: "",
+      joined_at: null,
+      left_at: null,
     },
 
     contracts: [],
@@ -108,11 +108,11 @@ export function usePlayerClubTeamCareerForm({
 
     onSubmit: async ({ value }) => {
       const payload: UpsertPlayerClubTeamCareerInput = {
-        club_team_id: value.club_team_id,
+        club_team_id: value.club_team_id ?? null,
         player_career_id: value.player_career_id,
 
         career: {
-          joined_at: value.career.joined_at,
+          joined_at: value.career.joined_at ?? null,
           left_at: value.career.left_at ?? null,
         },
 

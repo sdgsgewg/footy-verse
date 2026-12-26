@@ -1,9 +1,9 @@
 export enum CareerType {
-  CLUB = "CLUB",
+  CLUB_TEAM = "CLUB_TEAM",
   NATIONAL_TEAM = "NATIONAL_TEAM",
 }
 
 export const CareerTypeLabels: Record<CareerType, string> = {
-  [CareerType.CLUB]: "Club",
+  [CareerType.CLUB_TEAM]: "Club Team",
   [CareerType.NATIONAL_TEAM]: "National Team",
 };

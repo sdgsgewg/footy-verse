@@ -105,6 +105,8 @@ const CreatePlayerNationalTeamCareerForm = ({
                           name={`careers[${careerIndex}].career.joined_at`}
                           listeners={{
                             onChange: ({ value }) => {
+                              if (!value) return;
+
                               form.setFieldValue(
                                 `careers[${careerIndex}].shirt_numbers[0].start_date`,
                                 value,

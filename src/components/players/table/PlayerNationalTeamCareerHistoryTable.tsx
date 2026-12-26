@@ -46,7 +46,8 @@ const PlayerNationalTeamCareerHistoryTable = ({
       key: "joinedAt",
       label: tColumn("joinedAt"),
 
-      render: (team) => formatLocaleDate(team.joinedAt, locale),
+      render: (team) =>
+        team.joinedAt ? formatLocaleDate(team.joinedAt, locale) : "-",
     },
 
     {

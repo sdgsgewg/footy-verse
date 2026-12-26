@@ -17,7 +17,7 @@ export interface PlayerNationalTeamCareerListItem {
   id: string;
   imageUrl: string;
   name: string;
-  joinedAt: string;
+  joinedAt: string | null;
   leftAt: string | null;
 }
 

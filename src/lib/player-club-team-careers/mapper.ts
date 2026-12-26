@@ -25,6 +25,7 @@ import {
   mapPlayerShirtNumberEditResponse,
 } from "../player-shirt-numbers/mapper";
 import { mapClubTeamResponse } from "../club-teams/mapper";
+import { IMAGES } from "@/constants/images";
 
 /**
  *
@@ -40,8 +41,10 @@ export function mapPlayerClubTeamCareerListItem(
 
   return {
     id,
-    imageUrl: getImageUrl("club", STORAGE_BUCKETS.CLUBS, club_team.club.image),
-    name: formatClubTeamName(club_team),
+    imageUrl: club_team
+      ? getImageUrl("club", STORAGE_BUCKETS.CLUBS, club_team.club.image)
+      : IMAGES.COMMON.DEFAULT_CLUB,
+    name: club_team ? formatClubTeamName(club_team) : "Free Agent",
     joinedAt: joined_at,
     leftAt: left_at,
   };
@@ -109,7 +112,7 @@ export function mapPlayerClubTeamCareerDetailResponse(
 
   const { player_shirt_numbers } = player_career;
 
-  const clubTeam = mapClubTeamResponse(club_team);
+  const clubTeam = club_team ? mapClubTeamResponse(club_team) : null;
 
   const career = mapPlayerCareerDetailResponse(player_career);
 

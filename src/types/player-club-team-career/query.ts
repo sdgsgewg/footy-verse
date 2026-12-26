@@ -13,14 +13,14 @@ import { PlayerClubTeamCareer } from "./database";
 // Player Career List
 
 export type DbPlayerClubTeamCareerListRow = Pick<PlayerClubTeamCareer, "id"> & {
-  club_team: DbClubTeamRow;
+  club_team: DbClubTeamRow | null;
   player_career: DbPlayerCareerWithShirtNumbersRow;
 };
 
 // Player Club Career Detail
 
 export type DbPlayerClubTeamCareerDetailRow = PlayerClubTeamCareer & {
-  club_team: DbClubTeamRow;
+  club_team: DbClubTeamRow | null;
   player_career: DbPlayerCareerWithShirtNumbersRow;
   player_contracts: PlayerContractSummary[];
   player_transfer: DbPlayerTransferRow;

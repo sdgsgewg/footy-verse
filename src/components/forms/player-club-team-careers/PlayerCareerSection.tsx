@@ -46,7 +46,6 @@ const PlayerClubTeamCareerSection = ({ form }: Props) => {
               loading={isClubTeamOptionsLoading}
               options={clubTeamOptions}
               placeholder={tPlaceholders("club")}
-              required
             />
           )}
         </form.Field>
@@ -58,6 +57,8 @@ const PlayerClubTeamCareerSection = ({ form }: Props) => {
               name="career.joined_at"
               listeners={{
                 onChange: ({ value }) => {
+                  if (!value) return;
+
                   const firstShirtNumberRecord =
                     form.getFieldValue("shirt_numbers[0]");
 
@@ -76,7 +77,6 @@ const PlayerClubTeamCareerSection = ({ form }: Props) => {
                   placeholder={tPlaceholders("joinedAt") || ""}
                   endMonth={new Date(2100, 11, 31)}
                   maxDate={parseDateString(leftAtField.state.value)}
-                  required
                 />
               )}
             </form.Field>
