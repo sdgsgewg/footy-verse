@@ -1,11 +1,9 @@
 {
   "home": "Beranda",
 
-  "teams": {
-    "base": "Tim",
-    "indonesia": "Indonesia",
-    "arsenal": "Arsenal"
-  },
+  "teams": "Tim",
+  "players": "Pemain",
+  "competitions": "Kompetisi",
 
   "dashboard": {
     "base": "Dasbor",
@@ -21,7 +19,7 @@
       "confederations": "Konfederasi",
       "competitions": "Kompetisi"
     },
-    
+
     "system": {
       "base": "Manajemen Sistem",
       "users": "Pengguna",

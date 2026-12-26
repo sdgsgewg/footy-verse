@@ -1,11 +1,8 @@
 {
   "home": "Home",
-
-  "teams": {
-    "base": "Teams",
-    "indonesia": "Indonesia",
-    "arsenal": "Arsenal"
-  },
+  "teams": "Teams",
+  "players": "Players",
+  "competitions": "Competitions",
 
   "dashboard": {
     "base": "Dashboard",
@@ -21,7 +18,7 @@
       "confederations": "Confederation",
       "competitions": "Competitions"
     },
-    
+
     "system": {
       "base": "System Management",
       "users": "Users",

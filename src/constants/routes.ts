@@ -14,8 +14,6 @@ export const ROUTES = {
     BASE: "/teams",
     CLUBS: "/teams/clubs",
     NATIONALITIES: "/teams/nationalities",
-    INDONESIA: "/nation/indonesia/men/players/",
-    ARSENAL: "/club/arsenal/men/players/",
   },
 
   PLAYERS: "/players",

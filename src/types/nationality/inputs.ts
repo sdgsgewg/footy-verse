@@ -1,8 +1,8 @@
 import {
   createNationalitySchema,
   nationalitiesQuerySchema,
-  nationalityMutationSchema,
   updateNationalitySchema,
+  upsertNationalitySchema,
 } from "@/lib/validations/nationalities/nationalities.schema";
 import z from "zod";
 
@@ -18,9 +18,4 @@ export type NationalityUpdateInput = z.infer<typeof updateNationalitySchema>;
 
 // Mutation
 
-export type UpsertNationalityInput = z.infer<
-  typeof nationalityMutationSchema
-> & {
-  id?: string;
-  imageUrl: string | null; // public URL untuk preview
-};
+export type UpsertNationalityInput = z.infer<typeof upsertNationalitySchema>;

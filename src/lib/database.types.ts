@@ -1347,6 +1347,48 @@ export type Database = {
           total_market_value: number
         }[]
       }
+      get_nationalities: {
+        Args: {
+          p_confederation_id?: string
+          p_limit?: number
+          p_page?: number
+          p_region_id?: string
+          p_search?: string
+          p_sort_by?: string
+          p_sort_order?: string
+          p_subregion_id?: string
+        }
+        Returns: {
+          confederation_image: string
+          confederation_name: string
+          fifa_code: string
+          id: string
+          image: string
+          name: string
+          region_image: string
+          region_name: string
+          slug: string
+          subregion_image: string
+          subregion_name: string
+          total_count: number
+        }[]
+      }
+      get_nationality_detail: {
+        Args: { p_nationality_id: string }
+        Returns: {
+          confederation_image: string
+          confederation_name: string
+          fifa_code: string
+          id: string
+          image: string
+          name: string
+          region_image: string
+          region_name: string
+          slug: string
+          subregion_image: string
+          subregion_name: string
+        }[]
+      }
       get_player_market_values: {
         Args: {
           p_player_id?: string
@@ -1517,6 +1559,14 @@ export type Database = {
       upsert_national_teams_trx: {
         Args: { p_nation_id: string; p_national_teams: Json }
         Returns: undefined
+      }
+      upsert_nationality_trx: {
+        Args: {
+          p_nationality: Json
+          p_nationality_id: string
+          p_nationality_slug: string
+        }
+        Returns: string
       }
       upsert_player_market_value_trx: {
         Args: { p_market_values: Json; p_player_id: string }

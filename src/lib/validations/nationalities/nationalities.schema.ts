@@ -3,7 +3,6 @@ import {
   idSchema,
   imageUrlSchema,
   nullableIdSchema,
-  slugSchema,
 } from "../primitives.schema";
 import { listQuerySchema } from "../query.schema";
 import { nationalitySortBySchema } from "../enums.schema";
@@ -23,14 +22,9 @@ export const createNationalitySchema = nationalityMutationSchema;
 
 export const updateNationalitySchema = nationalityMutationSchema;
 
-export const nationalitySchema = nationalityMutationSchema.extend({
-  id: idSchema,
-  slug: slugSchema,
-  created_at: z.string(),
-  updated_at: z.string().nullable(),
+export const upsertNationalitySchema = nationalityMutationSchema.extend({
+  id: nullableIdSchema.optional(),
 });
-
-export const nationalitiesSchema = z.array(nationalitySchema);
 
 export const nationalitiesQuerySchema = listQuerySchema.extend({
   confederationId: idSchema.optional(),
