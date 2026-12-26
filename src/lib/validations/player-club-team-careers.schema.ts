@@ -42,18 +42,18 @@ export const playerClubTeamCareerMutationSchema = z
       }
 
       // Contract must start after/equal to career join
-      if (
-        index > 0 &&
-        joined_at &&
-        contract_start &&
-        contract_start < joined_at
-      ) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Contract start cannot be before career join date",
-          path: ["contracts", index, "contract_start"],
-        });
-      }
+      // if (
+      //   index > 0 &&
+      //   joined_at &&
+      //   contract_start &&
+      //   contract_start < joined_at
+      // ) {
+      //   ctx.addIssue({
+      //     code: "custom",
+      //     message: "Contract start cannot be before career join date",
+      //     path: ["contracts", index, "contract_start"],
+      //   });
+      // }
 
       // Contract must end before/equal to career left
       // if (left_at && contract_end > left_at) {

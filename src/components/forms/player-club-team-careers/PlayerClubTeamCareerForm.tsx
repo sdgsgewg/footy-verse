@@ -20,6 +20,7 @@ interface Props {
   playerClubTeamCareer?: PlayerClubTeamCareerEditResponse;
 
   loading?: boolean;
+  disableGuard?: boolean;
 
   onSubmit: (payload: UpsertPlayerClubTeamCareerInput) => void;
 }
@@ -28,6 +29,7 @@ const PlayerClubTeamCareerForm = ({
   mode,
   playerClubTeamCareer,
   loading = false,
+  disableGuard = false,
   onSubmit,
 }: Props) => {
   const form = usePlayerClubTeamCareerForm({ playerClubTeamCareer, onSubmit });
@@ -39,7 +41,7 @@ const PlayerClubTeamCareerForm = ({
   };
 
   return (
-    <FormWrapper isDirty={isDirty}>
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
       {/* <form
         onSubmit={(e) => {
           e.preventDefault();

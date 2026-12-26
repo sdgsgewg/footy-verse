@@ -182,10 +182,13 @@ export default function PlayerContractSection({
                                       selector={(state) => state.values}
                                     >
                                       {() => {
-                                        const joinedAt =
-                                          form.getFieldValue(joinedAtFieldName);
                                         const leftAt =
                                           form.getFieldValue(leftAtFieldName);
+
+                                        const previousContractStart =
+                                          form.getFieldValue(
+                                            `${arrayFieldName}[${contractIndex - 1}].contract_start`,
+                                          ) ?? undefined;
 
                                         const contractEnd =
                                           form.getFieldValue(
@@ -197,9 +200,10 @@ export default function PlayerContractSection({
                                             `${arrayFieldName}[${contractIndex + 1}].contract_start`,
                                           ) ?? undefined;
 
-                                        const joinedAtParsed =
-                                          parseDateString(joinedAt);
-
+                                        const previousContractStartParsed =
+                                          parseDateString(
+                                            previousContractStart,
+                                          );
                                         const nextContractStartParsed =
                                           parseDateString(nextContractStart);
                                         const contractEndParsed =
@@ -210,7 +214,7 @@ export default function PlayerContractSection({
                                         const minContractStart =
                                           contractIndex === 0
                                             ? new Date(1, 1, 1900)
-                                            : joinedAtParsed;
+                                            : previousContractStartParsed;
 
                                         const maxContractStart =
                                           contractEndParsed ??

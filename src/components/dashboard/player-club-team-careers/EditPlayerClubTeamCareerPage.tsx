@@ -14,8 +14,8 @@ import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
 import { PlayerClubTeamCareerLookupResponse } from "@/types/player-club-team-career";
 import PlayerClubTeamCareerHistoryTable from "@/components/players/table/PlayerClubTeamCareerHistoryTable";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useRouter } from "@/navigation";
 import { ENTITY_CONFIG } from "@/config/entities";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -26,8 +26,6 @@ export default function EditPlayerClubTeamCareerPage({
   playerLookup,
   playerClubTeamCareerLookup,
 }: Props) {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { player } = usePlayerDetail(playerLookup.id);
@@ -42,7 +40,14 @@ export default function EditPlayerClubTeamCareerPage({
     playerId: playerLookup.id,
   });
 
-  const { submit, isSubmitting } = usePlayerClubTeamCareerSubmit(playerLookup, playerClubTeamCareerLookup);
+  const { submit, isSubmitting } = usePlayerClubTeamCareerSubmit(
+    playerLookup,
+    playerClubTeamCareerLookup,
+  );
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
+  );
 
   if (!player && isLoading) {
     return <EntityLoading entity="playerClubTeamCareer" />;
@@ -73,11 +78,7 @@ export default function EditPlayerClubTeamCareerPage({
 
   return (
     <TableFormLayout
-      title={getTitle(
-        "edit",
-        "playerClubTeamCareer",
-        `${player.shortName}`,
-      )}
+      title={getTitle("edit", "playerClubTeamCareer", `${player.shortName}`)}
       columns={1}
       tableTitle="Career History"
       table={
@@ -91,14 +92,13 @@ export default function EditPlayerClubTeamCareerPage({
           mode="edit"
           playerClubTeamCareer={playerClubTeamCareer}
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               playerClubTeamCareerId: playerClubTeamCareer.id,
               payload,
               onSuccess: () => {
-                router.push(
-                  `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${player.slug}`,
-                );
+                navigateBack();
               },
             })
           }
