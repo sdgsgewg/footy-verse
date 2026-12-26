@@ -2,12 +2,14 @@
   "form": {
     "labels": {
       "fifaCode": "Kode FIFA",
-      "confederation": "Konfederasi"
+      "confederation": "Konfederasi",
+      "subregion": "Sub Zona Wilayah"
     },
 
     "placeholders": {
       "fifaCode": "Masukkan kode FIFA (3 huruf kapital)",
-      "confederation": "Pilih konfederasi"
+      "confederation": "Pilih konfederasi",
+      "subregion": "Pilih sub zona wilayah"
     }
   },
 
@@ -15,6 +17,7 @@
     "name": "Nama",
     "fifaCode": "Kode FIFA ",
     "confederation": "Konfederasi",
-    "region": "Zona Wilayah"
+    "region": "Zona Wilayah",
+    "subregion": "Sub Zona Wilayah"
   }
 }

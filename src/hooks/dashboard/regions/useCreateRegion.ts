@@ -6,7 +6,11 @@ export function useCreateRegion() {
   return useCrudMutation({
     mutationFn: createRegion,
 
-    invalidateQueries: [{ queryKey: regionKeys.lists() }],
+    invalidateQueries: [
+      { queryKey: regionKeys.lists() },
+      { queryKey: regionKeys.options() },
+      { queryKey: regionKeys.subregionOptions() },
+    ],
 
     entityKey: "region",
 

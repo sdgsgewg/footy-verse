@@ -567,8 +567,8 @@ export type Database = {
           id: string
           image: string | null
           name: string
-          region_id: string | null
           slug: string
+          subregion_id: string | null
           updated_at: string | null
         }
         ComputedFields: never
@@ -579,8 +579,8 @@ export type Database = {
           id?: string
           image?: string | null
           name: string
-          region_id?: string | null
           slug: string
+          subregion_id?: string | null
           updated_at?: string | null
         }
         Update: {
@@ -590,8 +590,8 @@ export type Database = {
           id?: string
           image?: string | null
           name?: string
-          region_id?: string | null
           slug?: string
+          subregion_id?: string | null
           updated_at?: string | null
         }
         Relationships: [
@@ -604,7 +604,7 @@ export type Database = {
           },
           {
             foreignKeyName: "nationalities_region_id_fkey"
-            columns: ["region_id"]
+            columns: ["subregion_id"]
             isOneToOne: false
             referencedRelation: "regions"
             referencedColumns: ["id"]
@@ -1188,10 +1188,6 @@ export type Database = {
         }
         Returns: string
       }
-      create_player_market_value_trx: {
-        Args: { p_market_values: Json; p_player_id: string }
-        Returns: boolean
-      }
       create_player_national_team_careers_trx: {
         Args: { p_careers: Json; p_player_id: string }
         Returns: undefined
@@ -1494,10 +1490,6 @@ export type Database = {
           p_transfer: Json
         }
         Returns: string
-      }
-      update_player_market_value_trx: {
-        Args: { p_market_values: Json; p_player_id: string }
-        Returns: boolean
       }
       update_player_national_team_career_trx: {
         Args: {

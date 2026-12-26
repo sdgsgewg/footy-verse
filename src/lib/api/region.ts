@@ -42,6 +42,18 @@ export const fetchRegionOptions = async (): Promise<Option[]> => {
 
 /**
  *
+ * @returns Option[]
+ */
+export const fetchSubregionOptions = async (): Promise<Option[]> => {
+  const { data } = await apiClient.get<ApiResponse<Option[]>>(
+    `${baseRoute}/subregions/options`,
+  );
+
+  return data.data;
+};
+
+/**
+ *
  * @param id
  * @returns RegionEditResponse | null
  */

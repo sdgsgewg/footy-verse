@@ -16,7 +16,7 @@ export async function GET(request: Request) {
   try {
     const query = getQuery<NationalityQuery>(request, [
       "confederationId",
-      "regionId",
+      "subregionId",
     ]);
 
     const data = await getNationalitiesService(query);

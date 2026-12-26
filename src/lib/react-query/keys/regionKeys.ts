@@ -9,6 +9,8 @@ export const regionKeys = {
 
   options: () => [...regionKeys.all, "options"] as const,
 
+  subregionOptions: () => [...regionKeys.all, "subregion-options"] as const,
+
   details: () => [...regionKeys.all, "detail"] as const,
 
   detail: (id: string) => [...regionKeys.details(), id] as const,

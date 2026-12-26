@@ -2,12 +2,14 @@
   "form": {
     "labels": {
       "fifaCode": "FIFA Code",
-      "confederation": "Confederation"
+      "confederation": "Confederation",
+      "subregion": "Subregion"
     },
 
     "placeholders": {
       "fifaCode": "Enter FIFA code (3 uppercase letters)",
-      "confederation": "Select a confederation"
+      "confederation": "Select a confederation",
+      "subregion": "Select a subregion"
     }
   },
 
@@ -15,6 +17,7 @@
     "name": "Name",
     "fifaCode": "FIFA Code",
     "confederation": "Confederation",
-    "region": "Region"
+    "region": "Region",
+    "subregion": "Subregion"
   }
 }

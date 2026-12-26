@@ -1,9 +1,9 @@
 import { Card, CardContent } from "@/components/ui/card";
 import ImageWrapper from "@/components/shared/ImageWrapper";
-import { ConfederationResponse } from "@/types/confederation";
+import { EntityResponse } from "@/types/entity";
 
 interface Props {
-  confederation: ConfederationResponse;
+  confederation: EntityResponse;
 }
 
 const ConfederationCard = ({ confederation }: Props) => {

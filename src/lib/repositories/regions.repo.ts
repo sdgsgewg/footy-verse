@@ -119,6 +119,38 @@ export async function getRegionOptionsRepo(): Promise<Option[]> {
 
 /**
  *
+ * @returns Option[]
+ */
+export async function getSubregionOptionsRepo(): Promise<Option[]> {
+  const supabase = await getSupabase();
+
+  const { data, error } = await supabase
+    .from(getTable())
+    .select(
+      `
+      id,
+      name,
+      image
+    `,
+    )
+    .not("parent_region_id", "is", null)
+    .order("name", {
+      ascending: true,
+    });
+
+  if (error) {
+    throw error;
+  }
+
+  if (!data || data.length === 0) return [];
+
+  return data.map((data) =>
+    mapEntityOption(data, "region", STORAGE_BUCKETS.REGIONS),
+  );
+}
+
+/**
+ *
  * @param id
  * @returns RegionEditResponse | null
  */

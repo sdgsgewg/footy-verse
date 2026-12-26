@@ -10,16 +10,14 @@ import {
 } from "@/hooks/dashboard/nationalities";
 import NationalityForm from "@/components/forms/nationalities/NationalityForm";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useRouter } from "@/navigation";
-import { ROUTES } from "@/constants/routes";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 interface Props {
   nationalityLookup: NationalityLookupResponse;
 }
 
 const EditNationalityPage = ({ nationalityLookup }: Props) => {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { nationality, isLoading, error, refetch } = useNationalityEdit(
@@ -27,6 +25,10 @@ const EditNationalityPage = ({ nationalityLookup }: Props) => {
   );
 
   const { submit, isSubmitting } = useNationalitySubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["nationality"]["dashboardRoute"],
+  );
 
   // Initial request is still loading and no cached nationality data is available yet.
   if (!nationality && isLoading) {
@@ -52,12 +54,13 @@ const EditNationalityPage = ({ nationalityLookup }: Props) => {
           mode="edit"
           nationality={nationality}
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               id: nationality.id,
               payload,
               onSuccess: () => {
-                router.push(ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE);
+                navigateBack();
               },
             })
           }

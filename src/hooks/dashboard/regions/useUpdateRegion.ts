@@ -11,11 +11,7 @@ export function useUpdateRegion() {
   return useCrudMutation<UpdateRegionPayload>({
     mutationFn: ({ id, data }) => updateRegion(id, data),
 
-    invalidateQueries: [
-      { queryKey: regionKeys.lists() },
-      { queryKey: regionKeys.details() },
-      { queryKey: regionKeys.edits() },
-    ],
+    invalidateQueries: [{ queryKey: regionKeys.all }],
 
     entityKey: "region",
 

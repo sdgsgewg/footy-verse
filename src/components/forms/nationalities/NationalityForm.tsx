@@ -10,13 +10,14 @@ import { ImageField, SelectField, TextField } from "../fields";
 
 import { FormHeader, FormWrapper, SideBySideFormContentWrapper } from "../base";
 import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
-import { useRegionOptions } from "@/hooks/dashboard/regions";
+import { useSubregionOptions } from "@/hooks/dashboard/regions";
 
 interface Props {
   mode: FormMode;
   nationality?: NationalityEditResponse;
 
   loading?: boolean;
+  disableGuard?: boolean;
 
   onSubmit: (payload: FormData) => void;
 }
@@ -25,6 +26,7 @@ const NationalityForm = ({
   mode,
   nationality,
   loading = false,
+  disableGuard = false,
   onSubmit,
 }: Props) => {
   const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
@@ -37,7 +39,12 @@ const NationalityForm = ({
   const { confederationOptions, loading: isConfederationLoading } =
     useConfederationOptions();
 
-  const { regionOptions, loading: isRegionLoading } = useRegionOptions();
+  const { subregionOptions, loading: isSubregionOptionsLoading } =
+    useSubregionOptions();
+
+  const handleSubmit = () => {
+    form.handleSubmit();
+  };
 
   const LeftSideContent = () => {
     return (
@@ -97,15 +104,15 @@ const NationalityForm = ({
           )}
         </form.Field>
 
-        {/* Region */}
-        <form.Field name="region_id">
+        {/* Subregion */}
+        <form.Field name="subregion_id">
           {(field) => (
             <SelectField
               field={field}
-              label={tCommonLabels("region")}
-              placeholder={tCommonPlaceholders("region")}
-              loading={isRegionLoading}
-              options={regionOptions}
+              label={tLabels("subregion")}
+              placeholder={tPlaceholders("subregion")}
+              loading={isSubregionOptionsLoading}
+              options={subregionOptions}
             />
           )}
         </form.Field>
@@ -114,20 +121,25 @@ const NationalityForm = ({
   };
 
   return (
-    <FormWrapper isDirty={isDirty}>
-      <form
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
+      {/* <form
         onSubmit={(event) => {
           event.preventDefault();
           form.handleSubmit();
         }}
-      >
-        <FormHeader loading={loading} mode={mode} canSubmit={canSubmit} />
+      > */}
+      <FormHeader
+        loading={loading}
+        mode={mode}
+        canSubmit={canSubmit}
+        onSubmit={handleSubmit}
+      />
 
-        <SideBySideFormContentWrapper
-          left={LeftSideContent()}
-          right={RightSideContent()}
-        />
-      </form>
+      <SideBySideFormContentWrapper
+        left={LeftSideContent()}
+        right={RightSideContent()}
+      />
+      {/* </form> */}
     </FormWrapper>
   );
 };

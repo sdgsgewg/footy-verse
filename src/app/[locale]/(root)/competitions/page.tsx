@@ -33,7 +33,7 @@ export default function Page() {
     search: debouncedFilters.search || undefined,
   });
 
-  const modifiedcompetitionList: EntityItem[] = competitions.map(
+  const modifiedCompetitionList: EntityItem[] = competitions.map(
     mapCompetitionToEntityItem,
   );
 
@@ -60,7 +60,7 @@ export default function Page() {
       </div>
 
       <EntityDataSection
-        items={modifiedcompetitionList}
+        items={modifiedCompetitionList}
         isLoading={loading}
         empty={{
           title: tCommonStates("empty.title", {

@@ -4,20 +4,15 @@ import ConnectionErrorAlert from "@/components/feedback/ConnectionErrorAlert";
 import { isLikelyConnectionError } from "@/lib/utils/connection-error";
 import { useTranslations } from "next-intl";
 import { CrudListPage } from "@/components/templates/crud";
-import { DataColumn } from "@/types/table";
 import { createSortHandler } from "@/lib/utils/crud";
 import { useFilterSync } from "@/hooks/filter";
 import { useNationalities, useNationalityFilter } from "@/hooks/nationalities";
 import { useNationalityActions } from "@/hooks/dashboard/nationalities";
-import { NationalityFilter, NationalityListItem } from "@/types/nationality";
+import { NationalityFilter } from "@/types/nationality";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import {
-  ConfederationImageLabel,
-  NationalityImageLabel,
-  RegionImageLabel,
-} from "@/components/shared/tables/cells";
 import NationalityFilterContent from "@/components/nationalities/filter/NationalityFilterContent";
 import { useCrudFilterDialog } from "@/hooks/crud/useCrudFilterDialog";
+import { createNationalityColumns } from "@/components/dashboard/nationalities/columns/nationality-columns";
 
 export default function NationalitiesManagementPage() {
   const tCommon = useTranslations("common");
@@ -67,60 +62,13 @@ export default function NationalitiesManagementPage() {
   const { handleCreate, handleView, handleEdit, handleDelete } =
     useNationalityActions();
 
-  const columns: DataColumn<NationalityListItem>[] = [
-    {
-      key: "name",
-      label: tColumns("name"),
-      className: "min-w-[240px]",
-
-      render: (nation) => (
-        <NationalityImageLabel imageUrl={nation.imageUrl} label={nation.name} />
-      ),
-
-      sortable: true,
-    },
-
-    {
-      key: "fifaCode",
-      label: tColumns("fifaCode"),
-    },
-
-    {
-      key: "confederation",
-      label: tColumns("confederation"),
-
-      render: (nation) => (
-        <>
-          {nation.confederation ? (
-            <ConfederationImageLabel
-              imageUrl={nation.confederation.imageUrl}
-              label={nation.confederation.name}
-            />
-          ) : (
-            <span>-</span>
-          )}
-        </>
-      ),
-    },
-
-    {
-      key: "region",
-      label: tColumns("region"),
-
-      render: (nation) => (
-        <>
-          {nation.region ? (
-            <RegionImageLabel
-              imageUrl={nation.region.imageUrl}
-              label={nation.region.name}
-            />
-          ) : (
-            <span>-</span>
-          )}
-        </>
-      ),
-    },
-  ];
+  const columns = createNationalityColumns({
+    name: tColumns("name"),
+    fifaCode: tColumns("fifaCode"),
+    confederation: tColumns("confederation"),
+    region: tColumns("region"),
+    subregion: tColumns("subregion"),
+  });
 
   const handleSort = createSortHandler({
     sortBy: filters.sortBy,

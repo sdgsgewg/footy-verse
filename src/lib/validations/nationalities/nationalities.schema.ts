@@ -16,7 +16,7 @@ export const nationalityMutationSchema = z.object({
     .trim()
     .regex(/^[A-Z]{3}$/, "FIFA code must be 3 uppercase letters"),
   confederation_id: idSchema,
-  region_id: nullableIdSchema,
+  subregion_id: nullableIdSchema,
 });
 
 export const createNationalitySchema = nationalityMutationSchema;
@@ -34,7 +34,7 @@ export const nationalitiesSchema = z.array(nationalitySchema);
 
 export const nationalitiesQuerySchema = listQuerySchema.extend({
   confederationId: idSchema.optional(),
-  regionId: idSchema.optional(),
+  subregionId: idSchema.optional(),
 
   sortBy: nationalitySortBySchema.default("name"),
 });

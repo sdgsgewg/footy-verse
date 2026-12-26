@@ -1,8 +1,9 @@
 import { createClient } from "@/utils/supabase/server";
 import { STORAGE_BUCKETS } from "../storage";
 import {
-  DbNationalityDetailRow,
-  DbNationalityListRow,
+  DbNationalityDetailRpcRow,
+  DbNationalityEditRow,
+  DbNationalityListRpcRow,
   NationalityCreateInput,
   NationalityDetailResponse,
   NationalityEditResponse,
@@ -49,90 +50,30 @@ const getNationalTeamTable = () => {
   return ENTITY_CONFIG["nationalTeam"]["table"];
 };
 
-function getNationalitiesBaseQuery({
-  isConfederationFiltered = false,
-  isRegionFiltered = false,
-}: {
-  isConfederationFiltered: boolean;
-  isRegionFiltered: boolean;
-}) {
-  return `
-    *,
-
-    confederation:confederations${isConfederationFiltered ? "!inner" : ""} (
-      id,
-      name,
-      image
-    ),
-
-    region:regions${isRegionFiltered ? "!inner" : ""} (
-      id,
-      name,
-      image
-    )
-  `;
-}
-
-const sortColumnMap = {
-  name: "name",
-  fifaCode: "fifa_code",
-} as const;
-
 /**
  *
  * @param params
- * @returns NationalityFilter
+ * @returns NationalityListResponse
  */
 export async function getNationalitiesRepo(
   params: NationalityFilter,
 ): Promise<NationalityListResponse> {
   const supabase = await getSupabase();
 
-  // Base Query
-  let query = supabase.from(getNationalityTable()).select(
-    getNationalitiesBaseQuery({
-      isConfederationFiltered: !!params.confederationId,
-      isRegionFiltered: !!params.regionId,
-    }),
-    {
-      count: "exact",
-    },
-  );
-
-  // Filter
-  if (params.search) {
-    query = query.ilike("name", `%${params.search}%`);
-  }
-
-  if (params.confederationId) {
-    query = query.eq("confederation_id", params.confederationId);
-  }
-
-  if (params.regionId) {
-    query = query.eq("region_id", params.regionId);
-  }
-
-  // Sort
-
-  const sortColumn = sortColumnMap[params.sortBy];
-
-  query = query.order(sortColumn, {
-    ascending: params.sortOrder === "asc",
+  const { data, error } = await supabase.rpc("get_nationalities", {
+    p_search: params.search || null,
+    p_confederation_id: params.confederationId ?? null,
+    p_subregion_id: params.subregionId ?? null,
+    p_sort_by: params.sortBy,
+    p_sort_order: params.sortOrder,
+    p_page: params.page,
+    p_limit: params.limit,
   });
 
-  // Pagination
-
-  const from = (params.page - 1) * params.limit;
-  const to = from + params.limit - 1;
-
-  query = query.range(from, to);
-
-  // Execute
-
-  const { data, error, count } =
-    await query.overrideTypes<DbNationalityListRow[]>();
-
   if (error) throw error;
+
+  const rows = (data ?? []) as DbNationalityListRpcRow[];
+  const count = rows[0]?.total_count ?? 0;
 
   return createPaginatedResponse({
     items: (data ?? []).map(mapNationalityListItem),
@@ -223,32 +164,15 @@ export async function getNationalityEditRepo(
 
   const { data, error } = await supabase
     .from(getNationalityTable())
-    .select("*")
+    .select("id, image, name, fifa_code, confederation_id, subregion_id")
     .eq("id", id)
-    .maybeSingle();
+    .maybeSingle()
+    .overrideTypes<DbNationalityEditRow>();
 
   if (error) throw error;
   if (!data) return null;
 
   return mapNationalityEditResponse(data);
-}
-
-function getNationalityDetailQuery() {
-  return `
-    *,
-
-    confederation:confederations (
-      id,
-      name,
-      image
-    ),
-
-    region: regions (
-      id,
-      name,
-      image
-    )
-  `;
 }
 
 /**
@@ -261,17 +185,17 @@ export async function getNationalityDetailRepo(
 ): Promise<NationalityDetailResponse | null> {
   const supabase = await getSupabase();
 
-  const { data, error } = await supabase
-    .from(getNationalityTable())
-    .select(getNationalityDetailQuery())
-    .eq("id", id)
-    .maybeSingle()
-    .overrideTypes<DbNationalityDetailRow>();
+  const { data, error } = await supabase.rpc("get_nationality_detail", {
+    p_nationality_id: id,
+  });
 
   if (error) throw error;
+
   if (!data) return null;
 
-  return mapNationalityDetailResponse(data);
+  const row = data[0] as DbNationalityDetailRpcRow;
+
+  return mapNationalityDetailResponse(row);
 }
 
 /**

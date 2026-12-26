@@ -3,7 +3,7 @@
 import { ComboboxField } from "@/components/shared/fields";
 import { useConfederationOptions } from "@/hooks/confederations/useConfederationOptions";
 import { useCrudFormTranslations } from "@/hooks/crud";
-import { useRegionOptions } from "@/hooks/dashboard/regions";
+import { useSubregionOptions } from "@/hooks/dashboard/regions";
 import { NationalityFilter } from "@/types/nationality";
 
 interface NationalityFilterContentProps {
@@ -20,12 +20,14 @@ export default function NationalityFilterContent({
   updateFilter,
   showLabel = false,
 }: NationalityFilterContentProps) {
-  const { tCommonLabels, tCommonPlaceholders } = useCrudFormTranslations();
+  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
+    useCrudFormTranslations("nationality");
 
   const { confederationOptions, loading: isConfederationLoading } =
     useConfederationOptions();
 
-  const { regionOptions, loading: isRegionLoading } = useRegionOptions();
+  const { subregionOptions, loading: isSubregionOptionsLoading } =
+    useSubregionOptions();
 
   return (
     <>
@@ -41,16 +43,16 @@ export default function NationalityFilterContent({
         onChange={(value) => updateFilter("confederationId", value)}
       />
 
-      {/* Region */}
+      {/* Subregion */}
       <ComboboxField
-        label={showLabel ? tCommonLabels("region") : undefined}
-        name={`region`}
+        label={showLabel ? tLabels("subregion") : undefined}
+        name={`subregion`}
         entityKey="region"
-        options={regionOptions}
-        loading={isRegionLoading}
-        placeholder={tCommonPlaceholders("region")}
-        value={filters.regionId || null}
-        onChange={(value) => updateFilter("regionId", value)}
+        options={subregionOptions}
+        loading={isSubregionOptionsLoading}
+        placeholder={tPlaceholders("subregion")}
+        value={filters.subregionId || null}
+        onChange={(value) => updateFilter("subregionId", value)}
       />
     </>
   );

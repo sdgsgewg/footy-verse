@@ -9,14 +9,16 @@ import { DataColumn } from "@/types/table";
 export type NationalityColumnKey =
   | "name"
   | "fifaCode"
+  | "confederation"
   | "region"
-  | "confederation";
+  | "subregion";
 
 type NationalityColumnLabels = {
   name: string;
   fifaCode: string;
-  region: string;
   confederation: string;
+  region: string;
+  subregion: string;
 };
 
 export function createNationalityColumns(
@@ -76,6 +78,21 @@ export function createNationalityColumns(
           "-"
         ),
     },
+
+    subregion: {
+      key: "subregion",
+      label: labels.subregion,
+
+      render: (nationality) =>
+        nationality.subregion ? (
+          <RegionImageLabel
+            imageUrl={nationality.subregion.imageUrl}
+            label={nationality.subregion.name}
+          />
+        ) : (
+          "-"
+        ),
+    },
   };
 
   const defaultColumns: NationalityColumnKey[] = [
@@ -83,6 +100,7 @@ export function createNationalityColumns(
     "fifaCode",
     "confederation",
     "region",
+    "subregion",
   ];
 
   const selectedColumns = visibleColumns ?? defaultColumns;

@@ -12,6 +12,7 @@ import {
   getRegionLookupRepo,
   getRegionOptionsRepo,
   getRegionsRepo,
+  getSubregionOptionsRepo,
   updateRegionRepo,
 } from "../repositories/regions.repo";
 import { idSchema, slugSchema } from "../validations/primitives.schema";
@@ -34,6 +35,10 @@ export async function getRegionsService(query: unknown) {
 
 export async function getRegionOptionsService() {
   return getRegionOptionsRepo();
+}
+
+export async function getSubregionOptionsService() {
+  return getSubregionOptionsRepo();
 }
 
 export async function getRegionEditService(id: string) {

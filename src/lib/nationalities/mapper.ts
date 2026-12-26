@@ -1,6 +1,7 @@
 import {
-  DbNationalityDetailRow,
-  DbNationalityListRow,
+  DbNationalityDetailRpcRow,
+  DbNationalityEditRow,
+  DbNationalityListRpcRow,
   DbNationalityRow,
   DbNationalityWithConfederationRow,
   NationalityDetailResponse,
@@ -14,7 +15,6 @@ import { STORAGE_BUCKETS } from "../storage";
 import { LocationResponse } from "@/types/competition";
 import { mapConfederationResponse } from "../confederations/mapper";
 import { ENTITY_CONFIG } from "@/config/entities";
-import { mapRegionResponse } from "../regions/mapper";
 
 /**
  *
@@ -22,10 +22,21 @@ import { mapRegionResponse } from "../regions/mapper";
  * @returns NationalityListItem
  */
 export function mapNationalityListItem(
-  nationality: DbNationalityListRow,
+  nationality: DbNationalityListRpcRow,
 ): NationalityListItem {
-  const { id, image, name, slug, fifa_code, confederation, region } =
-    nationality;
+  const {
+    id,
+    image,
+    name,
+    slug,
+    fifa_code,
+    confederation_image,
+    confederation_name,
+    region_image,
+    region_name,
+    subregion_image,
+    subregion_name,
+  } = nationality;
 
   return {
     id,
@@ -38,18 +49,48 @@ export function mapNationalityListItem(
     slug,
     fifaCode: fifa_code,
 
-    confederation: confederation
-      ? mapConfederationResponse(confederation)
-      : null,
+    confederation:
+      confederation_image && confederation_name
+        ? {
+            imageUrl: getImageUrl(
+              "confederation",
+              STORAGE_BUCKETS.CONFEDERATIONS,
+              confederation_image,
+            ),
+            name: confederation_name,
+          }
+        : null,
 
-    region: region ? mapRegionResponse(region) : null,
+    region:
+      region_image && region_name
+        ? {
+            imageUrl: getImageUrl(
+              "region",
+              STORAGE_BUCKETS.REGIONS,
+              region_image,
+            ),
+            name: region_name,
+          }
+        : null,
+
+    subregion:
+      subregion_image && subregion_name
+        ? {
+            imageUrl: getImageUrl(
+              "region",
+              STORAGE_BUCKETS.REGIONS,
+              subregion_image,
+            ),
+            name: subregion_name,
+          }
+        : null,
   };
 }
 
 export function mapNationalityEditResponse(
-  nationality: DbNationalityDetailRow,
+  nationality: DbNationalityEditRow,
 ): NationalityEditResponse {
-  const { id, image, name, fifa_code, confederation_id, region_id } =
+  const { id, image, name, fifa_code, confederation_id, subregion_id } =
     nationality;
 
   return {
@@ -58,14 +99,26 @@ export function mapNationalityEditResponse(
     name,
     fifaCode: fifa_code,
     confederationId: confederation_id ?? null,
-    regionId: region_id ?? null,
+    subregionId: subregion_id ?? null,
   };
 }
 
 export function mapNationalityDetailResponse(
-  nationality: DbNationalityDetailRow,
+  nationality: DbNationalityDetailRpcRow,
 ): NationalityDetailResponse {
-  const { id, image, name, slug, confederation, region } = nationality;
+  const {
+    id,
+    image,
+    name,
+    slug,
+    fifa_code,
+    confederation_image,
+    confederation_name,
+    region_image,
+    region_name,
+    subregion_image,
+    subregion_name,
+  } = nationality;
 
   return {
     id,
@@ -76,10 +129,43 @@ export function mapNationalityDetailResponse(
     ),
     name,
     slug,
-    confederation: confederation
-      ? mapConfederationResponse(confederation)
-      : null,
-    region: region ? mapRegionResponse(region) : null,
+    fifaCode: fifa_code,
+
+    confederation:
+      confederation_image && confederation_name
+        ? {
+            imageUrl: getImageUrl(
+              "confederation",
+              STORAGE_BUCKETS.CONFEDERATIONS,
+              confederation_image,
+            ),
+            name: confederation_name,
+          }
+        : null,
+
+    region:
+      region_image && region_name
+        ? {
+            imageUrl: getImageUrl(
+              "region",
+              STORAGE_BUCKETS.REGIONS,
+              region_image,
+            ),
+            name: region_name,
+          }
+        : null,
+
+    subregion:
+      subregion_image && subregion_name
+        ? {
+            imageUrl: getImageUrl(
+              "region",
+              STORAGE_BUCKETS.REGIONS,
+              subregion_image,
+            ),
+            name: subregion_name,
+          }
+        : null,
   };
 }
 

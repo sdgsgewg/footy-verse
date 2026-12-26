@@ -10,7 +10,7 @@ const DEFAULT_FILTER: NationalityFilter = {
   search: "",
 
   confederationId: undefined,
-  regionId: undefined,
+  subregionId: undefined,
 
   page: 1,
   limit: 20,

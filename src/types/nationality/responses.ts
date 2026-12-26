@@ -1,10 +1,6 @@
 import { PaginatedResponse } from "../api";
 import { ConfederationResponse } from "../confederation";
-import { RegionResponse } from "../region";
-
-// DTO helper
-
-// API Response DTO
+import { EntityResponse } from "../entity";
 
 // Nationality List
 
@@ -15,8 +11,11 @@ export interface NationalityListItem {
   slug: string;
   fifaCode: string;
 
-  confederation: ConfederationResponse | null;
-  region: RegionResponse | null;
+  confederation: EntityResponse | null;
+
+  region: EntityResponse | null;
+
+  subregion: EntityResponse | null;
 }
 
 export type NationalityListResponse = PaginatedResponse<NationalityListItem>;
@@ -31,7 +30,7 @@ export interface NationalityEditResponse {
   name: string;
   fifaCode: string;
   confederationId: string | null;
-  regionId: string | null;
+  subregionId: string | null;
 }
 
 // Model View Detail
@@ -41,9 +40,22 @@ export interface NationalityDetailResponse {
   imageUrl: string;
   name: string;
   slug: string;
+  fifaCode: string;
 
-  confederation: ConfederationResponse | null;
-  region: RegionResponse | null;
+  confederation: {
+    imageUrl: string;
+    name: string;
+  } | null;
+
+  region: {
+    imageUrl: string;
+    name: string;
+  } | null;
+
+  subregion: {
+    imageUrl: string;
+    name: string;
+  } | null;
 }
 
 // Helper for other entity
