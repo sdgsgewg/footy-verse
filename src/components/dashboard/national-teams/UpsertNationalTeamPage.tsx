@@ -2,8 +2,6 @@
 
 import { useNationalityDetail } from "@/hooks/dashboard/nationalities";
 import { NationalityLookupResponse } from "@/types/nationality";
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import {
   useNationalTeamEdit,
   useNationalTeamSubmit,
@@ -16,6 +14,7 @@ import { useTranslations } from "next-intl";
 import NationalTeamForm from "@/components/forms/national-teams/NationalTeamForm";
 import { useNationalTeams } from "@/hooks/national-teams";
 import { NationalTeamTable } from "../nationalities/table";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   nationalityLookup: NationalityLookupResponse;
@@ -28,70 +27,93 @@ export default function UpsertNationalTeamPage({ nationalityLookup }: Props) {
 
   const { getTitle } = useCrudPageTitle();
 
-  const { nationality, isLoading, error, refetch } = useNationalityDetail(
-    nationalityLookup.id,
-  );
+  const {
+    nationality,
+    isLoading: isNationalityLoading,
+    error: isNationalityError,
+    refetch: refetchNationality,
+  } = useNationalityDetail(nationalityLookup.id);
 
-  const { nationalTeams, loading: isNationalTeamsLoading } = useNationalTeams({
+  const {
+    nationalTeams,
+    isLoading: isNationalTeamsLoading,
+    error: isNationalTeamsError,
+    refetch: refetchNationalTeams,
+  } = useNationalTeams({
     nationId: nationalityLookup.id,
   });
 
-  const { editNationalTeams, isLoading: isEditNationalTeamsLoading } =
-    useNationalTeamEdit(nationalityLookup.id);
+  const {
+    editNationalTeams,
+    isLoading: isEditNationalTeamsLoading,
+    error: isEditNationalTeamsError,
+    refetch: refetchEditNationalTeams,
+  } = useNationalTeamEdit(nationalityLookup.id);
 
   const { submit, isSubmitting } = useNationalTeamSubmit(nationalityLookup);
 
-  // Initial request is still loading and no cached nationality data is available yet.
-  if (!nationality && isLoading) {
-    return <EntityLoading entity="nationality" />;
-  }
-
-  if (isNationalTeamsLoading) {
-    return <EntityLoading entity="nationality" />;
-  }
-
-  if (isEditNationalTeamsLoading) {
-    return <EntityLoading entity="nationality" />;
-  }
-
-  // Initial request failed before any nationality data could be loaded.
-  if (!nationality && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  // Fallback: no nationality data is available even though loading has finished.
-  if (!nationality) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
   return (
-    <TableFormLayout
-      title={getTitle("upsert", "nationalTeam", `${nationality.name}`)}
-      columns={1}
-      tableTitle={tTable("title")}
-      table={
-        <NationalTeamTable
-          nationalityLookup={nationalityLookup}
-          nationalTeams={nationalTeams}
-        />
-      }
-      form={
-        <NationalTeamForm
-          nationalTeams={editNationalTeams}
-          loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              payload,
-              onSuccess: () => {
-                router.push(
-                  `${ENTITY_CONFIG["nationality"]["dashboardRoute"]}/${nationality.slug}`,
-                );
-              },
-            })
-          }
-        />
-      }
-      backHref={`${ENTITY_CONFIG["nationality"]["dashboardRoute"]}/${nationality.slug}`}
-    />
+    <PageStateWrapper
+      entityKey="nationality"
+      data={nationality}
+      isLoading={isNationalityLoading}
+      error={isNationalityError}
+      onRetry={refetchNationality}
+    >
+      {(readyNationality) => (
+        <PageStateWrapper
+          entityKey="nationalTeam"
+          data={nationalTeams}
+          isLoading={isNationalTeamsLoading}
+          error={isNationalTeamsError}
+          onRetry={refetchNationalTeams}
+        >
+          {(readyNationalTeams) => (
+            <PageStateWrapper
+              entityKey="clubTeam"
+              data={editNationalTeams}
+              isLoading={isEditNationalTeamsLoading}
+              error={isEditNationalTeamsError}
+              onRetry={refetchEditNationalTeams}
+            >
+              {(readyEditNationalTeams) => (
+                <TableFormLayout
+                  title={getTitle(
+                    "upsert",
+                    "nationalTeam",
+                    `${readyNationality.name}`,
+                  )}
+                  columns={1}
+                  tableTitle={tTable("title")}
+                  table={
+                    <NationalTeamTable
+                      nationalityLookup={nationalityLookup}
+                      nationalTeams={readyNationalTeams}
+                    />
+                  }
+                  form={
+                    <NationalTeamForm
+                      nationalTeams={readyEditNationalTeams}
+                      loading={isSubmitting}
+                      onSubmit={(payload) =>
+                        submit({
+                          payload,
+                          onSuccess: () => {
+                            router.push(
+                              `${ENTITY_CONFIG["nationality"]["dashboardRoute"]}/${nationalityLookup.slug}`,
+                            );
+                          },
+                        })
+                      }
+                    />
+                  }
+                  backHref={`${ENTITY_CONFIG["nationality"]["dashboardRoute"]}/${nationalityLookup.slug}`}
+                />
+              )}
+            </PageStateWrapper>
+          )}
+        </PageStateWrapper>
+      )}
+    </PageStateWrapper>
   );
 }

@@ -19,7 +19,7 @@ const PlayerMarketValueHistory = ({ playerLookup }: Props) => {
     "dashboard.playerMarketValues.table",
   );
 
-  const { playerMarketValues, loading } = usePlayerMarketValues({
+  const { playerMarketValues, isLoading } = usePlayerMarketValues({
     playerId: playerLookup.id,
   });
 
@@ -38,7 +38,7 @@ const PlayerMarketValueHistory = ({ playerLookup }: Props) => {
 
       <PlayerMarketValueHistoryTable
         playerMarketValues={playerMarketValues}
-        loading={loading}
+        loading={isLoading}
       />
     </section>
   );

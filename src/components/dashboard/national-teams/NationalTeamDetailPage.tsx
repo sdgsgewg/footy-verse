@@ -1,11 +1,10 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import { NationalTeamLookupResponse } from "@/types/national-team";
 import { useNationalTeamSummary } from "@/hooks/dashboard/national-teams";
 import { NationalityLookupResponse } from "@/types/nationality";
 import NationalTeamDetailPageLayout from "@/components/layout/detail-page/NationalTeamDetailPageLayout";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   nationalityLookup: NationalityLookupResponse;
@@ -24,23 +23,21 @@ const NationalTeamDetailPage = ({
       teamId: nationalTeamLookup.id,
     });
 
-  if (!nationalTeamSummary && isLoading) {
-    return <EntityLoading entity="nationalTeam" />;
-  }
-
-  if (!nationalTeamSummary && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!nationalTeamSummary) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
   return (
-    <NationalTeamDetailPageLayout
-      nationalTeamSummary={nationalTeamSummary}
-      returnTo={returnTo}
-    />
+    <PageStateWrapper
+      entityKey="nationalTeam"
+      data={nationalTeamSummary}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyNationalTeamSummary) => (
+        <NationalTeamDetailPageLayout
+          nationalTeamSummary={readyNationalTeamSummary}
+          returnTo={returnTo}
+        />
+      )}
+    </PageStateWrapper>
   );
 };
 

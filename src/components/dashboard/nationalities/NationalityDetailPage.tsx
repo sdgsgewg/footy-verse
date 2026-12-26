@@ -1,7 +1,5 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import { useNationalityDetail } from "@/hooks/dashboard/nationalities";
 import { NationalityLookupResponse } from "@/types/nationality";
 import { useNationalTeams } from "@/hooks/national-teams";
@@ -11,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { NationalTeamTable } from "@/components/dashboard/nationalities/table";
 import NationalitySummary from "@/components/dashboard/nationalities/summary/NationalitySummary";
 import { useNationalTeamActions } from "@/hooks/dashboard/national-teams";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   nationalityLookup: NationalityLookupResponse;
@@ -31,23 +30,6 @@ const NationalityDetailPage = ({ nationalityLookup, returnTo }: Props) => {
   const { handleUpsert: handleUpsertNationalTeam } =
     useNationalTeamActions(nationalityLookup);
 
-  // Initial request is still loading and no cached nationality data is available yet.
-  if (!nationality && isLoading) {
-    return <EntityLoading entity="nationality" />;
-  }
-
-  // Initial request failed before any nationality data could be loaded.
-  if (!nationality && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  // Fallback: no nationality data is available even though loading has finished.
-  if (!nationality) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  const summary = <NationalitySummary summary={nationality} />;
-
   const content = (
     <>
       <section>
@@ -64,15 +46,23 @@ const NationalityDetailPage = ({ nationalityLookup, returnTo }: Props) => {
     </>
   );
 
-  const { name } = nationality;
-
   return (
-    <NationalityDetailPageLayout
-      title={name}
-      summary={summary}
-      content={content}
-      returnTo={returnTo}
-    />
+    <PageStateWrapper
+      entityKey="nationality"
+      data={nationality}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyNationality) => (
+        <NationalityDetailPageLayout
+          title={readyNationality.name}
+          summary={<NationalitySummary summary={readyNationality} />}
+          content={content}
+          returnTo={returnTo}
+        />
+      )}
+    </PageStateWrapper>
   );
 };
 

@@ -1,7 +1,5 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import ClubDetailPageLayout from "@/components/layout/detail-page/ClubDetailPageLayout";
 import { useClubDetail } from "@/hooks/dashboard/clubs";
 import { ClubLookupResponse } from "@/types/club";
@@ -16,6 +14,7 @@ import ClubTeamSummary from "../dashboard/club-teams/summary/ClubTeamSummary";
 import useGroupedPlayerFilter from "@/hooks/players/useGroupedPlayerFilter";
 import ClubTeamSummarySkeleton from "../dashboard/club-teams/summary/ClubTeamSummarySkeleton";
 import PlayerListSection from "../players/PlayerListSection";
+import PageStateWrapper from "../shared/PageStateWrapper";
 
 interface Props {
   clubLookup: ClubLookupResponse;
@@ -25,13 +24,13 @@ const ClubDetailPage = ({ clubLookup }: Props) => {
   const {
     club,
     isLoading: isClubLoading,
-    error: clubError,
+    error: isClubError,
     refetch: refetchClub,
   } = useClubDetail(clubLookup.id);
 
   const { filters, updateFilter } = useGroupedPlayerFilter();
 
-  const { clubTeams, loading: isClubTeamsLoading } = useClubTeams({
+  const { clubTeams, isLoading: isClubTeamsLoading } = useClubTeams({
     clubId: clubLookup.id,
   });
 
@@ -51,7 +50,7 @@ const ClubDetailPage = ({ clubLookup }: Props) => {
   const {
     groupedPlayers,
     isLoading: isPlayersLoading,
-    error: playersError,
+    error: isPlayersError,
     refetch: refetchPlayers,
   } = useGroupedPlayers({
     clubTeamId: selectedClubTeamId,
@@ -64,23 +63,6 @@ const ClubDetailPage = ({ clubLookup }: Props) => {
 
     updateFilter("clubTeamId", seniorTeam.id);
   }, [filters.clubTeamId, seniorTeam, updateFilter]);
-
-  // Initial request is still loading and no cached club data is available yet.
-  if (!club && isClubLoading) {
-    return <EntityLoading entity="club" />;
-  }
-
-  // Initial request failed before any club data could be loaded.
-  if (!club && clubError) {
-    return <ErrorState onRetry={() => void refetchClub()} />;
-  }
-
-  // Fallback: no club data is available even though loading has finished.
-  if (!club) {
-    return <ErrorState onRetry={() => void refetchClub()} />;
-  }
-
-  const { shortName } = club;
 
   const isTeamLoading = isClubTeamsLoading || isClubTeamSummaryLoading;
 
@@ -99,18 +81,28 @@ const ClubDetailPage = ({ clubLookup }: Props) => {
         teamType={TeamType.CLUB}
         groupedPlayers={groupedPlayers}
         isLoading={isPlayersLoading}
-        error={playersError}
+        error={isPlayersError}
         onRetry={() => void refetchPlayers()}
       />
     </>
   );
 
   return (
-    <ClubDetailPageLayout
-      title={shortName}
-      summary={summary}
-      content={content}
-    />
+    <PageStateWrapper
+      entityKey="club"
+      data={club}
+      isLoading={isClubLoading}
+      error={isClubError}
+      onRetry={refetchClub}
+    >
+      {(readyClub) => (
+        <ClubDetailPageLayout
+          title={readyClub.shortName}
+          summary={summary}
+          content={content}
+        />
+      )}
+    </PageStateWrapper>
   );
 };
 

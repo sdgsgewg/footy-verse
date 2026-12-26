@@ -13,10 +13,7 @@ export function useNationalTeams(params?: NationalTeamQuery, enabled = true) {
   });
 
   return {
+    ...query,
     nationalTeams: query.data ?? [],
-    loading: query.isLoading,
-    retrying: query.isRefetching,
-    loadError: query.error,
-    retryLoad: query.refetch,
   };
 }

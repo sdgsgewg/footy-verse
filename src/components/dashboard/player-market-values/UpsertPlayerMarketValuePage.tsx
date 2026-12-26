@@ -2,8 +2,6 @@
 
 import { usePlayerDetail } from "@/hooks/dashboard/players";
 import { PlayerLookupResponse } from "@/types/player";
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import {
   usePlayerMarketValueEdit,
   usePlayerMarketValues,
@@ -16,6 +14,7 @@ import { useRouter } from "@/navigation";
 import { ENTITY_CONFIG } from "@/config/entities";
 import { useTranslations } from "next-intl";
 import PlayerMarketValueForm from "@/components/forms/player-market-values/PlayerMarketValueForm";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -28,60 +27,92 @@ export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
 
   const { getTitle } = useCrudPageTitle();
 
-  const { player, isLoading, error, refetch } = usePlayerDetail(
-    playerLookup.id,
-  );
+  const {
+    player,
+    isLoading: isPlayerLoading,
+    error: isPlayerError,
+    refetch: refetchPlayer,
+  } = usePlayerDetail(playerLookup.id);
 
-  const { playerMarketValues } = usePlayerMarketValues({
+  const {
+    playerMarketValues,
+    isLoading: isPlayerMarketValuesLoading,
+    error: isPlayerMarketValuesError,
+    refetch: refetchPlayerMarketValues,
+  } = usePlayerMarketValues({
     playerId: playerLookup.id,
   });
 
-  const { editPlayerMarketValues } = usePlayerMarketValueEdit(playerLookup.id);
+  const {
+    editPlayerMarketValues,
+    isLoading: isEditPlayerMarketValuesLoading,
+    error: isEditPlayerMarketValuesError,
+    refetch: refetchEditPlayerMarketValues,
+  } = usePlayerMarketValueEdit(playerLookup.id);
 
   const { submit, isSubmitting } = usePlayerMarketValueSubmit(playerLookup);
 
-  // Initial request is still loading and no cached player data is available yet.
-  if (!player && isLoading) {
-    return <EntityLoading entity="player" />;
-  }
-
-  // Initial request failed before any player data could be loaded.
-  if (!player && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  // Fallback: no player data is available even though loading has finished.
-  if (!player) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
   return (
-    <TableFormLayout
-      title={getTitle("upsert", "playerMarketValue", `${player.shortName}`)}
-      columns={1}
-      tableTitle={tTable("title")}
-      table={
-        <PlayerMarketValueHistoryTable
-          playerMarketValues={playerMarketValues}
-        />
-      }
-      form={
-        <PlayerMarketValueForm
-          playerMarketValues={editPlayerMarketValues}
-          loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              payload,
-              onSuccess: () => {
-                router.push(
-                  `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${player.slug}`,
-                );
-              },
-            })
-          }
-        />
-      }
-      backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${player.slug}`}
-    />
+    <PageStateWrapper
+      entityKey="player"
+      data={player}
+      isLoading={isPlayerLoading}
+      error={isPlayerError}
+      onRetry={refetchPlayer}
+    >
+      {(readyPlayer) => (
+        <PageStateWrapper
+          entityKey="playerMarketValue"
+          data={playerMarketValues}
+          isLoading={isPlayerMarketValuesLoading}
+          error={isPlayerMarketValuesError}
+          onRetry={refetchPlayerMarketValues}
+        >
+          {(readyPlayerMarketValues) => (
+            <PageStateWrapper
+              entityKey="playerMarketValue"
+              data={editPlayerMarketValues}
+              isLoading={isEditPlayerMarketValuesLoading}
+              error={isEditPlayerMarketValuesError}
+              onRetry={refetchEditPlayerMarketValues}
+            >
+              {(readyEditPlayerMarketValues) => (
+                <TableFormLayout
+                  title={getTitle(
+                    "upsert",
+                    "playerMarketValue",
+                    `${readyPlayer.shortName}`,
+                  )}
+                  columns={1}
+                  tableTitle={tTable("title")}
+                  table={
+                    <PlayerMarketValueHistoryTable
+                      playerMarketValues={readyPlayerMarketValues}
+                    />
+                  }
+                  form={
+                    <PlayerMarketValueForm
+                      playerMarketValues={readyEditPlayerMarketValues}
+                      loading={isSubmitting}
+                      onSubmit={(payload) =>
+                        submit({
+                          payload,
+                          onSuccess: () => {
+                            router.push(
+                              `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
+                            );
+                          },
+                        })
+                      }
+                    />
+                  }
+                  backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`}
+                />
+              )}
+            </PageStateWrapper>
+          )}
+        </PageStateWrapper>
+      )}
+    </PageStateWrapper>
   );
 }

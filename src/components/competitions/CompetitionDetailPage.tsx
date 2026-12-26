@@ -1,10 +1,9 @@
 "use client";
 
-import EntityLoading from "../feedback/loading/EntityLoading";
-import ErrorState from "../feedback/ErrorState";
 import { CompetitionLookupResponse } from "@/types/competition";
 import { useCompetitionDetail } from "@/hooks/dashboard/competitions";
 import CompetitionDetailPageLayout from "../layout/detail-page/CompetitionDetailPageLayout";
+import PageStateWrapper from "../shared/PageStateWrapper";
 
 interface Props {
   competitionLookup: CompetitionLookupResponse;
@@ -19,25 +18,20 @@ export default function CompetitionDetailPage({
     competitionLookup.id,
   );
 
-  if (!competition && isLoading) {
-    return <EntityLoading entity="competition" />;
-  }
-
-  if (!competition && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!competition) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  const { name } = competition;
-
   return (
-    <CompetitionDetailPageLayout
-      title={name}
-      competition={competition}
-      returnTo={returnTo}
-    />
+    <PageStateWrapper
+      entityKey="competition"
+      data={competition}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyCompetition) => (
+        <CompetitionDetailPageLayout
+          competition={readyCompetition}
+          returnTo={returnTo}
+        />
+      )}
+    </PageStateWrapper>
   );
 }

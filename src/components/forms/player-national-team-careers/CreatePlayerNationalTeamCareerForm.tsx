@@ -21,11 +21,14 @@ import PlayerShirtNumberSection from "../shared/PlayerShirtNumberSection";
 
 interface Props {
   loading?: boolean;
+  disableGuard?: boolean;
+
   onSubmit: (payload: PlayerNationalTeamCareerCreateInput) => void;
 }
 
 const CreatePlayerNationalTeamCareerForm = ({
   loading = false,
+  disableGuard = false,
   onSubmit,
 }: Props) => {
   const tForm = useTranslations("dashboard.playerNationalTeamCareers.form");
@@ -44,7 +47,7 @@ const CreatePlayerNationalTeamCareerForm = ({
     useNationalTeamOptions();
 
   return (
-    <FormWrapper isDirty={isDirty}>
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
       <form
         onSubmit={(event) => {
           event.preventDefault();

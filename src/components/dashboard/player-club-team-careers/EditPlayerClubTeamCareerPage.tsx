@@ -1,7 +1,5 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import PlayerClubTeamCareerForm from "@/components/forms/player-club-team-careers/PlayerClubTeamCareerForm";
 import {
   usePlayerClubTeamCareerEdit,
@@ -16,6 +14,7 @@ import PlayerClubTeamCareerHistoryTable from "@/components/players/table/PlayerC
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { ENTITY_CONFIG } from "@/config/entities";
 import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -28,13 +27,22 @@ export default function EditPlayerClubTeamCareerPage({
 }: Props) {
   const { getTitle } = useCrudPageTitle();
 
-  const { player } = usePlayerDetail(playerLookup.id);
+  const {
+    player,
+    isLoading: isPlayerLoading,
+    error: isPlayerError,
+    refetch: refetchPlayer,
+  } = usePlayerDetail(playerLookup.id);
 
-  const { playerClubTeamCareer, isLoading, error, refetch } =
-    usePlayerClubTeamCareerEdit({
-      playerId: playerLookup.id,
-      playerClubTeamCareerId: playerClubTeamCareerLookup.id,
-    });
+  const {
+    playerClubTeamCareer,
+    isLoading: isCareerLoading,
+    error: isCareerError,
+    refetch: refetchCareer,
+  } = usePlayerClubTeamCareerEdit({
+    playerId: playerLookup.id,
+    playerClubTeamCareerId: playerClubTeamCareerLookup.id,
+  });
 
   const { playerClubTeamCareers } = usePlayerClubTeamCareers({
     playerId: playerLookup.id,
@@ -49,62 +57,57 @@ export default function EditPlayerClubTeamCareerPage({
     `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
   );
 
-  if (!player && isLoading) {
-    return <EntityLoading entity="playerClubTeamCareer" />;
-  }
-
-  if (!player && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!player) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  // Initial request is still loading and no cached player career data is available yet.
-  if (!playerClubTeamCareer && isLoading) {
-    return <EntityLoading entity="playerClubTeamCareer" />;
-  }
-
-  // Initial request failed before any player career data could be loaded.
-  if (!playerClubTeamCareer && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  // Fallback: no player data is available even though loading has finished.
-  if (!playerClubTeamCareer) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
   return (
-    <TableFormLayout
-      title={getTitle("edit", "playerClubTeamCareer", `${player.shortName}`)}
-      columns={1}
-      tableTitle="Career History"
-      table={
-        <PlayerClubTeamCareerHistoryTable
-          playerLookup={playerLookup}
-          playerClubTeamCareers={playerClubTeamCareers}
-        />
-      }
-      form={
-        <PlayerClubTeamCareerForm
-          mode="edit"
-          playerClubTeamCareer={playerClubTeamCareer}
-          loading={isSubmitting}
-          disableGuard={disableGuard}
-          onSubmit={(payload) =>
-            submit({
-              playerClubTeamCareerId: playerClubTeamCareer.id,
-              payload,
-              onSuccess: () => {
-                navigateBack();
-              },
-            })
-          }
-        />
-      }
-      backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${player.slug}`}
-    />
+    <PageStateWrapper
+      entityKey="player"
+      data={player}
+      isLoading={isPlayerLoading}
+      error={isPlayerError}
+      onRetry={refetchPlayer}
+    >
+      {(readyPlayer) => (
+        <PageStateWrapper
+          entityKey="playerClubTeamCareer"
+          data={playerClubTeamCareer}
+          isLoading={isCareerLoading}
+          error={isCareerError}
+          onRetry={refetchCareer}
+        >
+          {(readyCareer) => (
+            <TableFormLayout
+              title={getTitle(
+                "edit",
+                "playerClubTeamCareer",
+                readyPlayer.shortName,
+              )}
+              columns={1}
+              tableTitle="Career History"
+              table={
+                <PlayerClubTeamCareerHistoryTable
+                  playerLookup={playerLookup}
+                  playerClubTeamCareers={playerClubTeamCareers}
+                />
+              }
+              form={
+                <PlayerClubTeamCareerForm
+                  mode="edit"
+                  playerClubTeamCareer={readyCareer}
+                  loading={isSubmitting}
+                  disableGuard={disableGuard}
+                  onSubmit={(payload) =>
+                    submit({
+                      playerClubTeamCareerId: readyCareer.id,
+                      payload,
+                      onSuccess: navigateBack,
+                    })
+                  }
+                />
+              }
+              backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${readyPlayer.slug}`}
+            />
+          )}
+        </PageStateWrapper>
+      )}
+    </PageStateWrapper>
   );
 }

@@ -2,17 +2,19 @@
 
 import CompetitionForm from "@/components/forms/competitions/CompetitionForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
-import { ROUTES } from "@/constants/routes";
+import { ENTITY_CONFIG } from "@/config/entities";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { useCompetitionSubmit } from "@/hooks/dashboard/competitions";
-import { useRouter } from "@/navigation";
 
 export default function CreateCompetitionPage() {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { submit, isSubmitting } = useCompetitionSubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["competition"]["dashboardRoute"],
+  );
 
   return (
     <FormPageLayout
@@ -22,12 +24,11 @@ export default function CreateCompetitionPage() {
         <CompetitionForm
           mode="create"
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               payload,
-              onSuccess: () => {
-                router.push(ROUTES.DASHBOARD.CONTENT.COMPETITIONS.BASE);
-              },
+              onSuccess: navigateBack,
             })
           }
         />

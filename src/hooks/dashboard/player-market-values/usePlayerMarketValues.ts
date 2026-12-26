@@ -23,10 +23,7 @@ export function usePlayerMarketValues({
   });
 
   return {
+    ...query,
     playerMarketValues: query.data ?? [],
-    loading: query.isLoading,
-    retrying: query.isRefetching,
-    loadError: query.error ?? null,
-    retryLoad: query.refetch,
   };
 }

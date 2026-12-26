@@ -16,6 +16,7 @@ interface Props {
   competition?: CompetitionEditResponse;
 
   loading?: boolean;
+  disableGuard?: boolean;
 
   onSubmit: (payload: FormData) => void;
 }
@@ -24,6 +25,7 @@ const CompetitionForm = ({
   mode,
   competition,
   loading = false,
+  disableGuard = false,
   onSubmit,
 }: Props) => {
   const form = useCompetitionForm({
@@ -38,7 +40,7 @@ const CompetitionForm = ({
   };
 
   return (
-    <FormWrapper isDirty={isDirty}>
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
       {/* <form
         onSubmit={(event) => {
           event.preventDefault();

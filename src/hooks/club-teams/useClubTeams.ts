@@ -13,10 +13,7 @@ export function useClubTeams(params?: ClubTeamQuery, enabled = true) {
   });
 
   return {
+    ...query,
     clubTeams: query.data ?? [],
-    loading: query.isLoading,
-    retrying: query.isRefetching,
-    loadError: query.error,
-    retryLoad: query.refetch,
   };
 }

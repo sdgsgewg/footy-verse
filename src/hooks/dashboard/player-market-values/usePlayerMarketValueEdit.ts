@@ -12,10 +12,7 @@ export function usePlayerMarketValueEdit(playerId: string, enabled = true) {
   });
 
   return {
+    ...query,
     editPlayerMarketValues: query.data ?? [],
-    loading: query.isLoading,
-    retrying: query.isRefetching,
-    loadError: query.error ?? null,
-    retryLoad: query.refetch,
   };
 }

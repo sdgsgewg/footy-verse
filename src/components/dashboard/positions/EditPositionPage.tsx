@@ -1,7 +1,5 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { PositionLookupResponse } from "@/types/position";
 import {
@@ -10,16 +8,15 @@ import {
 } from "@/hooks/dashboard/positions";
 import PositionForm from "@/components/forms/positions/PositionForm";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useRouter } from "@/navigation";
 import { ENTITY_CONFIG } from "@/config/entities";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 
 interface Props {
   positionLookup: PositionLookupResponse;
 }
 
 const EditPositionPage = ({ positionLookup }: Props) => {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { position, isLoading, error, refetch } = usePositionEdit(
@@ -28,42 +25,40 @@ const EditPositionPage = ({ positionLookup }: Props) => {
 
   const { submit, isSubmitting } = usePositionSubmit();
 
-  // Initial request is still loading and no cached position data is available yet.
-  if (!position && isLoading) {
-    return <EntityLoading entity="position" />;
-  }
-
-  // Initial request failed before any position data could be loaded.
-  if (!position && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  // Fallback: no position data is available even though loading has finished.
-  if (!position) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["position"]["dashboardRoute"],
+  );
 
   return (
-    <FormPageLayout
-      title={getTitle("edit", "position")}
-      formSize="small"
-      form={
-        <PositionForm
-          mode="edit"
-          position={position}
-          loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              id: position.id,
-              payload,
-              onSuccess: () => {
-                router.push(ENTITY_CONFIG["position"]["dashboardRoute"]);
-              },
-            })
+    <PageStateWrapper
+      entityKey="position"
+      data={position}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyPosition) => (
+        <FormPageLayout
+          title={getTitle("edit", "position")}
+          formSize="small"
+          form={
+            <PositionForm
+              mode="edit"
+              position={readyPosition}
+              loading={isSubmitting}
+              disableGuard={disableGuard}
+              onSubmit={(payload) =>
+                submit({
+                  id: positionLookup.id,
+                  payload,
+                  onSuccess: navigateBack,
+                })
+              }
+            />
           }
         />
-      }
-    />
+      )}
+    </PageStateWrapper>
   );
 };
 

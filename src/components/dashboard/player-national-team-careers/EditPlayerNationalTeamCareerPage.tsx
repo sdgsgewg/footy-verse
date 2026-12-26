@@ -2,8 +2,6 @@
 
 import { usePlayerDetail } from "@/hooks/dashboard/players";
 import { PlayerLookupResponse } from "@/types/player";
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import {
   usePlayerNationalTeamCareerEdit,
   usePlayerNationalTeamCareers,
@@ -16,6 +14,7 @@ import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { PlayerNationalTeamCareerHistoryTable } from "@/components/players/table";
 import { useRouter } from "@/navigation";
 import { ENTITY_CONFIG } from "@/config/entities";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -30,13 +29,22 @@ export default function EditPlayerNationalTeamCareerPage({
 
   const { getTitle } = useCrudPageTitle();
 
-  const { player } = usePlayerDetail(playerLookup.id);
+  const {
+    player,
+    isLoading: isPlayerLoading,
+    error: isPlayerError,
+    refetch: refetchPlayer,
+  } = usePlayerDetail(playerLookup.id);
 
-  const { playerNationalTeamCareer, isLoading, error, refetch } =
-    usePlayerNationalTeamCareerEdit({
-      playerId: playerLookup.id,
-      nationalTeamId: playerNationalTeamCareerLookup.id,
-    });
+  const {
+    playerNationalTeamCareer,
+    isLoading: isCareerLoading,
+    error: isCareerError,
+    refetch: refetchCareer,
+  } = usePlayerNationalTeamCareerEdit({
+    playerId: playerLookup.id,
+    nationalTeamId: playerNationalTeamCareerLookup.id,
+  });
 
   const { playerNationalTeamCareers: playerNationalTeams } =
     usePlayerNationalTeamCareers({
@@ -48,63 +56,59 @@ export default function EditPlayerNationalTeamCareerPage({
     playerNationalTeamCareerLookup,
   );
 
-  if (!player && isLoading) {
-    return <EntityLoading entity="playerNationalTeamCareer" />;
-  }
-
-  if (!player && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!player) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!playerNationalTeamCareer && isLoading) {
-    return <EntityLoading entity="playerNationalTeamCareer" />;
-  }
-
-  if (!playerNationalTeamCareer && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!playerNationalTeamCareer) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
   return (
-    <TableFormLayout
-      title={getTitle(
-        "edit",
-        "playerNationalTeamCareer",
-        `${player.shortName}`,
+    <PageStateWrapper
+      entityKey="player"
+      data={player}
+      isLoading={isPlayerLoading}
+      error={isPlayerError}
+      onRetry={refetchPlayer}
+    >
+      {(readyPlayer) => (
+        <PageStateWrapper
+          entityKey="playerNationalTeamCareer"
+          data={playerNationalTeamCareer}
+          isLoading={isCareerLoading}
+          error={isCareerError}
+          onRetry={refetchCareer}
+        >
+          {(readyCareer) => (
+            <TableFormLayout
+              title={getTitle(
+                "edit",
+                "playerNationalTeamCareer",
+                `${readyPlayer.shortName}`,
+              )}
+              columns={1}
+              tableTitle="National Team History"
+              table={
+                <PlayerNationalTeamCareerHistoryTable
+                  playerLookup={playerLookup}
+                  playerNationalTeamCareers={playerNationalTeams}
+                />
+              }
+              form={
+                <EditPlayerNationalTeamCareerForm
+                  playerNationalTeamCareer={readyCareer}
+                  loading={isSubmitting}
+                  onSubmit={(payload) =>
+                    submit({
+                      playerNationalTeamCareerId: readyCareer.id,
+                      payload,
+                      onSuccess: () => {
+                        router.push(
+                          `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${readyPlayer.slug}`,
+                        );
+                      },
+                    })
+                  }
+                />
+              }
+              backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${readyPlayer.slug}`}
+            />
+          )}
+        </PageStateWrapper>
       )}
-      columns={1}
-      tableTitle="National Team History"
-      table={
-        <PlayerNationalTeamCareerHistoryTable
-          playerLookup={playerLookup}
-          playerNationalTeamCareers={playerNationalTeams}
-        />
-      }
-      form={
-        <EditPlayerNationalTeamCareerForm
-          playerNationalTeamCareer={playerNationalTeamCareer}
-          loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              playerNationalTeamCareerId: playerNationalTeamCareer.id,
-              payload,
-              onSuccess: () => {
-                router.push(
-                  `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${player.slug}`,
-                );
-              },
-            })
-          }
-        />
-      }
-      backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${player.slug}`}
-    />
+    </PageStateWrapper>
   );
 }

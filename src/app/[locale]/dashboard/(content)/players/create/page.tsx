@@ -5,7 +5,7 @@ import { usePlayerSubmit } from "@/hooks/dashboard/players";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { useNavigateBackAfterSubmit } from "@/hooks/crud/useNavigateBackAfterSubmit";
-import { ROUTES } from "@/constants/routes";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 export default function CreatePlayerPage() {
   const { getTitle } = useCrudPageTitle();
@@ -13,7 +13,7 @@ export default function CreatePlayerPage() {
   const { submit, isSubmitting } = usePlayerSubmit();
 
   const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
-    ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE,
+    ENTITY_CONFIG["player"]["dashboardRoute"],
   );
 
   return (

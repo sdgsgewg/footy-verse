@@ -2,7 +2,7 @@
 
 import ClubForm from "@/components/forms/clubs/ClubForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
-import { ROUTES } from "@/constants/routes";
+import { ENTITY_CONFIG } from "@/config/entities";
 import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { useClubSubmit } from "@/hooks/dashboard/clubs";
@@ -13,7 +13,7 @@ export default function CreateClubPage() {
   const { submit, isSubmitting } = useClubSubmit();
 
   const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
-    ROUTES.DASHBOARD.CONTENT.CLUBS.BASE,
+    ENTITY_CONFIG["club"]["dashboardRoute"],
   );
 
   return (

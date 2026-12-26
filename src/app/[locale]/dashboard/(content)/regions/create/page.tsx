@@ -3,16 +3,18 @@
 import RegionForm from "@/components/forms/regions/RegionForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { ENTITY_CONFIG } from "@/config/entities";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { useRegionSubmit } from "@/hooks/dashboard/regions";
-import { useRouter } from "@/navigation";
 
 export default function CreateRegionPage() {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { submit, isSubmitting } = useRegionSubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["region"]["dashboardRoute"],
+  );
 
   return (
     <FormPageLayout
@@ -22,12 +24,11 @@ export default function CreateRegionPage() {
         <RegionForm
           mode="create"
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               payload,
-              onSuccess: () => {
-                router.push(ENTITY_CONFIG["region"]["dashboardRoute"]);
-              },
+              onSuccess: navigateBack,
             })
           }
         />

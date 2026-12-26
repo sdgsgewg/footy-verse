@@ -1,7 +1,5 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { CompetitionLookupResponse } from "@/types/competition";
@@ -10,16 +8,15 @@ import {
   useCompetitionSubmit,
 } from "@/hooks/dashboard/competitions";
 import CompetitionForm from "@/components/forms/competitions/CompetitionForm";
-import { useRouter } from "@/navigation";
-import { ROUTES } from "@/constants/routes";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 interface Props {
   competitionLookup: CompetitionLookupResponse;
 }
 
 export default function EditCompetitionPage({ competitionLookup }: Props) {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { competition, isLoading, error, refetch } = useCompetitionEdit(
@@ -28,38 +25,41 @@ export default function EditCompetitionPage({ competitionLookup }: Props) {
 
   const { submit, isSubmitting } = useCompetitionSubmit();
 
-  if (!competition && isLoading) {
-    return <EntityLoading entity="competition" />;
-  }
-
-  if (!competition && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!competition) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["competition"]["dashboardRoute"],
+  );
 
   return (
-    <FormPageLayout
-      title={getTitle("edit", "competition")}
-      formSize="large"
-      form={
-        <CompetitionForm
-          mode="edit"
-          competition={competition}
-          loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              id: competition.id,
-              payload,
-              onSuccess: () => {
-                router.push(ROUTES.DASHBOARD.CONTENT.COMPETITIONS.BASE);
-              },
-            })
+    <PageStateWrapper
+      entityKey="competition"
+      data={competition}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyCompetition) => (
+        <FormPageLayout
+          title={getTitle("edit", "competition")}
+          formSize="large"
+          form={
+            <CompetitionForm
+              mode="edit"
+              competition={readyCompetition}
+              loading={isSubmitting}
+              disableGuard={disableGuard}
+              onSubmit={(payload) =>
+                submit({
+                  id: competitionLookup.id,
+                  payload,
+                  onSuccess: () => {
+                    navigateBack();
+                  },
+                })
+              }
+            />
           }
         />
-      }
-    />
+      )}
+    </PageStateWrapper>
   );
 }

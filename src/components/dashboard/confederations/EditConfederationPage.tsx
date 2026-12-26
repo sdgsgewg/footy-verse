@@ -1,7 +1,5 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { ConfederationLookupResponse } from "@/types/confederation";
@@ -10,16 +8,15 @@ import {
   useConfederationSubmit,
 } from "@/hooks/dashboard/confederations";
 import ConfederationForm from "@/components/forms/confederations/ConfederationForm";
-import { useRouter } from "@/navigation";
-import { ROUTES } from "@/constants/routes";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 interface Props {
   confederationLookup: ConfederationLookupResponse;
 }
 
 const EditConfederationPage = ({ confederationLookup }: Props) => {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { confederation, isLoading, error, refetch } = useConfederationEdit(
@@ -28,39 +25,42 @@ const EditConfederationPage = ({ confederationLookup }: Props) => {
 
   const { submit, isSubmitting } = useConfederationSubmit();
 
-  if (!confederation && isLoading) {
-    return <EntityLoading entity="confederation" />;
-  }
-
-  if (!confederation && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!confederation) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["confederation"]["dashboardRoute"],
+  );
 
   return (
-    <FormPageLayout
-      title={getTitle("edit", "confederation")}
-      formSize="large"
-      form={
-        <ConfederationForm
-          mode="edit"
-          confederation={confederation}
-          loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              id: confederation.id,
-              payload,
-              onSuccess: () => {
-                router.push(ROUTES.DASHBOARD.CONTENT.CONFEDERATIONS.BASE);
-              },
-            })
+    <PageStateWrapper
+      entityKey="confederation"
+      data={confederation}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyConfederation) => (
+        <FormPageLayout
+          title={getTitle("edit", "confederation")}
+          formSize="large"
+          form={
+            <ConfederationForm
+              mode="edit"
+              confederation={readyConfederation}
+              loading={isSubmitting}
+              disableGuard={disableGuard}
+              onSubmit={(payload) =>
+                submit({
+                  id: confederationLookup.id,
+                  payload,
+                  onSuccess: () => {
+                    navigateBack();
+                  },
+                })
+              }
+            />
           }
         />
-      }
-    />
+      )}
+    </PageStateWrapper>
   );
 };
 

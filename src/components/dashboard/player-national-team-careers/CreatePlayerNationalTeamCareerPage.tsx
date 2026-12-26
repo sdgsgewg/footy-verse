@@ -2,8 +2,6 @@
 
 import { usePlayerDetail } from "@/hooks/dashboard/players";
 import { PlayerLookupResponse } from "@/types/player";
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import {
   usePlayerNationalTeamCareers,
   usePlayerNationalTeamCareerSubmit,
@@ -12,8 +10,9 @@ import CreatePlayerNationalTeamCareerForm from "@/components/forms/player-nation
 import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { PlayerNationalTeamCareerHistoryTable } from "@/components/players/table";
-import { useRouter } from "@/navigation";
 import { ENTITY_CONFIG } from "@/config/entities";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -22,8 +21,6 @@ interface Props {
 export default function CreatePlayerNationalTeamCareerPage({
   playerLookup,
 }: Props) {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { player, isLoading, error, refetch } = usePlayerDetail(
@@ -37,52 +34,48 @@ export default function CreatePlayerNationalTeamCareerPage({
   const { submit, isSubmitting } =
     usePlayerNationalTeamCareerSubmit(playerLookup);
 
-  // Initial request is still loading and no cached player data is available yet.
-  if (!player && isLoading) {
-    return <EntityLoading entity="player" />;
-  }
-
-  // Initial request failed before any player data could be loaded.
-  if (!player && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  // Fallback: no player data is available even though loading has finished.
-  if (!player) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
+  );
 
   return (
-    <TableFormLayout
-      title={getTitle(
-        "create",
-        "playerNationalTeamCareer",
-        `${player.shortName}`,
-      )}
-      columns={1}
-      tableTitle="National Team History"
-      table={
-        <PlayerNationalTeamCareerHistoryTable
-          playerLookup={playerLookup}
-          playerNationalTeamCareers={playerNationalTeamCareers}
-        />
-      }
-      form={
-        <CreatePlayerNationalTeamCareerForm
-          loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              payload,
-              onSuccess: () => {
-                router.push(
-                  `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${player.slug}`,
-                );
-              },
-            })
+    <PageStateWrapper
+      entityKey="player"
+      data={player}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyPlayer) => (
+        <TableFormLayout
+          title={getTitle(
+            "create",
+            "playerNationalTeamCareer",
+            `${readyPlayer.shortName}`,
+          )}
+          columns={1}
+          tableTitle="National Team History"
+          table={
+            <PlayerNationalTeamCareerHistoryTable
+              playerLookup={playerLookup}
+              playerNationalTeamCareers={playerNationalTeamCareers}
+            />
           }
+          form={
+            <CreatePlayerNationalTeamCareerForm
+              loading={isSubmitting}
+              disableGuard={disableGuard}
+              onSubmit={(payload) =>
+                submit({
+                  payload,
+                  onSuccess: navigateBack,
+                })
+              }
+            />
+          }
+          backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`}
         />
-      }
-      backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${player.slug}`}
-    />
+      )}
+    </PageStateWrapper>
   );
 }

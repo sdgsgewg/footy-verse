@@ -1,7 +1,5 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { CompetitionLookupResponse } from "@/types/competition";
 import { useCompetitionDetail } from "@/hooks/dashboard/competitions";
@@ -16,6 +14,7 @@ import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
 import { CompetitionSeasonHistoryTable } from "@/components/competitions/table";
 import CompetitionSeasonForm from "@/components/forms/competition-seasons/CompetitionSeasonForm";
 import { ENTITY_CONFIG } from "@/config/entities";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   competitionLookup: CompetitionLookupResponse;
@@ -30,13 +29,22 @@ export default function EditCompetitionSeasonPage({
 
   const { getTitle } = useCrudPageTitle();
 
-  const { competition } = useCompetitionDetail(competitionLookup.id);
+  const {
+    competition,
+    isLoading: isCompetitionLoading,
+    error: isCompetitionError,
+    refetch: refetchCompetition,
+  } = useCompetitionDetail(competitionLookup.id);
 
-  const { competitionSeason, isLoading, error, refetch } =
-    useCompetitionSeasonEdit({
-      competitionId: competitionLookup.id,
-      competitionSeasonId: competitionSeasonLookup.id,
-    });
+  const {
+    competitionSeason,
+    isLoading: isCompetitionSeasonLoading,
+    error: isCompetitionSeasonError,
+    refetch: refetchCompetitionSeason,
+  } = useCompetitionSeasonEdit({
+    competitionId: competitionLookup.id,
+    competitionSeasonId: competitionSeasonLookup.id,
+  });
 
   const { competitionSeasons } = useCompetitionSeasons({
     competitionId: competitionLookup.id,
@@ -45,60 +53,60 @@ export default function EditCompetitionSeasonPage({
   const { submit, isSubmitting } =
     useCompetitionSeasonSubmit(competitionLookup);
 
-  if (!competition && isLoading) {
-    return <EntityLoading entity="competitionSeason" />;
-  }
-
-  if (!competition && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!competition) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!competitionSeason && isLoading) {
-    return <EntityLoading entity="competitionSeason" />;
-  }
-
-  if (!competitionSeason && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!competitionSeason) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
   return (
-    <TableFormLayout
-      title={getTitle("edit", "competitionSeason", `${competition.name}`)}
-      columns={1}
-      tableTitle="Season History"
-      table={
-        <CompetitionSeasonHistoryTable
-          competitionLookup={competitionLookup}
-          competitionSeasons={competitionSeasons}
-        />
-      }
-      form={
-        <CompetitionSeasonForm
-          mode="edit"
-          competitionSeason={competitionSeason}
-          loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              competitionSeasonId: competitionSeason.id,
-              payload,
-              onSuccess: () => {
-                router.push(
-                  `${ENTITY_CONFIG["competition"]["dashboardRoute"]}/${competitionLookup.slug}`,
-                );
-              },
-            })
-          }
-        />
-      }
-      backHref={`${ENTITY_CONFIG["competition"]["dashboardRoute"]}/${competitionLookup.slug}`}
-    />
+    <PageStateWrapper
+      entityKey="competition"
+      data={competition}
+      isLoading={isCompetitionLoading}
+      error={isCompetitionError}
+      onRetry={refetchCompetition}
+    >
+      {(readyCompetition) => (
+        <PageStateWrapper
+          entityKey="competitionSeason"
+          data={competitionSeason}
+          isLoading={isCompetitionSeasonLoading}
+          error={isCompetitionSeasonError}
+          onRetry={refetchCompetitionSeason}
+        >
+          {(readyCompetitionSeason) => (
+            <TableFormLayout
+              title={getTitle(
+                "edit",
+                "competitionSeason",
+                `${readyCompetition.name}`,
+              )}
+              columns={1}
+              tableTitle="Season History"
+              table={
+                <CompetitionSeasonHistoryTable
+                  competitionLookup={competitionLookup}
+                  competitionSeasons={competitionSeasons}
+                />
+              }
+              form={
+                <CompetitionSeasonForm
+                  mode="edit"
+                  competitionSeason={readyCompetitionSeason}
+                  loading={isSubmitting}
+                  onSubmit={(payload) =>
+                    submit({
+                      competitionSeasonId: readyCompetitionSeason.id,
+                      payload,
+                      onSuccess: () => {
+                        router.push(
+                          `${ENTITY_CONFIG["competition"]["dashboardRoute"]}/${competitionLookup.slug}`,
+                        );
+                      },
+                    })
+                  }
+                />
+              }
+              backHref={`${ENTITY_CONFIG["competition"]["dashboardRoute"]}/${competitionLookup.slug}`}
+            />
+          )}
+        </PageStateWrapper>
+      )}
+    </PageStateWrapper>
   );
 }

@@ -2,17 +2,19 @@
 
 import NationalityForm from "@/components/forms/nationalities/NationalityForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
-import { ROUTES } from "@/constants/routes";
+import { ENTITY_CONFIG } from "@/config/entities";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { useNationalitySubmit } from "@/hooks/dashboard/nationalities";
-import { useRouter } from "@/navigation";
 
 export default function CreateNationalityPage() {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { submit, isSubmitting } = useNationalitySubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["nationality"]["dashboardRoute"],
+  );
 
   return (
     <FormPageLayout
@@ -22,13 +24,11 @@ export default function CreateNationalityPage() {
         <NationalityForm
           mode="create"
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               payload,
-
-              onSuccess: () => {
-                router.push(ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE);
-              },
+              onSuccess: navigateBack,
             })
           }
         />

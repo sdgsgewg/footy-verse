@@ -3,16 +3,18 @@
 import PositionForm from "@/components/forms/positions/PositionForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { ENTITY_CONFIG } from "@/config/entities";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { usePositionSubmit } from "@/hooks/dashboard/positions";
-import { useRouter } from "@/navigation";
 
 export default function CreatePositionPage() {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { submit, isSubmitting } = usePositionSubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["position"]["dashboardRoute"],
+  );
 
   return (
     <FormPageLayout
@@ -22,12 +24,11 @@ export default function CreatePositionPage() {
         <PositionForm
           mode="create"
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               payload,
-              onSuccess: () => {
-                router.push(ENTITY_CONFIG["position"]["dashboardRoute"]);
-              },
+              onSuccess: navigateBack,
             })
           }
         />

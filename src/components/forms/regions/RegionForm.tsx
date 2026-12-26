@@ -16,20 +16,24 @@ interface Props {
   region?: RegionEditResponse;
 
   loading?: boolean;
+  disableGuard?: boolean;
 
   onSubmit: (payload: FormData) => void;
 }
 
-const RegionForm = ({ mode, region, loading = false, onSubmit }: Props) => {
-  const tLabels = useTranslations("dashboard.regions.form.labels");
-
-  const tPlaceholders = useTranslations("dashboard.regions.form.placeholders");
+const RegionForm = ({
+  mode,
+  region,
+  loading = false,
+  disableGuard = false,
+  onSubmit,
+}: Props) => {
+  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
+    useCrudFormTranslations("region");
 
   const tRegionType = useTranslations(
     "dashboard.regions.form.options.regionType",
   );
-
-  const { tCommonLabels, tCommonPlaceholders } = useCrudFormTranslations();
 
   const form = useRegionForm(region, onSubmit);
 
@@ -102,7 +106,7 @@ const RegionForm = ({ mode, region, loading = false, onSubmit }: Props) => {
   };
 
   return (
-    <FormWrapper isDirty={isDirty}>
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
       <FormHeader loading={loading} mode={mode} canSubmit={canSubmit} />
 
       <SideBySideFormContentWrapper

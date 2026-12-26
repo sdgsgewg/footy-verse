@@ -1,61 +1,61 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { RegionLookupResponse } from "@/types/region";
 import { useRegionEdit, useRegionSubmit } from "@/hooks/dashboard/regions";
 import RegionForm from "@/components/forms/regions/RegionForm";
-import { useRouter } from "@/navigation";
 import { ENTITY_CONFIG } from "@/config/entities";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   regionLookup: RegionLookupResponse;
 }
 
 const EditRegionPage = ({ regionLookup }: Props) => {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { region, isLoading, error, refetch } = useRegionEdit(regionLookup.id);
 
   const { submit, isSubmitting } = useRegionSubmit();
 
-  if (!region && isLoading) {
-    return <EntityLoading entity="region" />;
-  }
-
-  if (!region && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!region) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["region"]["dashboardRoute"],
+  );
 
   return (
-    <FormPageLayout
-      title={getTitle("edit", "region")}
-      formSize="large"
-      form={
-        <RegionForm
-          mode="edit"
-          region={region}
-          loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              id: region.id,
-              payload,
-              onSuccess: () => {
-                router.push(ENTITY_CONFIG["region"]["dashboardRoute"]);
-              },
-            })
+    <PageStateWrapper
+      entityKey="region"
+      data={region}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyRegion) => (
+        <FormPageLayout
+          title={getTitle("edit", "region")}
+          formSize="large"
+          form={
+            <RegionForm
+              mode="edit"
+              region={readyRegion}
+              loading={isSubmitting}
+              disableGuard={disableGuard}
+              onSubmit={(payload) =>
+                submit({
+                  id: regionLookup.id,
+                  payload,
+                  onSuccess: () => {
+                    navigateBack();
+                  },
+                })
+              }
+            />
           }
         />
-      }
-    />
+      )}
+    </PageStateWrapper>
   );
 };
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import FormHeader from "../base/FormHeader";
 import FormWrapper from "../base/FormWrapper";
 import { DateField, ImageField, SelectField, TextField } from "../fields";
@@ -16,6 +15,7 @@ interface Props {
   confederation?: ConfederationEditResponse;
 
   loading?: boolean;
+  disableGuard?: boolean;
 
   onSubmit: (payload: FormData) => void;
 }
@@ -24,15 +24,11 @@ const ConfederationForm = ({
   mode,
   confederation,
   loading = false,
+  disableGuard = false,
   onSubmit,
 }: Props) => {
-  const tLabels = useTranslations("dashboard.confederations.form.labels");
-
-  const tPlaceholders = useTranslations(
-    "dashboard.confederations.form.placeholders",
-  );
-
-  const { tCommonLabels, tCommonPlaceholders } = useCrudFormTranslations();
+  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
+    useCrudFormTranslations("confederation");
 
   const form = useConfederationForm(confederation, onSubmit);
 
@@ -135,7 +131,7 @@ const ConfederationForm = ({
   };
 
   return (
-    <FormWrapper isDirty={isDirty}>
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
       <FormHeader loading={loading} mode={mode} canSubmit={canSubmit} />
 
       <SideBySideFormContentWrapper

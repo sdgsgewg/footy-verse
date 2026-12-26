@@ -1,7 +1,5 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import ClubDetailPageLayout from "@/components/layout/detail-page/ClubDetailPageLayout";
 import { useClubDetail } from "@/hooks/dashboard/clubs";
 import { ClubLookupResponse } from "@/types/club";
@@ -11,6 +9,7 @@ import SectionHeader from "@/components/players/sections/SectionHeader";
 import { useTranslations } from "next-intl";
 import ClubSummary from "@/components/dashboard/clubs/summary/ClubSummary";
 import { useClubTeamActions } from "@/hooks/dashboard/club-teams";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   clubLookup: ClubLookupResponse;
@@ -27,23 +26,6 @@ const ClubDetailPage = ({ clubLookup, returnTo }: Props) => {
   });
 
   const { handleUpsert: handleUpsertClubTeam } = useClubTeamActions(clubLookup);
-
-  // Initial request is still loading and no cached club data is available yet.
-  if (!club && isLoading) {
-    return <EntityLoading entity="club" />;
-  }
-
-  // Initial request failed before any club data could be loaded.
-  if (!club && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  // Fallback: no club data is available even though loading has finished.
-  if (!club) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  const summary = <ClubSummary summary={club} />;
 
   const content = (
     <>
@@ -62,15 +44,23 @@ const ClubDetailPage = ({ clubLookup, returnTo }: Props) => {
     </>
   );
 
-  const { shortName } = club;
-
   return (
-    <ClubDetailPageLayout
-      title={shortName}
-      summary={summary}
-      content={content}
-      returnTo={returnTo}
-    />
+    <PageStateWrapper
+      entityKey="club"
+      data={club}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyClub) => (
+        <ClubDetailPageLayout
+          title={readyClub.shortName}
+          summary={<ClubSummary summary={readyClub} />}
+          content={content}
+          returnTo={returnTo}
+        />
+      )}
+    </PageStateWrapper>
   );
 };
 

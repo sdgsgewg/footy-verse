@@ -15,11 +15,18 @@ interface Props {
   position?: PositionEditResponse;
 
   loading?: boolean;
+  disableGuard?: boolean;
 
   onSubmit: (payload: UpsertPositionInput) => void;
 }
 
-const PositionForm = ({ mode, position, loading = false, onSubmit }: Props) => {
+const PositionForm = ({
+  mode,
+  position,
+  loading = false,
+  disableGuard = false,
+  onSubmit,
+}: Props) => {
   const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
     useCrudFormTranslations("position");
 
@@ -33,7 +40,7 @@ const PositionForm = ({ mode, position, loading = false, onSubmit }: Props) => {
     usePositionCategoryOptions();
 
   return (
-    <FormWrapper isDirty={isDirty}>
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
       <form
         onSubmit={(event) => {
           event.preventDefault();

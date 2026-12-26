@@ -1,11 +1,10 @@
 "use client";
 
-import EntityLoading from "@/components/feedback/loading/EntityLoading";
-import ErrorState from "@/components/feedback/ErrorState";
 import { ClubLookupResponse } from "@/types/club";
 import { ClubTeamLookupResponse } from "@/types/club-team";
 import { useClubTeamSummary } from "@/hooks/dashboard/club-teams";
 import ClubTeamDetailPageLayout from "@/components/layout/detail-page/ClubTeamDetailPageLayout";
+import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
 interface Props {
   clubLookup: ClubLookupResponse;
@@ -23,23 +22,21 @@ const ClubTeamDetailPage = ({
     teamId: clubTeamLookup.id,
   });
 
-  if (!clubTeamSummary && isLoading) {
-    return <EntityLoading entity="clubTeam" />;
-  }
-
-  if (!clubTeamSummary && error) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
-  if (!clubTeamSummary) {
-    return <ErrorState onRetry={() => void refetch()} />;
-  }
-
   return (
-    <ClubTeamDetailPageLayout
-      clubTeamSummary={clubTeamSummary}
-      returnTo={returnTo}
-    />
+    <PageStateWrapper
+      entityKey="clubTeam"
+      data={clubTeamSummary}
+      isLoading={isLoading}
+      error={error}
+      onRetry={refetch}
+    >
+      {(readyClubTeamSummary) => (
+        <ClubTeamDetailPageLayout
+          clubTeamSummary={readyClubTeamSummary}
+          returnTo={returnTo}
+        />
+      )}
+    </PageStateWrapper>
   );
 };
 

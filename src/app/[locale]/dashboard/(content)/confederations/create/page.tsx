@@ -2,17 +2,19 @@
 
 import ConfederationForm from "@/components/forms/confederations/ConfederationForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
-import { ROUTES } from "@/constants/routes";
+import { ENTITY_CONFIG } from "@/config/entities";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { useConfederationSubmit } from "@/hooks/dashboard/confederations";
-import { useRouter } from "@/navigation";
 
 export default function CreateConfederationPage() {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { submit, isSubmitting } = useConfederationSubmit();
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["confederation"]["dashboardRoute"],
+  );
 
   return (
     <FormPageLayout
@@ -22,12 +24,11 @@ export default function CreateConfederationPage() {
         <ConfederationForm
           mode="create"
           loading={isSubmitting}
+          disableGuard={disableGuard}
           onSubmit={(payload) =>
             submit({
               payload,
-              onSuccess: () => {
-                router.push(ROUTES.DASHBOARD.CONTENT.CONFEDERATIONS.BASE);
-              },
+              onSuccess: navigateBack,
             })
           }
         />

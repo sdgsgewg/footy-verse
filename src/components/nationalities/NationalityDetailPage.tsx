@@ -36,9 +36,11 @@ const NationalityDetailPage = ({ nationalityLookup }: Props) => {
 
   const { filters, updateFilter } = useGroupedPlayerFilter();
 
-  const { nationalTeams, loading: isNationalTeamsLoading } = useNationalTeams({
-    nationId: nationalityLookup.id,
-  });
+  const { nationalTeams, isLoading: isNationalTeamsLoading } = useNationalTeams(
+    {
+      nationId: nationalityLookup.id,
+    },
+  );
 
   const seniorTeam = nationalTeams.find(
     (team) => team.ageGroup === AgeGroup.SENIOR,
