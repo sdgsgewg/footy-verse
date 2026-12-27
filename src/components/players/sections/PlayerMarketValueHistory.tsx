@@ -1,6 +1,5 @@
 import SectionHeader from "./SectionHeader";
 import { PlayerLookupResponse } from "@/types/player";
-import { usePlayerMarketValues } from "@/hooks/dashboard/player-market-values";
 import PlayerMarketValueHistoryTable from "../table/PlayerMarketValueHistoryTable";
 import { usePathname } from "@/navigation";
 import { isDashboardPath } from "@/lib/utils/navigation";
@@ -17,10 +16,6 @@ const PlayerMarketValueHistory = ({ playerLookup }: Props) => {
 
   const { tTable } = useDashboardTranslations("playerMarketValue");
 
-  const { playerMarketValues, isLoading } = usePlayerMarketValues({
-    playerId: playerLookup.id,
-  });
-
   const { handleUpsert } = usePlayerMarketValueActions(playerLookup);
 
   return (
@@ -31,10 +26,7 @@ const PlayerMarketValueHistory = ({ playerLookup }: Props) => {
         <SectionHeader title={tTable("title")} />
       )}
 
-      <PlayerMarketValueHistoryTable
-        playerMarketValues={playerMarketValues}
-        loading={isLoading}
-      />
+      <PlayerMarketValueHistoryTable playerLookup={playerLookup} />
     </section>
   );
 };

@@ -20,6 +20,7 @@ import { useDashboardTranslations } from "@/hooks/translations";
 interface Props {
   playerMarketValues?: PlayerMarketValueEditResponse[];
   loading?: boolean;
+  isInitialLoading?: boolean;
   disableGuard?: boolean;
   onSubmit: (payload: UpsertPlayerMarketValueInput) => void;
 }
@@ -27,6 +28,7 @@ interface Props {
 const PlayerMarketValueForm = ({
   playerMarketValues,
   loading = false,
+  isInitialLoading = false,
   disableGuard = false,
   onSubmit,
 }: Props) => {
@@ -86,9 +88,10 @@ const PlayerMarketValueForm = ({
 
                   return (
                     <DynamicTableSection
-                      title={tForm("title")}
-                      noData={tForm("noData")}
+                      tForm={tForm}
                       itemCount={itemCount}
+                      loading={isInitialLoading}
+                      columnCount={2}
                       minItems={minItems}
                       maxItems={maxItems}
                       canAdd={isAllFieldsFilled}

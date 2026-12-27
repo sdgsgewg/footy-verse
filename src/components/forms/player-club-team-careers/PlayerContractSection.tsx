@@ -129,7 +129,7 @@ export default function PlayerContractSection({
               >
                 {itemCount === 0 ? (
                   <EmptyFormState
-                    namespace={`${namespace}.contracts`}
+                    tForm={tForm}
                     canAdd={canAdd}
                     handleAdd={handleAdd}
                   />

@@ -2,7 +2,6 @@
 
 import { useNationalityDetail } from "@/hooks/dashboard/nationalities";
 import { NationalityLookupResponse } from "@/types/nationality";
-import { useNationalTeams } from "@/hooks/national-teams";
 import NationalityDetailPageLayout from "@/components/layout/detail-page/NationalityDetailPageLayout";
 import SectionHeader from "@/components/players/sections/SectionHeader";
 import { NationalTeamTable } from "@/components/dashboard/nationalities/table";
@@ -24,10 +23,6 @@ const NationalityDetailPage = ({ nationalityLookup, returnTo }: Props) => {
     nationalityLookup.id,
   );
 
-  const { nationalTeams } = useNationalTeams({
-    nationId: nationalityLookup.id,
-  });
-
   const { handleUpsert: handleUpsertNationalTeam } =
     useNationalTeamActions(nationalityLookup);
 
@@ -38,11 +33,7 @@ const NationalityDetailPage = ({ nationalityLookup, returnTo }: Props) => {
           title={tNationalTeamTable("title")}
           onUpsert={handleUpsertNationalTeam}
         />
-        <NationalTeamTable
-          nationalityLookup={nationalityLookup}
-          nationalTeams={nationalTeams}
-          showActions
-        />
+        <NationalTeamTable nationalityLookup={nationalityLookup} showActions />
       </section>
     </>
   );

@@ -28,12 +28,16 @@ import {
 interface Props {
   nationalTeams?: NationalTeamEditResponse[];
   loading?: boolean;
+  isInitialLoading?: boolean;
+  disableGuard?: boolean;
   onSubmit: (payload: UpsertNationalTeamsInput) => void;
 }
 
 const NationalTeamForm = ({
   nationalTeams,
   loading = false,
+  isInitialLoading = false,
+  disableGuard = false,
   onSubmit,
 }: Props) => {
   const { t } = useCommonTranslations();
@@ -51,7 +55,7 @@ const NationalTeamForm = ({
   const teamTypeOptions = getNationalTeamTypeOptions(t);
 
   return (
-    <FormWrapper isDirty={isDirty}>
+    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -94,6 +98,7 @@ const NationalTeamForm = ({
                     }
 
                     field.pushValue({
+                      id: null,
                       gender: null,
                       age_group: null,
                       team_type: null,
@@ -102,9 +107,10 @@ const NationalTeamForm = ({
 
                   return (
                     <DynamicTableSection
-                      title={tForm("title")}
-                      noData={tForm("noData")}
+                      tForm={tForm}
                       itemCount={itemCount}
+                      loading={isInitialLoading}
+                      columnCount={3}
                       minItems={minItems}
                       maxItems={maxItems}
                       canAdd={isAllFieldsFilled}

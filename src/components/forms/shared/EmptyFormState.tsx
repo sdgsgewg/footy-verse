@@ -1,22 +1,21 @@
 import { Button } from "@/components/ui/button";
 import { useCommonTranslations } from "@/hooks/translations";
+import { Translate } from "@/types/translate";
 import { Hash, LucideIcon, Plus } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 interface Props {
-  namespace: string;
+  tForm: Translate;
   icon?: LucideIcon;
   canAdd: boolean;
   handleAdd: () => void;
 }
 
 const EmptyFormState = ({
-  namespace,
+  tForm,
   icon: Icon = Hash,
   canAdd,
   handleAdd,
 }: Props) => {
-  const tForm = useTranslations(namespace);
   const { tCommonActions } = useCommonTranslations();
 
   return (

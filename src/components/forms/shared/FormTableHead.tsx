@@ -13,9 +13,9 @@ export default function FormTableHead({
   className,
 }: FormTableHeadProps) {
   return (
-    <TableHead className={cn("flex gap-1 font-semibold", className)}>
+    <TableHead className={cn("font-semibold", className)}>
       {label}
-      {required && <span className="text-destructive">*</span>}
+      {required && <span className="text-destructive ms-1">*</span>}
     </TableHead>
   );
 }

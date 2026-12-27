@@ -69,11 +69,12 @@ export default function UpsertClubTeamPage({ clubLookup }: Props) {
                 <ClubTeamForm
                   clubTeams={readyClubTeamsForEdit}
                   loading={isSubmitting}
+                  isInitialLoading={isClubTeamsForEditLoading}
                   disableGuard={disableGuard}
                   onSubmit={(payload) =>
                     submit({
                       payload,
-                      onSuccess: () => navigateBack,
+                      onSuccess: navigateBack,
                     })
                   }
                 />

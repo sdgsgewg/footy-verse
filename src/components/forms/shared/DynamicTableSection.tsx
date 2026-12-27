@@ -13,12 +13,17 @@ import {
 
 import FormSection from "../base/FormSection";
 import { useCommonTranslations } from "@/hooks/translations";
+import EmptyFormState from "./EmptyFormState";
+import { Translate } from "@/types/translate";
 
 interface DynamicTableSectionProps {
-  title: string;
-  noData: string;
+  tForm: Translate;
 
   itemCount: number;
+
+  loading?: boolean;
+  skeletonRows?: number;
+  columnCount: number;
 
   minItems?: number;
   maxItems?: number;
@@ -37,9 +42,11 @@ interface DynamicTableSectionProps {
 }
 
 export default function DynamicTableSection({
-  title,
-  noData,
+  tForm,
   itemCount,
+  loading = false,
+  skeletonRows = 3,
+  columnCount,
   minItems = 0,
   maxItems,
   canAdd = true,
@@ -57,12 +64,15 @@ export default function DynamicTableSection({
   const canRemove = itemCount > minItems;
 
   const modifiedTitle =
-    minItems > 0 ? `${title} (min ${minItems})` : `${title} (optional)`;
+    minItems > 0
+      ? `${tForm("title")} (min ${minItems})`
+      : `${tForm("title")} (optional)`;
 
   return (
     <FormSection
       title={modifiedTitle}
       action={
+        !loading &&
         itemCount > 0 && (
           <Button
             type="button"
@@ -77,18 +87,36 @@ export default function DynamicTableSection({
         )
       }
     >
-      {itemCount === 0 ? (
-        <div className="rounded-xl border border-dashed p-6 text-center">
-          {noData}
-          {canAddMore && (
-            <div className="mt-4">
-              <Button type="button" onClick={onAdd}>
-                <Plus className="mr-2 h-4 w-4" />
-                {tCommonActions("add")}
-              </Button>
-            </div>
-          )}
+      {loading ? (
+        <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
+          <Table>
+            <TableHeader className="bg-muted/50">
+              <TableRow>
+                <TableHead className="w-12 text-center font-semibold">
+                  #
+                </TableHead>
+
+                {header}
+
+                <TableHead className="w-16 text-center font-semibold" />
+              </TableRow>
+            </TableHeader>
+
+            <TableBody>
+              {Array.from({ length: skeletonRows }, (_, index) => (
+                <TableRow key={index}>
+                  {Array.from({ length: columnCount + 2 }, (_, cellIndex) => (
+                    <TableCell key={cellIndex} className="align-top py-4">
+                      <div className="h-4 w-full animate-pulse rounded-md bg-muted" />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
+      ) : itemCount === 0 ? (
+        <EmptyFormState tForm={tForm} canAdd={canAdd} handleAdd={onAdd} />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
           <Table>

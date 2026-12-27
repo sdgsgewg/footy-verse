@@ -21,6 +21,7 @@ import { useDashboardTranslations } from "@/hooks/translations";
 interface Props {
   clubTeams?: ClubTeamEditResponse[];
   loading?: boolean;
+  isInitialLoading?: boolean;
   disableGuard?: boolean;
   onSubmit: (payload: UpsertClubTeamsInput) => void;
 }
@@ -28,17 +29,20 @@ interface Props {
 const ClubTeamForm = ({
   clubTeams,
   loading = false,
+  isInitialLoading = false,
   disableGuard = false,
   onSubmit,
 }: Props) => {
   const t = useTranslations();
-
   const { tForm, tLabels, tPlaceholders } =
     useDashboardTranslations("clubTeam");
 
   const arrayFieldName = "clubTeams";
 
-  const form = useClubTeamForm({ clubTeams, onSubmit });
+  const form = useClubTeamForm({
+    clubTeams,
+    onSubmit,
+  });
 
   const { isDirty, canSubmit } = useCrudFormState({ form });
 
@@ -74,13 +78,22 @@ const ClubTeamForm = ({
 
                   const canAdd = maxItems === undefined || itemCount < maxItems;
 
-                  const isAllFieldsFilled = items.every(
-                    (item) =>
+                  const isAllFieldsFilled = items.every((item) => {
+                    const hasRequiredFields =
                       item.gender != null &&
                       item.gender !== "" &&
                       item.squad_type != null &&
-                      item.squad_type !== "",
-                  );
+                      item.squad_type !== "";
+
+                    const isAcademy = item.squad_type === SquadType.ACADEMY;
+
+                    const hasRequiredAgeGroup =
+                      item.age_group != null && item.age_group !== "";
+
+                    return (
+                      hasRequiredFields && (!isAcademy || hasRequiredAgeGroup)
+                    );
+                  });
 
                   const handleAdd = () => {
                     if (!canAdd || (itemCount > 0 && !isAllFieldsFilled)) {
@@ -88,6 +101,7 @@ const ClubTeamForm = ({
                     }
 
                     field.pushValue({
+                      id: null,
                       gender: null,
                       squad_type: null,
                       age_group: null,
@@ -96,9 +110,10 @@ const ClubTeamForm = ({
 
                   return (
                     <DynamicTableSection
-                      title={tForm("title")}
-                      noData={tForm("noData")}
+                      tForm={tForm}
                       itemCount={itemCount}
+                      loading={isInitialLoading}
+                      columnCount={3}
                       minItems={minItems}
                       maxItems={maxItems}
                       canAdd={isAllFieldsFilled}

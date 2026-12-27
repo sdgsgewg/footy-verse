@@ -155,7 +155,7 @@ export default function PlayerShirtNumberSection({
               >
                 {itemCount === 0 ? (
                   <EmptyFormState
-                    namespace={`${namespace}.shirtNumbers`}
+                    tForm={tForm}
                     canAdd={canAdd}
                     handleAdd={handleAdd}
                   />

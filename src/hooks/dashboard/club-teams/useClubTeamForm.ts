@@ -18,15 +18,8 @@ interface UseClubTeamFormOptions {
   onSubmit: (payload: UpsertClubTeamsInput) => void;
 }
 
-const createEmptyClubTeam = (): ClubTeamFormValues["clubTeams"][number] => ({
-  id: null,
-  gender: null,
-  squad_type: null,
-  age_group: null,
-});
-
 const createEmptyForm = (): ClubTeamFormValues => ({
-  clubTeams: [createEmptyClubTeam()],
+  clubTeams: [],
 });
 
 function mapClubTeams(clubTeams: ClubTeamEditResponse[]): ClubTeamFormValues {
