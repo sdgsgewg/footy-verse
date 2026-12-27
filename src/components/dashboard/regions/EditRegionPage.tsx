@@ -46,9 +46,7 @@ const EditRegionPage = ({ regionLookup }: Props) => {
                 submit({
                   id: regionLookup.id,
                   payload,
-                  onSuccess: () => {
-                    navigateBack();
-                  },
+                  onSuccess: navigateBack,
                 })
               }
             />

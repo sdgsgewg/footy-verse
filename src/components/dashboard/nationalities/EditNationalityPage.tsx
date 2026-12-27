@@ -51,9 +51,7 @@ const EditNationalityPage = ({ nationalityLookup }: Props) => {
                 submit({
                   id: readyNationality.id,
                   payload,
-                  onSuccess: () => {
-                    navigateBack();
-                  },
+                  onSuccess: navigateBack,
                 })
               }
             />

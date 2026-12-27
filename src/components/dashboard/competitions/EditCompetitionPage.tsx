@@ -51,9 +51,7 @@ export default function EditCompetitionPage({ competitionLookup }: Props) {
                 submit({
                   id: competitionLookup.id,
                   payload,
-                  onSuccess: () => {
-                    navigateBack();
-                  },
+                  onSuccess: navigateBack,
                 })
               }
             />

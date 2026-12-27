@@ -51,9 +51,7 @@ const EditConfederationPage = ({ confederationLookup }: Props) => {
                 submit({
                   id: confederationLookup.id,
                   payload,
-                  onSuccess: () => {
-                    navigateBack();
-                  },
+                  onSuccess: navigateBack,
                 })
               }
             />
