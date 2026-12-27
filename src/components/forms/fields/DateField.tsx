@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { AnyFieldApi } from "@tanstack/react-form";
 import { CalendarDays, X } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -16,6 +16,7 @@ import {
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 
 import { cn } from "@/lib/utils";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface DateFieldProps {
   field: AnyFieldApi;
@@ -54,7 +55,7 @@ export default function DateField({
   hideLabel = false,
 }: DateFieldProps) {
   const locale = useLocale();
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   const [open, setOpen] = useState(false);
 

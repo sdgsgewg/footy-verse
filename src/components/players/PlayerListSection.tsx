@@ -8,7 +8,7 @@ import PlayerListSkeleton from "./PlayerListSkeleton";
 import type { GroupedPlayerListItem } from "@/types/player";
 
 import type { TeamType } from "@/enums/TeamType";
-import { useTranslations } from "next-intl";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   teamType: TeamType;
@@ -28,8 +28,7 @@ export default function PlayerListSection({
   error,
   onRetry,
 }: Props) {
-  const tCommonStates = useTranslations("common.states");
-  const tEntities = useTranslations("entities");
+  const { tCommonStates, tEntities } = useCommonTranslations();
 
   const modifiedEntity = tEntities("player").toLocaleLowerCase();
 

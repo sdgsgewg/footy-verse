@@ -1,7 +1,6 @@
-import React from "react";
 import { Button } from "../../ui/button";
-import { useTranslations } from "next-intl";
 import { Edit, Plus } from "lucide-react";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   title: string;
@@ -10,7 +9,7 @@ interface Props {
 }
 
 const SectionHeader = ({ title, onAdd, onUpsert }: Props) => {
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   return (
     <div className="flex items-center justify-between bg-foreground/80 px-4 py-2 uppercase mb-1">

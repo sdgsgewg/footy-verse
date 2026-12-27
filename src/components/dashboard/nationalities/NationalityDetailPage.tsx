@@ -5,11 +5,11 @@ import { NationalityLookupResponse } from "@/types/nationality";
 import { useNationalTeams } from "@/hooks/national-teams";
 import NationalityDetailPageLayout from "@/components/layout/detail-page/NationalityDetailPageLayout";
 import SectionHeader from "@/components/players/sections/SectionHeader";
-import { useTranslations } from "next-intl";
 import { NationalTeamTable } from "@/components/dashboard/nationalities/table";
 import NationalitySummary from "@/components/dashboard/nationalities/summary/NationalitySummary";
 import { useNationalTeamActions } from "@/hooks/dashboard/national-teams";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   nationalityLookup: NationalityLookupResponse;
@@ -17,7 +17,8 @@ interface Props {
 }
 
 const NationalityDetailPage = ({ nationalityLookup, returnTo }: Props) => {
-  const tNationalTeamTable = useTranslations("dashboard.nationalTeams.table");
+  const { tTable: tNationalTeamTable } =
+    useDashboardTranslations("nationalTeam");
 
   const { nationality, isLoading, error, refetch } = useNationalityDetail(
     nationalityLookup.id,

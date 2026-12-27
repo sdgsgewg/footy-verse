@@ -1,7 +1,7 @@
-import { useTranslations } from "next-intl";
 import { SearchFilter } from "@/components/shared/filter";
 import { CompetitionFilter } from "@/types/competition";
 import { CompetitionFilterContent } from "@/components/competitions/filter";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface CompetitionFiltersProps {
   filters: CompetitionFilter;
@@ -17,7 +17,7 @@ const CompetitionFilters = ({
   updateFilter,
   isSearching,
 }: CompetitionFiltersProps) => {
-  const tCommon = useTranslations("common");
+  const { tCommon } = useCommonTranslations();
 
   return (
     <div className="flex flex-col gap-4">

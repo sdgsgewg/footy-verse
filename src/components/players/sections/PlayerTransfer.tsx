@@ -1,15 +1,15 @@
-import { useTranslations } from "next-intl";
 import SectionHeader from "./SectionHeader";
 import { PlayerTransferHistoryTable } from "../table";
 import { PlayerLookupResponse } from "@/types/player";
 import { usePlayerTransfers } from "@/hooks/dashboard/player-transfers";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
 }
 
 const PlayerTransfer = ({ playerLookup }: Props) => {
-  const tTransferTable = useTranslations("dashboard.playerTransfers.table");
+  const { tTable } = useDashboardTranslations("playerTransfer");
 
   const { playerTransfers, loading } = usePlayerTransfers({
     playerId: playerLookup.id,
@@ -17,7 +17,7 @@ const PlayerTransfer = ({ playerLookup }: Props) => {
 
   return (
     <section>
-      <SectionHeader title={tTransferTable("title")} />
+      <SectionHeader title={tTable("title")} />
       <PlayerTransferHistoryTable
         playerTransfers={playerTransfers}
         loading={loading}

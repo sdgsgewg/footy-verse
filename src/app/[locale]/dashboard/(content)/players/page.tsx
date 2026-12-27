@@ -9,14 +9,17 @@ import { usePlayerActions, usePlayers } from "@/hooks/dashboard/players";
 import usePlayerFilter from "@/hooks/players/usePlayerFilter";
 import { isLikelyConnectionError } from "@/lib/utils/connection-error";
 import { createSortHandler } from "@/lib/utils/crud";
-import { useTranslations } from "next-intl";
 import { useCrudFilterDialog } from "@/hooks/crud/useCrudFilterDialog";
 import { PlayerFilter } from "@/types/player";
 import PlayerFilterContent from "@/components/players/filter/PlayerFilterContent";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
-export default function PlayersManagementPage() {
-  const tCommon = useTranslations("common");
-  const tColumn = useTranslations("dashboard.players.table.columns");
+export default function Page() {
+  const { tCommon } = useCommonTranslations();
+  const { tTableColumns } = useDashboardTranslations("player");
 
   const { getTitle } = useCrudPageTitle();
 
@@ -64,11 +67,11 @@ export default function PlayersManagementPage() {
 
   const columns = createPlayerColumns(
     {
-      player: tColumn("player"),
-      dob: tColumn("dob"),
-      club: tColumn("club"),
-      nationality: tColumn("nationality"),
-      marketValue: tColumn("marketValue"),
+      player: tTableColumns("player"),
+      dob: tTableColumns("dob"),
+      club: tTableColumns("club"),
+      nationality: tTableColumns("nationality"),
+      marketValue: tTableColumns("marketValue"),
     },
     ["player", "dob", "club", "nationality", "marketValue"],
   );

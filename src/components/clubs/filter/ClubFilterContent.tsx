@@ -2,8 +2,8 @@
 
 import { ComboboxField } from "@/components/shared/fields";
 import { useNationalityOptions } from "@/hooks/nationalities";
+import { useDashboardTranslations } from "@/hooks/translations";
 import { ClubFilter } from "@/types/club";
-import { useTranslations } from "next-intl";
 
 interface ClubFilterContentProps {
   filters: ClubFilter;
@@ -19,10 +19,9 @@ export default function ClubFilterContent({
   updateFilter,
   showLabel = false,
 }: ClubFilterContentProps) {
-  const tLabels = useTranslations("dashboard.clubs.form.labels");
-  const tPlaceholders = useTranslations("dashboard.clubs.form.placeholders");
+  const { tLabels, tPlaceholders } = useDashboardTranslations("club");
 
-  const { nationalityOptions, loading: isNationalityLoading } =
+  const { nationalityOptions, loading: isNationalityOptionsLoading } =
     useNationalityOptions();
 
   return (
@@ -33,7 +32,7 @@ export default function ClubFilterContent({
         name={`nationality`}
         entityKey="nationality"
         options={nationalityOptions}
-        loading={isNationalityLoading}
+        loading={isNationalityOptionsLoading}
         placeholder={tPlaceholders("nation")}
         value={filters.nationId || null}
         onChange={(value) => updateFilter("nationId", value)}

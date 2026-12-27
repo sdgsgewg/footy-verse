@@ -1,11 +1,12 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { formatLocaleDate } from "@/lib/utils/date";
 import { DataColumn } from "@/types/table";
 import { DataTable } from "@/components/shared/tables/DataTable";
 import { ClubImageLabel } from "@/components/shared/tables/cells";
 import { PlayerClubTeamShirtNumberListItem } from "@/types/player-shirt-number";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   playerClubTeamShirtNumbers: PlayerClubTeamShirtNumberListItem[];
@@ -16,14 +17,14 @@ const PlayerClubTeamShirtNumberHistoryTable = ({
   playerClubTeamShirtNumbers,
   loading,
 }: Props) => {
-  const tColumn = useTranslations("dashboard.playerShirtNumbers.table.columns");
+  const { tTableColumns } = useDashboardTranslations("playerShirtNumber");
 
   const locale = useLocale();
 
   const columns: DataColumn<PlayerClubTeamShirtNumberListItem>[] = [
     {
       key: "clubTeam",
-      label: tColumn("clubTeam"),
+      label: tTableColumns("clubTeam"),
 
       render: (psn) => (
         <ClubImageLabel
@@ -35,19 +36,19 @@ const PlayerClubTeamShirtNumberHistoryTable = ({
 
     {
       key: "shirtNumber",
-      label: tColumn("shirtNumber"),
+      label: tTableColumns("shirtNumber"),
       render: (psn) => psn.shirtNumber,
     },
 
     {
       key: "startDate",
-      label: tColumn("startDate"),
+      label: tTableColumns("startDate"),
       render: (psn) => formatLocaleDate(psn.startDate, locale),
     },
 
     {
       key: "endDate",
-      label: tColumn("endDate"),
+      label: tTableColumns("endDate"),
       render: (psn) =>
         psn.endDate ? formatLocaleDate(psn.endDate, locale) : "-",
     },

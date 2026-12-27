@@ -2,18 +2,15 @@
 
 import { TextField } from "../fields";
 import { usePositionCategoryForm } from "@/hooks/dashboard/position-categories";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 import CrudListPageForm from "@/components/templates/crud/CrudListPageForm";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   form: ReturnType<typeof usePositionCategoryForm>["form"];
-
   loading?: boolean;
-
   isEditing: boolean;
-
   buttonText: string;
-
   resetForm: () => void;
 }
 
@@ -24,8 +21,7 @@ const PositionCategoryForm = ({
   buttonText,
   resetForm,
 }: Props) => {
-  const { tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("positionCategory");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
 
   const { isDirty, canSubmit } = useCrudFormState({
     form,

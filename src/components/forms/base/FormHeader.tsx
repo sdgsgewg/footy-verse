@@ -1,8 +1,8 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Pencil, Plus, Save } from "lucide-react";
-import { useTranslations } from "next-intl";
 import { FormMode } from "@/types/form";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   loading?: boolean;
@@ -12,9 +12,7 @@ interface Props {
 }
 
 const FormHeader = ({ loading = false, mode, canSubmit, onSubmit }: Props) => {
-  const tCommonStates = useTranslations("common.states");
-  const tCommonActions = useTranslations("common.actions");
-  const tCommonUi = useTranslations("common.ui");
+  const { tCommonActions, tCommonStates, tCommonUi } = useCommonTranslations();
 
   const buttonText = loading ? tCommonStates("saving") : tCommonActions("save");
 

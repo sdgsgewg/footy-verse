@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
+import { useCommonTranslations } from "@/hooks/translations";
 import { Plus } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 interface Props {
   title: string;
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const SubsectionHeader = ({ title, onAdd }: Props) => {
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   return (
     <div className="flex items-center justify-between bg-foreground/60 px-4 py-1 uppercase mb-1">

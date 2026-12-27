@@ -13,12 +13,12 @@ import {
   PlayerActiveFiltersBar,
   PlayerFilters,
 } from "@/components/public/players";
+import { useCommonTranslations } from "@/hooks/translations";
 
 export default function Page() {
   const t = useTranslations("public.players");
 
-  const tCommonStates = useTranslations("common.states");
-  const tEntities = useTranslations("entities");
+  const { tCommonStates, tEntities } = useCommonTranslations();
 
   const {
     filters,

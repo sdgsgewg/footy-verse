@@ -1,8 +1,8 @@
 import { FormWrapper } from "@/components/forms/base";
 import { Button } from "@/components/ui/button";
+import { useCommonTranslations } from "@/hooks/translations";
 import { CrudListPageFormProps } from "@/types/crud";
 import { Edit2, Plus, Save, X } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 export default function CrudListPageForm({
   children,
@@ -14,8 +14,7 @@ export default function CrudListPageForm({
   canSubmit,
   onSubmit,
 }: CrudListPageFormProps) {
-  const tCommonActions = useTranslations("common.actions");
-  const tCommonUi = useTranslations("common.ui");
+  const { tCommonActions, tCommonUi } = useCommonTranslations();
 
   return (
     <div className="lg:col-span-4 space-y-6">

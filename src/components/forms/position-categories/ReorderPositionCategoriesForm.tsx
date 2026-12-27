@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useTranslations } from "next-intl";
 
 import { FormContentWrapper, FormHeader, FormWrapper } from "../base";
 
@@ -15,6 +14,7 @@ import {
 import { ReorderPositionCategoriesInput } from "@/types/position-category";
 
 import { useCrudFormState } from "@/hooks/crud";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   loading?: boolean;
@@ -25,7 +25,7 @@ const ReorderPositionCategoriesForm = ({
   loading = false,
   onSubmit,
 }: Props) => {
-  const t = useTranslations("dashboard.positionCategories");
+  const { tForm } = useDashboardTranslations("positionCategory");
 
   const form = useReorderPositionCategoriesForm({ onSubmit });
 
@@ -71,11 +71,11 @@ const ReorderPositionCategoriesForm = ({
             {(field) => (
               <OrderedField
                 field={field}
-                label={t("form.labels.categories")}
+                label={tForm("labels.categories")}
                 items={positionCategories}
                 getId={(item) => item.id}
                 getLabel={(item) => item.name}
-                instruction={t("form.instructions.reorderPositionCategories")}
+                instruction={tForm("instructions.reorderPositionCategories")}
                 disabled={fieldDisabled}
                 required
               />

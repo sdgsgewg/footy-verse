@@ -19,12 +19,10 @@
     }
   },
 
-  "columns": {
-    "name": "Name",
-    "category": "Category"
-  },
-
-  "actions": {
-    "addNew": "Add New Position"
+  "table": {
+    "columns": {
+      "name": "Name",
+      "category": "Category"
+    }
   }
 }

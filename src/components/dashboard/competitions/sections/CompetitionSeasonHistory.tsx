@@ -2,10 +2,10 @@ import { CompetitionSeasonHistoryTable } from "@/components/competitions/table";
 import SectionHeader from "@/components/players/sections/SectionHeader";
 import { ENTITY_CONFIG } from "@/config/entities";
 import { useCompetitionSeasons } from "@/hooks/dashboard/competition-seasons";
+import { useDashboardTranslations } from "@/hooks/translations";
 import { isDashboardPath } from "@/lib/utils/navigation";
 import { usePathname, useRouter } from "@/navigation";
 import { CompetitionDetailResponse } from "@/types/competition";
-import { useTranslations } from "next-intl";
 
 interface Props {
   competition: CompetitionDetailResponse;
@@ -16,7 +16,7 @@ const CompetitionSeasonHistory = ({ competition }: Props) => {
   const pathname = usePathname();
   const isDashboard = isDashboardPath(pathname);
 
-  const tSeasonTable = useTranslations("dashboard.competitionSeasons.table");
+  const { tTable } = useDashboardTranslations("competitionSeason");
 
   const { competitionSeasons, loading: isCompetitionSeasonsLoading } =
     useCompetitionSeasons({ competitionId: competition.id });
@@ -30,9 +30,9 @@ const CompetitionSeasonHistory = ({ competition }: Props) => {
   return (
     <div className="w-full">
       {isDashboard ? (
-        <SectionHeader title={tSeasonTable("title")} onAdd={handleAddSeason} />
+        <SectionHeader title={tTable("title")} onAdd={handleAddSeason} />
       ) : (
-        <SectionHeader title={tSeasonTable("title")} />
+        <SectionHeader title={tTable("title")} />
       )}
 
       <CompetitionSeasonHistoryTable

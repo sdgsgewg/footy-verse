@@ -1,12 +1,13 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { formatLocaleDate } from "@/lib/utils/date";
 import { DataColumn } from "@/types/table";
 import { PlayerMarketValueListItem } from "@/types/player-market-value";
 import { DataTable } from "@/components/shared/tables/DataTable";
 import { ClubImageLabel } from "@/components/shared/tables/cells";
 import { formatEuroValue } from "@/lib/formatters/currency";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   playerMarketValues: PlayerMarketValueListItem[];
@@ -17,26 +18,26 @@ const PlayerMarketValueHistoryTable = ({
   playerMarketValues,
   loading,
 }: Props) => {
-  const tColumn = useTranslations("dashboard.playerMarketValues.table.columns");
+  const { tTableColumns } = useDashboardTranslations("playerMarketValue");
 
   const locale = useLocale();
 
   const columns: DataColumn<PlayerMarketValueListItem>[] = [
     {
       key: "date",
-      label: tColumn("date"),
+      label: tTableColumns("date"),
       render: (pmv) => formatLocaleDate(pmv.date, locale),
     },
 
     {
       key: "marketValue",
-      label: tColumn("marketValue"),
+      label: tTableColumns("marketValue"),
       render: (pmv) => formatEuroValue(pmv.marketValue),
     },
 
     {
       key: "clubTeam",
-      label: tColumn("club"),
+      label: tTableColumns("club"),
 
       render: (pmv) =>
         pmv.clubTeam ? (
@@ -51,7 +52,7 @@ const PlayerMarketValueHistoryTable = ({
 
     {
       key: "playerAge",
-      label: tColumn("age"),
+      label: tTableColumns("age"),
       render: (pmv) => pmv.playerAge,
     },
   ];

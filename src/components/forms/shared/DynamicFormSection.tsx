@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Plus, Trash2 } from "lucide-react";
-import { useTranslations } from "next-intl";
 import FormSection from "../base/FormSection";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface DynamicFormSectionProps {
   title: string;
@@ -28,7 +28,7 @@ export default function DynamicFormSection({
   onRemove,
   children,
 }: DynamicFormSectionProps) {
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   const canAdd = maxItems === undefined || itemCount < maxItems;
 

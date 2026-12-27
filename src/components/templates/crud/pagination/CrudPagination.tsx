@@ -1,7 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-
 import Pagination from "@/components/shared/pagination/Pagination";
 import CrudPaginationWrapper from "./CrudPaginationWrapper";
 
@@ -9,6 +7,7 @@ import { CRUD_PAGE_LIMIT_OPTIONS } from "@/constants/crud";
 import { CrudPaginationProps } from "@/types/crud";
 
 import { SelectField } from "@/components/shared/fields";
+import { useCommonTranslations } from "@/hooks/translations";
 
 export default function CrudPagination({
   page,
@@ -18,7 +17,7 @@ export default function CrudPagination({
   onPageChange,
   onLimitChange,
 }: CrudPaginationProps) {
-  const tPagination = useTranslations("common.pagination");
+  const { tCommonPagination } = useCommonTranslations();
 
   const startItem = totalItems === 0 ? 0 : (page - 1) * limit + 1;
 
@@ -29,7 +28,7 @@ export default function CrudPagination({
       {/* Left */}
       <div className="flex items-center justify-between gap-4 md:justify-start">
         <p className="whitespace-nowrap text-sm text-muted-foreground">
-          {tPagination("showing", {
+          {tCommonPagination("showing", {
             from: startItem,
             to: endItem,
             total: totalItems,
@@ -38,7 +37,7 @@ export default function CrudPagination({
 
         <div className="flex items-center gap-2">
           <span className="whitespace-nowrap text-sm text-muted-foreground">
-            {tPagination("rowsPerPage")}
+            {tCommonPagination("rowsPerPage")}
           </span>
 
           <SelectField

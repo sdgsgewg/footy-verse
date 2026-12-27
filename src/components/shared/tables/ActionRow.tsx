@@ -1,6 +1,6 @@
+import { useCommonTranslations } from "@/hooks/translations";
 import { ActionRowProps, DataRow } from "@/types/table";
 import { Edit2, Trash2, View } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 export function ActionRow<T extends DataRow>({
   item,
@@ -8,7 +8,7 @@ export function ActionRow<T extends DataRow>({
   onEdit,
   onDelete,
 }: ActionRowProps<T>) {
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   return (
     <>

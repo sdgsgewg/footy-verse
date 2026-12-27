@@ -9,12 +9,11 @@ import { useFilterSync } from "@/hooks/filter";
 import { useTranslations } from "next-intl";
 import { EntityItem } from "@/types/entity";
 import { mapClubToEntityItem } from "@/lib/entities/mapper";
+import { useCommonTranslations } from "@/hooks/translations";
 
 export default function Page() {
   const t = useTranslations("public.clubs");
-
-  const tCommonStates = useTranslations("common.states");
-  const tEntities = useTranslations("entities");
+  const { tCommonStates, tEntities } = useCommonTranslations();
 
   const {
     filters,

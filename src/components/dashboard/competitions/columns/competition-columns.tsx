@@ -29,8 +29,8 @@ type CompetitionColumnLabels = {
 };
 
 export function createCompetitionColumns(
-  labels: CompetitionColumnLabels,
   t: Translate,
+  labels: CompetitionColumnLabels,
   visibleColumns?: CompetitionColumnKey[],
 ): DataColumn<CompetitionListItem>[] {
   const columns: Record<
@@ -110,7 +110,7 @@ export function createCompetitionColumns(
     },
   };
 
-  const defaultColumns: CompetitionColumnKey[] = [
+  const defaultTableColumns: CompetitionColumnKey[] = [
     "name",
     "category",
     "scope",
@@ -119,7 +119,7 @@ export function createCompetitionColumns(
     "location",
   ];
 
-  const selectedColumns = visibleColumns ?? defaultColumns;
+  const selectedColumns = visibleColumns ?? defaultTableColumns;
 
   return selectedColumns.map((columnKey) => columns[columnKey]);
 }

@@ -2,8 +2,12 @@
 
 import { ComboboxField } from "@/components/shared/fields";
 import { useConfederationOptions } from "@/hooks/confederations/useConfederationOptions";
-import { useCrudFormTranslations } from "@/hooks/crud";
+import {} from "@/hooks/crud";
 import { useSubregionOptions } from "@/hooks/dashboard/regions";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 import { NationalityFilter } from "@/types/nationality";
 
 interface NationalityFilterContentProps {
@@ -20,8 +24,8 @@ export default function NationalityFilterContent({
   updateFilter,
   showLabel = false,
 }: NationalityFilterContentProps) {
-  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("nationality");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
+  const { tLabels, tPlaceholders } = useDashboardTranslations("nationality");
 
   const { confederationOptions, loading: isConfederationLoading } =
     useConfederationOptions();

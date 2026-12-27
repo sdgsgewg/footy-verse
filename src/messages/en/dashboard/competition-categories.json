@@ -1,8 +1,10 @@
 {
   "navLabel": "Categories",
 
-  "columns": {
-    "name": "Name",
-    "description": "Description"
+  "table": {
+    "columns": {
+      "name": "Name",
+      "description": "Description"
+    }
   }
 }

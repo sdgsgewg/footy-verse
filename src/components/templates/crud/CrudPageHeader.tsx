@@ -2,11 +2,11 @@
 
 import { ArrowLeft, Database } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
 
 import PageHeader from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/navigation";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   title: string;
@@ -22,7 +22,8 @@ export function CrudPageHeader({
   backHref,
 }: Props) {
   const router = useRouter();
-  const tCommon = useTranslations("common.actions");
+
+  const { tCommonActions } = useCommonTranslations();
 
   const hasBackButton = showBackButton || !!onBack || !!backHref;
 
@@ -53,12 +54,12 @@ export function CrudPageHeader({
             {backHref ? (
               <Link href={backHref}>
                 <ArrowLeft className="w-4 h-4" />
-                <span>{tCommon("back")}</span>
+                <span>{tCommonActions("back")}</span>
               </Link>
             ) : (
               <>
                 <ArrowLeft className="w-4 h-4" />
-                <span>{tCommon("back")}</span>
+                <span>{tCommonActions("back")}</span>
               </>
             )}
           </Button>

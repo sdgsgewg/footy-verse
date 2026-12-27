@@ -2,7 +2,6 @@
 
 import ConnectionErrorAlert from "@/components/feedback/ConnectionErrorAlert";
 import { isLikelyConnectionError } from "@/lib/utils/connection-error";
-import { useTranslations } from "next-intl";
 import { CrudListPage } from "@/components/templates/crud";
 import { DataColumn } from "@/types/table";
 import { createSortHandler } from "@/lib/utils/crud";
@@ -13,10 +12,10 @@ import { usePositionActions, usePositions } from "@/hooks/dashboard/positions";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import PositionFilterContent from "@/components/dashboard/positions/PositionFilterContent";
 import { useCrudFilterDialog } from "@/hooks/crud/useCrudFilterDialog";
+import { useCommonTranslations } from "@/hooks/translations";
 
 export default function Page() {
-  const tCommon = useTranslations("common");
-  const tColumn = useTranslations("dashboard.positions.columns");
+  const { tCommon, tCommonTableColumns } = useCommonTranslations();
 
   const { getTitle } = useCrudPageTitle();
 
@@ -54,14 +53,14 @@ export default function Page() {
   const columns: DataColumn<PositionListItem>[] = [
     {
       key: "name",
-      label: tColumn("name"),
+      label: tCommonTableColumns("name"),
       className: "min-w-[300px]",
       sortable: true,
     },
 
     {
       key: "categoryName",
-      label: tColumn("category"),
+      label: tCommonTableColumns("category"),
       className: "min-w-[200px]",
     },
   ];

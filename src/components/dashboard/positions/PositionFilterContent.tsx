@@ -2,8 +2,8 @@
 
 import { SelectField } from "@/components/shared/fields";
 import { usePositionCategoryOptions } from "@/hooks/dashboard/position-categories";
+import { useDashboardTranslations } from "@/hooks/translations";
 import { PositionFilter } from "@/types/position";
-import { useTranslations } from "next-intl";
 
 interface PositionFilterContentProps {
   filters: PositionFilter;
@@ -17,10 +17,7 @@ export default function PositionFilterContent({
   filters,
   updateFilter,
 }: PositionFilterContentProps) {
-  const tLabels = useTranslations("dashboard.positions.form.labels");
-  const tPlaceholders = useTranslations(
-    "dashboard.positions.form.placeholders",
-  );
+  const { tLabels, tPlaceholders } = useDashboardTranslations("position");
 
   const { positionCategoryOptions, loading: isPositionCategoryLoading } =
     usePositionCategoryOptions();

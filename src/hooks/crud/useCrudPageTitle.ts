@@ -1,17 +1,16 @@
 import { Entity } from "@/config/entities";
 import { CrudAction } from "@/types/crud";
-import { useTranslations } from "next-intl";
+import { useCommonTranslations } from "../translations";
 
 export function useCrudPageTitle() {
-  const tPages = useTranslations("common.pages");
-  const tEntities = useTranslations("entities");
+  const { tCommonPages, tEntities } = useCommonTranslations();
 
   function getTitle(
     action: "list" | Exclude<CrudAction, "delete">,
     entity: Entity,
     entityName = "",
   ) {
-    return tPages(`${action}.title`, {
+    return tCommonPages(`${action}.title`, {
       entity: tEntities(entity),
       entityName: entityName.trim().length > 0 ? `(${entityName})` : entityName,
     });
@@ -21,7 +20,7 @@ export function useCrudPageTitle() {
     action: "list" | Exclude<CrudAction, "delete">,
     entity: Entity,
   ) {
-    return tPages(`${action}.subtitle`, {
+    return tCommonPages(`${action}.subtitle`, {
       entity: tEntities(entity),
     });
   }

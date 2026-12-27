@@ -7,8 +7,12 @@ import { useRegionOptions } from "@/hooks/dashboard/regions";
 import { ConfederationEditResponse } from "@/types/confederation";
 import { useConfederationForm } from "@/hooks/dashboard/confederations";
 import { SideBySideFormContentWrapper } from "../base";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 import { FormMode } from "@/types/form";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 interface Props {
   mode: FormMode;
@@ -27,8 +31,9 @@ const ConfederationForm = ({
   disableGuard = false,
   onSubmit,
 }: Props) => {
-  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("confederation");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
+
+  const { tLabels, tPlaceholders } = useDashboardTranslations("confederation");
 
   const form = useConfederationForm(confederation, onSubmit);
 

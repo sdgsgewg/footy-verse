@@ -2,7 +2,6 @@
 
 import ConnectionErrorAlert from "@/components/feedback/ConnectionErrorAlert";
 import { isLikelyConnectionError } from "@/lib/utils/connection-error";
-import { useTranslations } from "next-intl";
 import { CrudListPage } from "@/components/templates/crud";
 import { createSortHandler } from "@/lib/utils/crud";
 import { useFilterSync } from "@/hooks/filter";
@@ -13,10 +12,15 @@ import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import NationalityFilterContent from "@/components/nationalities/filter/NationalityFilterContent";
 import { useCrudFilterDialog } from "@/hooks/crud/useCrudFilterDialog";
 import { createNationalityColumns } from "@/components/dashboard/nationalities/columns/nationality-columns";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 export default function NationalitiesManagementPage() {
-  const tCommon = useTranslations("common");
-  const tColumns = useTranslations("dashboard.nationalities.columns");
+  const { tCommon, tCommonTableColumns } = useCommonTranslations();
+
+  const { tTableColumns } = useDashboardTranslations("nationality");
 
   const { getTitle } = useCrudPageTitle();
 
@@ -63,11 +67,11 @@ export default function NationalitiesManagementPage() {
     useNationalityActions();
 
   const columns = createNationalityColumns({
-    name: tColumns("name"),
-    fifaCode: tColumns("fifaCode"),
-    confederation: tColumns("confederation"),
-    region: tColumns("region"),
-    subregion: tColumns("subregion"),
+    name: tCommonTableColumns("name"),
+    fifaCode: tTableColumns("fifaCode"),
+    confederation: tTableColumns("confederation"),
+    region: tCommonTableColumns("region"),
+    subregion: tTableColumns("subregion"),
   });
 
   const handleSort = createSortHandler({

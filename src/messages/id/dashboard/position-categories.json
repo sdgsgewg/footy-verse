@@ -16,7 +16,9 @@
     }
   },
 
-  "columns": {
-    "name": "Nama"
+  "table": {
+    "columns": {
+      "name": "Nama"
+    }
   }
 }

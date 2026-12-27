@@ -4,20 +4,22 @@ import ConnectionErrorAlert from "@/components/feedback/ConnectionErrorAlert";
 import { isLikelyConnectionError } from "@/lib/utils/connection-error";
 import { useTranslations } from "next-intl";
 import { CrudListPage } from "@/components/templates/crud";
-import { DataColumn } from "@/types/table";
 import { createSortHandler } from "@/lib/utils/crud";
 import { useFilterSync } from "@/hooks/filter";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import useRegionFilter from "@/hooks/dashboard/regions/useRegionFilter";
 import { useRegionActions, useRegions } from "@/hooks/dashboard/regions";
-import { RegionListItem } from "@/types/region";
-import { getRegionTypeLabel } from "@/lib/regions/labels";
-import { RegionType } from "@/enums/RegionType";
-import { RegionImageLabel } from "@/components/shared/tables/cells";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
+import { createRegionColumns } from "@/components/dashboard/regions/columns/region-columns";
 
 export default function Page() {
-  const tCommon = useTranslations("common");
-  const tColumn = useTranslations("dashboard.regions.columns");
+  const { tCommon, tCommonTableColumns } = useCommonTranslations();
+
+  const { tTableColumns } = useDashboardTranslations("region");
+
   const tRegionType = useTranslations(
     "dashboard.regions.form.options.regionType",
   );
@@ -40,48 +42,11 @@ export default function Page() {
   const { handleCreate, handleView, handleEdit, handleDelete } =
     useRegionActions();
 
-  const columns: DataColumn<RegionListItem>[] = [
-    {
-      key: "name",
-      label: tColumn("name"),
-      className: "min-w-[300px]",
-
-      render: (region) => (
-        <RegionImageLabel imageUrl={region.imageUrl} label={region.name} />
-      ),
-
-      sortable: true,
-    },
-
-    {
-      key: "regionType",
-      label: tColumn("regionType"),
-      className: "min-w-[300px]",
-      render: (region) =>
-        getRegionTypeLabel(region.regionType as RegionType, tRegionType),
-      sortable: true,
-    },
-
-    {
-      key: "parentRegion",
-      label: tColumn("parentRegion"),
-
-      render: (region) => (
-        <>
-          {region.parentRegion || region.parentRegion !== null ? (
-            <RegionImageLabel
-              imageUrl={region.parentRegion.imageUrl}
-              label={region.parentRegion.name}
-            />
-          ) : (
-            <span>-</span>
-          )}
-        </>
-      ),
-
-      className: "min-w-[200px]",
-    },
-  ];
+  const columns = createRegionColumns(tRegionType, {
+    name: tCommonTableColumns("name"),
+    regionType: tTableColumns("regionType"),
+    parentRegion: tTableColumns("parentRegion"),
+  });
 
   const handleSort = createSortHandler({
     sortBy: filters.sortBy,

@@ -1,6 +1,5 @@
 import DetailPageLayout from "./DetailPageLayout";
 import SectionHeader from "@/components/players/sections/SectionHeader";
-import { useTranslations } from "next-intl";
 import PlayerTable from "@/components/shared/tables/PlayerTable";
 import { useGroupedPlayers } from "@/hooks/players";
 import { flattenGroupedPlayers } from "@/lib/players/player.util";
@@ -9,6 +8,7 @@ import ClubTeamSummary from "@/components/dashboard/club-teams/summary/ClubTeamS
 import { getSquadDepth } from "@/lib/teams/squad-depth";
 import SquadDepthPitch from "@/components/teams/squad-depth/SquadDepthPitch";
 import { SquadDepthPitchSkeleton } from "@/components/teams/squad-depth";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   clubTeamSummary: ClubTeamSummaryResponse;
@@ -16,7 +16,7 @@ interface Props {
 }
 
 const ClubTeamDetailPageLayout = ({ clubTeamSummary, returnTo }: Props) => {
-  const tPlayerTable = useTranslations("dashboard.players.table");
+  const { tTable: tPlayerTable } = useDashboardTranslations("player");
 
   const { id, name } = clubTeamSummary;
 

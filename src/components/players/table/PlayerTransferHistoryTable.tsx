@@ -9,6 +9,7 @@ import { TransferType } from "@/enums/TransferType";
 import { DataTable } from "@/components/shared/tables/DataTable";
 import { ClubImageLabel } from "@/components/shared/tables/cells";
 import { IMAGES } from "@/constants/images";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   playerTransfers: PlayerTransferListItem[];
@@ -17,26 +18,26 @@ interface Props {
 
 const PlayerTransferHistoryTable = ({ playerTransfers, loading }: Props) => {
   const t = useTranslations();
-  const tColumn = useTranslations("dashboard.playerTransfers.table.columns");
+  const { tTableColumns } = useDashboardTranslations("playerTransfer");
 
   const locale = useLocale();
 
   const columns: DataColumn<PlayerTransferListItem>[] = [
     {
       key: "season",
-      label: tColumn("season"),
+      label: tTableColumns("season"),
       render: (transfer) => transfer.season,
     },
 
     {
       key: "transferDate",
-      label: tColumn("date"),
+      label: tTableColumns("date"),
       render: (transfer) => formatLocaleDate(transfer.transferDate, locale),
     },
 
     {
       key: "fromClubTeam",
-      label: tColumn("left"),
+      label: tTableColumns("left"),
 
       render: (transfer) =>
         transfer.fromClubTeam ? (
@@ -54,7 +55,7 @@ const PlayerTransferHistoryTable = ({ playerTransfers, loading }: Props) => {
 
     {
       key: "toClubTeam",
-      label: tColumn("join"),
+      label: tTableColumns("join"),
 
       render: (transfer) =>
         transfer.toClubTeam ? (
@@ -78,13 +79,13 @@ const PlayerTransferHistoryTable = ({ playerTransfers, loading }: Props) => {
 
     {
       key: "transferFee",
-      label: tColumn("fee"),
+      label: tTableColumns("fee"),
       render: (transfer) => transfer.transferFee,
     },
 
     {
       key: "transferType",
-      label: tColumn("type"),
+      label: tTableColumns("type"),
       render: (transfer) =>
         getTransferTypeLabel(transfer.transferType as TransferType, t),
     },

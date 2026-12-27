@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { useCommonTranslations } from "@/hooks/translations";
 import { Hash, LucideIcon, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -16,7 +17,7 @@ const EmptyFormState = ({
   handleAdd,
 }: Props) => {
   const tForm = useTranslations(namespace);
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   return (
     <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 bg-muted/20 p-8 text-center">

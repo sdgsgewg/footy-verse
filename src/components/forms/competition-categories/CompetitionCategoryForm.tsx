@@ -2,8 +2,9 @@
 
 import { TextAreaField, TextField } from "../fields";
 import { useCompetitionCategoryForm } from "@/hooks/dashboard/competition-categories";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 import CrudListPageForm from "@/components/templates/crud/CrudListPageForm";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   form: ReturnType<typeof useCompetitionCategoryForm>["form"];
@@ -24,9 +25,7 @@ const CompetitionCategoryForm = ({
   buttonText,
   resetForm,
 }: Props) => {
-  const { tCommonLabels, tCommonPlaceholders } = useCrudFormTranslations(
-    "competitionCategory",
-  );
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
 
   const { isDirty, canSubmit } = useCrudFormState({
     form,

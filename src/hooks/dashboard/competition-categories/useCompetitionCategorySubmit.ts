@@ -1,7 +1,7 @@
-import { useTranslations } from "next-intl";
 import { UpsertCompetitionCategoryInput } from "@/types/competition-category";
 import { useCreateCompetitionCategory } from "./useCreateCompetitionCategory";
 import { useUpdateCompetitionCategory } from "./useUpdateCompetitionCategory";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface SubmitOptions {
   id?: string;
@@ -10,8 +10,7 @@ interface SubmitOptions {
 }
 
 export function useCompetitionCategorySubmit() {
-  const tCommonActions = useTranslations("common.actions");
-  const tCommonStates = useTranslations("common.states");
+  const { tCommonActions, tCommonStates } = useCommonTranslations();
 
   const createMutation = useCreateCompetitionCategory();
 

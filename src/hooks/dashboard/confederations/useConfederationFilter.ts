@@ -12,7 +12,7 @@ const DEFAULT_FILTER: ConfederationFilter = {
   sortOrder: "asc",
 };
 
-export default function useConfederationFilter() {
+export function useConfederationFilter() {
   const searchParams = useSearchParams();
 
   const initialFilter = useMemo(

@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +12,7 @@ import {
 } from "@/components/ui/table";
 
 import FormSection from "../base/FormSection";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface DynamicTableSectionProps {
   title: string;
@@ -50,7 +50,7 @@ export default function DynamicTableSection({
   getCanRemove,
   getRowClassName,
 }: DynamicTableSectionProps) {
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   const canAddMore = canAdd && (maxItems === undefined || itemCount < maxItems);
 

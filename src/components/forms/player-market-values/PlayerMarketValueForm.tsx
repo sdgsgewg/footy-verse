@@ -10,11 +10,12 @@ import FormWrapper from "../base/FormWrapper";
 import FormContentWrapper from "../base/FormContentWrapper";
 
 import { usePlayerMarketValueForm } from "@/hooks/dashboard/player-market-values";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 import { DynamicTableSection, FormTableHead } from "../shared";
 import { TableCell } from "@/components/ui/table";
 import { getMinDate } from "@/lib/utils/date";
 import { DateField, NumberField } from "../fields";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   playerMarketValues?: PlayerMarketValueEditResponse[];
@@ -30,7 +31,7 @@ const PlayerMarketValueForm = ({
   onSubmit,
 }: Props) => {
   const { tForm, tLabels, tPlaceholders } =
-    useCrudFormTranslations("playerMarketValue");
+    useDashboardTranslations("playerMarketValue");
 
   const arrayFieldName = "marketValues";
 

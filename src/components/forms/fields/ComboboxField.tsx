@@ -25,9 +25,9 @@ import {
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 
 import { Option } from "@/types/option";
-import { useTranslations } from "next-intl";
 import { Entity } from "@/config/entities";
 import { ComboboxFieldImage } from "@/components/shared/fields";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface ComboboxFieldProps {
   field: AnyFieldApi;
@@ -61,16 +61,14 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
 
   className,
 }) => {
-  const tCommon = useTranslations("common");
-  const tEntities = useTranslations("entities");
-  const tCommonActions = useTranslations("common.actions");
-  const tCommonStates = useTranslations("common.states");
+  const { tCommon, tCommonActions, tCommonStates, tEntities } =
+    useCommonTranslations();
 
-  const searchPlaceholder = tCommon("combobox.searchEntity", {
+  const searchPlaceholder = tCommon("form.fields.combobox.searchEntity", {
     entity: tEntities(entityKey).toLowerCase(),
   });
 
-  const emptyMessage = tCommon("combobox.noEntityFound", {
+  const emptyMessage = tCommon("form.fields.combobox.noEntityFound", {
     entity: tEntities(entityKey).toLowerCase(),
   });
 

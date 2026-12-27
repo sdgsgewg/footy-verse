@@ -104,7 +104,7 @@ export function createPlayerColumns(
     },
   };
 
-  const defaultColumns: PlayerColumnKey[] = [
+  const defaultTableColumns: PlayerColumnKey[] = [
     "shirtNumber",
     "player",
     "club",
@@ -112,7 +112,7 @@ export function createPlayerColumns(
     "marketValue",
   ];
 
-  const selectedColumns = visibleColumns ?? defaultColumns;
+  const selectedColumns = visibleColumns ?? defaultTableColumns;
 
   return selectedColumns.map((columnKey) => columns[columnKey]);
 }

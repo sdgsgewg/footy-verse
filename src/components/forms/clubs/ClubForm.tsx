@@ -9,7 +9,11 @@ import { useNationalityOptions } from "@/hooks/nationalities";
 import { ComboboxField, ImageField, TextField } from "../fields";
 
 import { FormHeader, FormWrapper, SideBySideFormContentWrapper } from "../base";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 interface Props {
   mode: FormMode;
@@ -28,8 +32,8 @@ const ClubForm = ({
   disableGuard = false,
   onSubmit,
 }: Props) => {
-  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("club");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
+  const { tLabels, tPlaceholders } = useDashboardTranslations("club");
 
   const form = useClubForm({ club, onSubmit });
 

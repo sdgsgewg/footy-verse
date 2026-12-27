@@ -2,11 +2,12 @@
 
 import { DataTable } from "@/components/shared/tables/DataTable";
 import { useCompetitionSeasonActions } from "@/hooks/dashboard/competition-seasons";
+import { useDashboardTranslations } from "@/hooks/translations";
 import { formatLocaleDate } from "@/lib/utils/date";
 import { CompetitionLookupResponse } from "@/types/competition";
 import { CompetitionSeasonListItem } from "@/types/competition-season";
 import { DataColumn } from "@/types/table";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 
 interface Props {
   competitionLookup: CompetitionLookupResponse;
@@ -21,7 +22,7 @@ const CompetitionSeasonHistoryTable = ({
   loading,
   showActions = false,
 }: Props) => {
-  const tColumn = useTranslations("dashboard.competitionSeasons.table.columns");
+  const { tTableColumns } = useDashboardTranslations("competitionSeason");
 
   const locale = useLocale();
 
@@ -31,7 +32,7 @@ const CompetitionSeasonHistoryTable = ({
   const columns: DataColumn<CompetitionSeasonListItem>[] = [
     {
       key: "label",
-      label: tColumn("season"),
+      label: tTableColumns("season"),
       className: "min-w-[320px]",
       sortable: true,
 
@@ -40,7 +41,7 @@ const CompetitionSeasonHistoryTable = ({
 
     {
       key: "startDate",
-      label: tColumn("startDate"),
+      label: tTableColumns("startDate"),
       sortable: true,
 
       render: (season) => formatLocaleDate(season.startDate, locale),
@@ -48,7 +49,7 @@ const CompetitionSeasonHistoryTable = ({
 
     {
       key: "endDate",
-      label: tColumn("endDate"),
+      label: tTableColumns("endDate"),
       sortable: true,
 
       render: (season) =>
@@ -57,7 +58,7 @@ const CompetitionSeasonHistoryTable = ({
 
     {
       key: "status",
-      label: tColumn("status"),
+      label: tTableColumns("status"),
       sortable: true,
 
       render: (season) => <span>{season.status}</span>,
@@ -65,7 +66,7 @@ const CompetitionSeasonHistoryTable = ({
 
     {
       key: "winner",
-      label: tColumn("winner"),
+      label: tTableColumns("winner"),
       sortable: true,
 
       render: (season) => (

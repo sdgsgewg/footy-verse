@@ -46,9 +46,9 @@ export function createClubColumns(
     },
   };
 
-  const defaultColumns: ClubColumnKey[] = ["shortName", "nationality"];
+  const defaultTableColumns: ClubColumnKey[] = ["shortName", "nationality"];
 
-  const selectedColumns = visibleColumns ?? defaultColumns;
+  const selectedColumns = visibleColumns ?? defaultTableColumns;
 
   return selectedColumns.map((columnKey) => columns[columnKey]);
 }

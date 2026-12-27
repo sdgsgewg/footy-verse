@@ -2,7 +2,7 @@
 
 import { FormMode } from "@/types/form";
 import { DateField, TextField } from "../fields";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 import {
   CompetitionSeasonEditResponse,
   UpsertCompetitionSeasonInput,
@@ -10,6 +10,10 @@ import {
 import { useCompetitionSeasonForm } from "@/hooks/dashboard/competition-seasons";
 import { FormContentWrapper, FormHeader, FormWrapper } from "../base";
 import { parseDateString } from "@/lib/utils/date";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 interface Props {
   mode: FormMode;
@@ -26,8 +30,10 @@ const CompetitionSeasonForm = ({
   loading = false,
   onSubmit,
 }: Props) => {
-  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("competitionSeason");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
+
+  const { tLabels, tPlaceholders } =
+    useDashboardTranslations("competitionSeason");
 
   const form = useCompetitionSeasonForm({ competitionSeason, onSubmit });
 

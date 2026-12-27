@@ -2,7 +2,6 @@
 
 import { ReactNode } from "react";
 import { ArrowDown, ArrowUp, Database } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import TableSkeleton from "../skeletons/TableSkeleton";
@@ -18,6 +17,7 @@ import {
 
 import { DataRow, DataTableProps } from "@/types/table";
 import { ActionRow } from "./ActionRow";
+import { useCommonTranslations } from "@/hooks/translations";
 
 export const DataTable = <T extends DataRow>({
   loading = false,
@@ -32,7 +32,7 @@ export const DataTable = <T extends DataRow>({
   sortOrder,
   onSort,
 }: DataTableProps<T>) => {
-  const tTable = useTranslations("common.table");
+  const { tCommonTable, tCommonTableColumns } = useCommonTranslations();
 
   const shouldShowActions = showActions && (onView || onEdit || onDelete);
 
@@ -117,7 +117,7 @@ export const DataTable = <T extends DataRow>({
 
               {shouldShowActions && (
                 <TableHead className="sticky top-0 z-20 bg-muted w-24 px-6 py-4 font-semibold uppercase tracking-wider">
-                  {tTable("actions")}
+                  {tCommonTableColumns("actions")}
                 </TableHead>
               )}
             </TableRow>
@@ -133,7 +133,7 @@ export const DataTable = <T extends DataRow>({
                   <div className="flex flex-col items-center justify-center text-muted-foreground">
                     <Database className="mb-3 h-10 w-10 opacity-30" />
 
-                    <p>{emptyMessage ?? tTable("noData")}</p>
+                    <p>{emptyMessage ?? tCommonTable("noData")}</p>
                   </div>
                 </TableCell>
               </TableRow>

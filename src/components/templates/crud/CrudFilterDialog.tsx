@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface CrudFilterDialogProps {
   open: boolean;
@@ -40,7 +40,7 @@ export default function CrudFilterDialog({
 
   loading = false,
 }: CrudFilterDialogProps) {
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

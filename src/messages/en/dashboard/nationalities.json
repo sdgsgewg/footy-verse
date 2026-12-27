@@ -13,11 +13,13 @@
     }
   },
 
-  "columns": {
-    "name": "Name",
-    "fifaCode": "FIFA Code",
-    "confederation": "Confederation",
-    "region": "Region",
-    "subregion": "Subregion"
+  "table": {
+    "columns": {
+      "name": "Name",
+      "fifaCode": "FIFA Code",
+      "confederation": "Confederation",
+      "region": "Region",
+      "subregion": "Subregion"
+    }
   }
 }

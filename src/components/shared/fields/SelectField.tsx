@@ -11,8 +11,8 @@ import { Option } from "@/types/option";
 import { cn } from "@/lib/utils";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Loader2 } from "lucide-react";
-import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface SelectFieldProps {
   label?: string;
@@ -47,7 +47,7 @@ const SelectField = ({
 
   className,
 }: SelectFieldProps) => {
-  const tCommonStates = useTranslations("common.states");
+  const { tCommonStates } = useCommonTranslations();
 
   return (
     <Field className={cn(className)}>

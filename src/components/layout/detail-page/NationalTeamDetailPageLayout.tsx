@@ -2,13 +2,13 @@ import DetailPageLayout from "./DetailPageLayout";
 import { NationalTeamSummaryResponse } from "@/types/national-team";
 import NationalTeamSummary from "@/components/dashboard/national-teams/summary/NationalTeamSummary";
 import SectionHeader from "@/components/players/sections/SectionHeader";
-import { useTranslations } from "next-intl";
 import PlayerTable from "@/components/shared/tables/PlayerTable";
 import { useGroupedPlayers } from "@/hooks/players";
 import { flattenGroupedPlayers } from "@/lib/players/player.util";
 import SquadDepthPitch from "@/components/teams/squad-depth/SquadDepthPitch";
 import { getSquadDepth } from "@/lib/teams/squad-depth";
 import { SquadDepthPitchSkeleton } from "@/components/teams/squad-depth";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   nationalTeamSummary: NationalTeamSummaryResponse;
@@ -19,7 +19,7 @@ const NationalTeamDetailPageLayout = ({
   nationalTeamSummary,
   returnTo,
 }: Props) => {
-  const tPlayerTable = useTranslations("dashboard.players.table");
+  const { tTable: tPlayerTable } = useDashboardTranslations("player");
 
   const { id, name } = nationalTeamSummary;
 

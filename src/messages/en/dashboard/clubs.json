@@ -9,8 +9,10 @@
     }
   },
 
-  "columns": {
-    "name": "Name",
-    "nationality": "Nation"
+  "table": {
+    "columns": {
+      "name": "Name",
+      "nationality": "Country"
+    }
   }
 }

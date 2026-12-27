@@ -1,7 +1,6 @@
 "use client";
 
 import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
-import { useClubTeams } from "@/hooks/club-teams";
 import { useCrudPageTitle, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import {
   useClubTeamsForEdit,
@@ -9,18 +8,18 @@ import {
 } from "@/hooks/dashboard/club-teams";
 import { useClubDetail } from "@/hooks/dashboard/clubs";
 import { ClubLookupResponse } from "@/types/club";
-import { useTranslations } from "next-intl";
 import { ClubTeamTable } from "../clubs/table";
 import ClubTeamForm from "@/components/forms/club-teams/ClubTeamForm";
 import { ENTITY_CONFIG } from "@/config/entities";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   clubLookup: ClubLookupResponse;
 }
 
 export default function UpsertClubTeamPage({ clubLookup }: Props) {
-  const tTable = useTranslations("dashboard.clubTeams.table");
+  const { tTable } = useDashboardTranslations("clubTeam");
 
   const { getTitle } = useCrudPageTitle();
 
@@ -30,15 +29,6 @@ export default function UpsertClubTeamPage({ clubLookup }: Props) {
     error: isClubError,
     refetch: refetchClub,
   } = useClubDetail(clubLookup.id);
-
-  const {
-    clubTeams,
-    isLoading: isClubTeamsLoading,
-    error: isClubTeamsError,
-    refetch: refetchClubTeams,
-  } = useClubTeams({
-    clubId: clubLookup.id,
-  });
 
   const {
     clubTeamsForEdit,
@@ -64,51 +54,32 @@ export default function UpsertClubTeamPage({ clubLookup }: Props) {
       {(readyClub) => (
         <PageStateWrapper
           entityKey="clubTeam"
-          data={clubTeams}
-          isLoading={isClubTeamsLoading}
-          error={isClubTeamsError}
-          onRetry={refetchClubTeams}
+          data={clubTeamsForEdit}
+          isLoading={isClubTeamsForEditLoading}
+          error={isClubTeamsForEditError}
+          onRetry={refetchClubTeamsForEdit}
         >
-          {(readyClubTeams) => (
-            <PageStateWrapper
-              entityKey="clubTeam"
-              data={clubTeamsForEdit}
-              isLoading={isClubTeamsForEditLoading}
-              error={isClubTeamsForEditError}
-              onRetry={refetchClubTeamsForEdit}
-            >
-              {(readyClubTeamsForEdit) => (
-                <TableFormLayout
-                  title={getTitle(
-                    "upsert",
-                    "clubTeam",
-                    `${readyClub.shortName}`,
-                  )}
-                  columns={1}
-                  tableTitle={tTable("title")}
-                  table={
-                    <ClubTeamTable
-                      clubLookup={clubLookup}
-                      clubTeams={readyClubTeams}
-                    />
+          {(readyClubTeamsForEdit) => (
+            <TableFormLayout
+              title={getTitle("upsert", "clubTeam", `${readyClub.shortName}`)}
+              columns={1}
+              tableTitle={tTable("title")}
+              table={<ClubTeamTable clubLookup={clubLookup} />}
+              form={
+                <ClubTeamForm
+                  clubTeams={readyClubTeamsForEdit}
+                  loading={isSubmitting}
+                  disableGuard={disableGuard}
+                  onSubmit={(payload) =>
+                    submit({
+                      payload,
+                      onSuccess: () => navigateBack,
+                    })
                   }
-                  form={
-                    <ClubTeamForm
-                      clubTeams={readyClubTeamsForEdit}
-                      loading={isSubmitting}
-                      disableGuard={disableGuard}
-                      onSubmit={(payload) =>
-                        submit({
-                          payload,
-                          onSuccess: () => navigateBack,
-                        })
-                      }
-                    />
-                  }
-                  backHref={`${ENTITY_CONFIG["club"]["dashboardRoute"]}/${clubLookup.slug}`}
                 />
-              )}
-            </PageStateWrapper>
+              }
+              backHref={`${ENTITY_CONFIG["club"]["dashboardRoute"]}/${clubLookup.slug}`}
+            />
           )}
         </PageStateWrapper>
       )}

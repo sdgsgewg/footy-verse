@@ -7,7 +7,7 @@ import FormHeader from "../base/FormHeader";
 import FormContentWrapper from "../base/FormContentWrapper";
 
 import { useClubTeamForm } from "@/hooks/dashboard/club-teams";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 
 import { SquadType } from "@/enums/SquadType";
 import { TableCell } from "@/components/ui/table";
@@ -16,6 +16,7 @@ import { getSquadTypeOptions } from "@/lib/clubs/options";
 import { useTranslations } from "next-intl";
 import { SelectField } from "../fields";
 import { DynamicTableSection, FormTableHead } from "../shared";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   clubTeams?: ClubTeamEditResponse[];
@@ -32,7 +33,8 @@ const ClubTeamForm = ({
 }: Props) => {
   const t = useTranslations();
 
-  const { tForm, tLabels, tPlaceholders } = useCrudFormTranslations("clubTeam");
+  const { tForm, tLabels, tPlaceholders } =
+    useDashboardTranslations("clubTeam");
 
   const arrayFieldName = "clubTeams";
 

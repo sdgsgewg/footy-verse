@@ -18,9 +18,11 @@
     }
   },
 
-  "columns": {
-    "name": "Nama",
-    "regionType": "Tipe",
-    "parentRegion": "Induk"
+  "table": {
+    "columns": {
+      "name": "Nama",
+      "regionType": "Tipe",
+      "parentRegion": "Induk"
+    }
   }
 }

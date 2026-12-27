@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useTranslations } from "next-intl";
 
 import { FormContentWrapper, FormHeader, FormWrapper } from "../base";
 import { OrderedField, SelectField } from "../fields";
@@ -15,9 +14,10 @@ import { usePositionCategoryOptions } from "@/hooks/dashboard/position-categorie
 
 import { ReorderPositionsInput } from "@/types/position";
 
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 
 import { useSelector } from "@tanstack/react-form";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   loading?: boolean;
@@ -25,9 +25,8 @@ interface Props {
 }
 
 const ReorderPositionsForm = ({ loading = false, onSubmit }: Props) => {
-  const t = useTranslations("dashboard.positions");
-
-  const { tLabels, tPlaceholders } = useCrudFormTranslations("position");
+  const { tForm, tLabels, tPlaceholders } =
+    useDashboardTranslations("position");
 
   const { form, isOrderChanged, initializePositionIds } =
     useReorderPositionsForm({ onSubmit });
@@ -120,8 +119,8 @@ const ReorderPositionsForm = ({ loading = false, onSubmit }: Props) => {
                 getLabel={(item) => item.name}
                 instruction={
                   positionCategoryId
-                    ? t("form.instructions.reorderPositions")
-                    : t("form.instructions.selectCategoryFirst")
+                    ? tForm("instructions.reorderPositions")
+                    : tForm("instructions.selectCategoryFirst")
                 }
                 disabled={fieldDisabled}
                 required

@@ -1,8 +1,10 @@
 {
   "navLabel": "Kategori",
 
-  "columns": {
-    "name": "Nama",
-    "description": "Deskripsi"
+  "table": {
+    "columns": {
+      "name": "Nama",
+      "description": "Deskripsi"
+    }
   }
 }

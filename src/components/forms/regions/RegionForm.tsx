@@ -9,7 +9,11 @@ import { useRegionForm, useRegionOptions } from "@/hooks/dashboard/regions";
 import { getRegionTypeOptions } from "@/lib/regions/options";
 import { FormMode } from "@/types/form";
 import { SideBySideFormContentWrapper } from "../base";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 interface Props {
   mode: FormMode;
@@ -28,8 +32,8 @@ const RegionForm = ({
   disableGuard = false,
   onSubmit,
 }: Props) => {
-  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("region");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
+  const { tLabels, tPlaceholders } = useDashboardTranslations("region");
 
   const tRegionType = useTranslations(
     "dashboard.regions.form.options.regionType",

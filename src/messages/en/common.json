@@ -72,6 +72,13 @@
         "clickToUpload": "Click to upload",
         "change": "Change Image",
         "supportedFormats": "Supported formats: {formats}"
+      },
+
+      "combobox": {
+        "search": "Search...",
+        "searchEntity": "Search {entity}...",
+        "noResults": "No results found.",
+        "noEntityFound": "No {entity} found."
       }
     },
 
@@ -225,20 +232,23 @@
     "entry": "Entry"
   },
 
-  "combobox": {
-    "search": "Search...",
-    "searchEntity": "Search {entity}...",
-    "noResults": "No results found.",
-    "noEntityFound": "No {entity} found."
-  },
-
   "table": {
     "title": {
       "history": "{entity} History"
     },
 
     "actions": "Actions",
-    "noData": "No records found."
+    "noData": "No records found.",
+
+    "columns": {
+      "name": "Name",
+      "description": "Description",
+      "category": "Category",
+      "gender": "Gender",
+      "ageGroup": "Age Group",
+      "region": "Region",
+      "actions": "Actions"
+    }
   },
 
   "search": {

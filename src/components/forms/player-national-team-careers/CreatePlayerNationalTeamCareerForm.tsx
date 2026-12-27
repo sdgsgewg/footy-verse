@@ -1,7 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-
 import { PlayerNationalTeamCareerCreateInput } from "@/types/player-national-team-career";
 
 import FormHeader from "../base/FormHeader";
@@ -10,7 +8,7 @@ import FormContentWrapper from "../base/FormContentWrapper";
 
 import { ComboboxField, DateField } from "../fields";
 
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 import { useCreatePlayerNationalTeamCareerForm } from "@/hooks/dashboard/player-national-teams";
 import { useNationalTeamOptions } from "@/hooks/national-teams";
 
@@ -18,6 +16,7 @@ import { parseDateString } from "@/lib/utils/date";
 
 import DynamicFormSection from "../shared/DynamicFormSection";
 import PlayerShirtNumberSection from "../shared/PlayerShirtNumberSection";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   loading?: boolean;
@@ -31,9 +30,7 @@ const CreatePlayerNationalTeamCareerForm = ({
   disableGuard = false,
   onSubmit,
 }: Props) => {
-  const tForm = useTranslations("dashboard.playerNationalTeamCareers.form");
-
-  const { tLabels, tPlaceholders } = useCrudFormTranslations(
+  const { tForm, tLabels, tPlaceholders } = useDashboardTranslations(
     "playerNationalTeamCareer",
   );
 

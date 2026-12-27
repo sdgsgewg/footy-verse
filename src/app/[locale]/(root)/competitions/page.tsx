@@ -10,12 +10,11 @@ import { useCompetitionFilter, useCompetitions } from "@/hooks/competitions";
 import CompetitionFilters from "@/components/public/competitions/CompetitionFilters";
 import CompetitionActiveFiltersBar from "@/components/public/competitions/CompetitionActiveFiltersBar";
 import { mapCompetitionToEntityItem } from "@/lib/entities/mapper";
+import { useCommonTranslations } from "@/hooks/translations";
 
 export default function Page() {
   const t = useTranslations("public.competitions");
-
-  const tCommonStates = useTranslations("common.states");
-  const tEntities = useTranslations("entities");
+  const { tCommonStates, tEntities } = useCommonTranslations();
 
   const {
     filters,

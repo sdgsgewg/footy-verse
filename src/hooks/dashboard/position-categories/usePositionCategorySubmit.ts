@@ -1,7 +1,7 @@
-import { useTranslations } from "next-intl";
 import { UpsertPositionCategoryInput } from "@/types/position-category";
 import { useCreatePositionCategory } from "./useCreatePositionCategory";
 import { useUpdatePositionCategory } from "./useUpdatePositionCategory";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface SubmitOptions {
   id?: string;
@@ -10,8 +10,7 @@ interface SubmitOptions {
 }
 
 export function usePositionCategorySubmit() {
-  const tCommonActions = useTranslations("common.actions");
-  const tCommonStates = useTranslations("common.states");
+  const { tCommonActions, tCommonStates } = useCommonTranslations();
 
   const createMutation = useCreatePositionCategory();
 

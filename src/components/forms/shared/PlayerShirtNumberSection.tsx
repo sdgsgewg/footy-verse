@@ -19,6 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { parseDateString } from "@/lib/utils/date";
 import EmptyFormState from "./EmptyFormState";
+import { useCommonTranslations } from "@/hooks/translations";
 
 export interface PlayerShirtNumberSectionProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -67,7 +68,7 @@ export default function PlayerShirtNumberSection({
   const tPlaceholders = useTranslations(
     `${namespace}.placeholders.shirtNumbers`,
   );
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   const arrayFieldName = namePrefix
     ? `${namePrefix}.shirt_numbers`

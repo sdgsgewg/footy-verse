@@ -66,12 +66,14 @@
     }
   },
 
-  "columns": {
-    "name": "Nama",
-    "category": "Kategori",
-    "scope": "Cakupan",
-    "participant": "Partisipan",
-    "gender": "Jenis Kelamin",
-    "location": "Lokasi"
+  "table": {
+    "columns": {
+      "name": "Nama",
+      "category": "Kategori",
+      "scope": "Cakupan",
+      "participant": "Partisipan",
+      "gender": "Jenis Kelamin",
+      "location": "Lokasi"
+    }
   }
 }

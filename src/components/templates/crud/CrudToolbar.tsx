@@ -1,10 +1,10 @@
 "use client";
 
 import { Search, Filter, PlusCircle, ListOrdered } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface CrudToolbarProps {
   loading?: boolean;
@@ -32,8 +32,7 @@ export default function CrudToolbar({
   onCreate,
   onReorder,
 }: CrudToolbarProps) {
-  const tCommon = useTranslations("common");
-  const tActions = useTranslations("common.actions");
+  const { tCommon, tCommonActions } = useCommonTranslations();
 
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -58,7 +57,7 @@ export default function CrudToolbar({
           <Button variant="outline" onClick={onFilter} disabled={loading}>
             <Filter className="size-4" />
 
-            {tActions("filter")}
+            {tCommonActions("filter")}
           </Button>
         )}
       </div>
@@ -67,7 +66,7 @@ export default function CrudToolbar({
         <Button onClick={onCreate} disabled={loading}>
           <PlusCircle className="size-4" />
 
-          {tActions("add")}
+          {tCommonActions("add")}
         </Button>
       )}
 
@@ -75,7 +74,7 @@ export default function CrudToolbar({
         <Button variant="muted" onClick={onReorder} disabled={loading}>
           <ListOrdered className="size-4" />
 
-          {tActions("reorder")}
+          {tCommonActions("reorder")}
         </Button>
       )}
     </div>

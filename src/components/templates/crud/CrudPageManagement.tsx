@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
+import { useCommonTranslations } from "@/hooks/translations";
 import { PlusCircle } from "lucide-react";
-import { useTranslations } from "next-intl";
-import React from "react";
 
 interface Props {
   onCreate: () => void;
@@ -9,7 +8,7 @@ interface Props {
 }
 
 const CrudPageManagement = ({ onCreate, loading = false }: Props) => {
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   return (
     <div>

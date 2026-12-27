@@ -2,18 +2,15 @@
 
 import { TextAreaField, TextField } from "../fields";
 import { useCompetitionScopeForm } from "@/hooks/dashboard/competition-scopes";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 import CrudListPageForm from "@/components/templates/crud/CrudListPageForm";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   form: ReturnType<typeof useCompetitionScopeForm>["form"];
-
   loading?: boolean;
-
   isEditing: boolean;
-
   buttonText: string;
-
   resetForm: () => void;
 }
 
@@ -24,8 +21,7 @@ const CompetitionScopeForm = ({
   buttonText,
   resetForm,
 }: Props) => {
-  const { tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("competitionScope");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
 
   const { isDirty, canSubmit } = useCrudFormState({
     form,

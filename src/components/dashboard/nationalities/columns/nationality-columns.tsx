@@ -95,7 +95,7 @@ export function createNationalityColumns(
     },
   };
 
-  const defaultColumns: NationalityColumnKey[] = [
+  const defaultTableColumns: NationalityColumnKey[] = [
     "name",
     "fifaCode",
     "confederation",
@@ -103,7 +103,7 @@ export function createNationalityColumns(
     "subregion",
   ];
 
-  const selectedColumns = visibleColumns ?? defaultColumns;
+  const selectedColumns = visibleColumns ?? defaultTableColumns;
 
   return selectedColumns.map((columnKey) => columns[columnKey]);
 }

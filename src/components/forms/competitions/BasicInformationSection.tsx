@@ -3,8 +3,8 @@
 import { useTranslations } from "next-intl";
 import FormSection from "../base/FormSection";
 import { ImageField, NumberField, TextAreaField, TextField } from "../fields";
-import { useCrudFormTranslations } from "@/hooks/crud";
 import { CompetitionForm } from "@/hooks/dashboard/competitions";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   form: CompetitionForm;
@@ -21,7 +21,7 @@ const BasicInformationSection = ({ form }: Props) => {
     "dashboard.competitions.form.placeholders.basicInformation",
   );
 
-  const { tCommonLabels, tCommonPlaceholders } = useCrudFormTranslations();
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
 
   return (
     <FormSection title={tForm("title")}>
@@ -95,4 +95,3 @@ const BasicInformationSection = ({ form }: Props) => {
 };
 
 export default BasicInformationSection;
-

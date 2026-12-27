@@ -1,7 +1,7 @@
-import { useTranslations } from "next-intl";
 import { ClubFilter } from "@/types/club";
 import { SearchFilter } from "@/components/shared/filter";
 import { ClubFilterContent } from "@/components/clubs/filter";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface ClubFiltersProps {
   filters: ClubFilter;
@@ -17,7 +17,7 @@ const ClubFilters = ({
   updateFilter,
   isSearching,
 }: ClubFiltersProps) => {
-  const tCommon = useTranslations("common");
+  const { tCommon } = useCommonTranslations();
 
   return (
     <div className="flex flex-col gap-4">

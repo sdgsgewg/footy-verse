@@ -8,7 +8,7 @@ import { useRegionOptions } from "@/hooks/dashboard/regions";
 import { useConfederationOptions } from "@/hooks/confederations/useConfederationOptions";
 import { useCompetitionScopeOptions } from "@/hooks/dashboard/competition-scopes";
 import { CompetitionForm } from "@/hooks/dashboard/competitions";
-import { useCrudFormTranslations } from "@/hooks/crud";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   form: CompetitionForm;
@@ -23,7 +23,7 @@ const ScopeAndLocationSection = ({ form }: Props) => {
     "dashboard.competitions.form.placeholders.scopeAndLocation",
   );
 
-  const { tCommonLabels, tCommonPlaceholders } = useCrudFormTranslations();
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
 
   const { competitionScopeOptions, loading: isCompetitionScopeLoading } =
     useCompetitionScopeOptions();

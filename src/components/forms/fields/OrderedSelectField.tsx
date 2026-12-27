@@ -49,7 +49,6 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
 
 import SortableOrderedItem from "./SortableOrderedItem";
 
@@ -58,6 +57,7 @@ import { OrderedSelectFieldProps } from "@/types/ordered-select";
 import { normalizeOrderedValues } from "@/utils/ordered";
 
 import Image from "next/image";
+import { useCommonTranslations } from "@/hooks/translations";
 
 const OrderedSelectField = <T extends OrderedEntity>({
   field,
@@ -74,8 +74,7 @@ const OrderedSelectField = <T extends OrderedEntity>({
 }: OrderedSelectFieldProps<T>) => {
   const [open, setOpen] = React.useState(false);
 
-  const tActions = useTranslations("common.actions");
-  const tCommonStates = useTranslations("common.states");
+  const { tCommonActions, tCommonStates } = useCommonTranslations();
 
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
@@ -185,7 +184,7 @@ const OrderedSelectField = <T extends OrderedEntity>({
             onClick={clear}
           >
             <RotateCcw className="size-3" />
-            {tActions("clear")}
+            {tCommonActions("clear")}
           </Button>
         )}
       </div>

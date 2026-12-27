@@ -3,7 +3,6 @@
 import ConnectionErrorAlert from "@/components/feedback/ConnectionErrorAlert";
 import { useClubFilter, useClubs } from "@/hooks/clubs";
 import { isLikelyConnectionError } from "@/lib/utils/connection-error";
-import { useTranslations } from "next-intl";
 import { CrudListPage } from "@/components/templates/crud";
 import { useClubActions } from "@/hooks/dashboard/clubs";
 import { createSortHandler } from "@/lib/utils/crud";
@@ -13,10 +12,14 @@ import { ClubFilterContent } from "@/components/clubs/filter";
 import { ClubFilter } from "@/types/club";
 import { useCrudFilterDialog } from "@/hooks/crud/useCrudFilterDialog";
 import { createClubColumns } from "@/components/dashboard/clubs/columns/club-columns";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 export default function ClubsManagementPage() {
-  const tColumns = useTranslations("dashboard.clubs.columns");
-  const tCommon = useTranslations("common");
+  const { tCommon, tCommonTableColumns } = useCommonTranslations();
+  const { tTableColumns } = useDashboardTranslations("club");
 
   const { getTitle } = useCrudPageTitle();
 
@@ -62,13 +65,10 @@ export default function ClubsManagementPage() {
   const { handleCreate, handleView, handleEdit, handleDelete } =
     useClubActions();
 
-  const columns = createClubColumns(
-    {
-      shortName: tColumns("name"),
-      nationality: tColumns("nationality"),
-    },
-    ["shortName", "nationality"],
-  );
+  const columns = createClubColumns({
+    shortName: tCommonTableColumns("name"),
+    nationality: tTableColumns("nationality"),
+  });
 
   const handleSort = createSortHandler({
     sortBy: filters.sortBy,

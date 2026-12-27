@@ -13,11 +13,13 @@
     }
   },
 
-  "columns": {
-    "name": "Nama",
-    "fifaCode": "Kode FIFA ",
-    "confederation": "Konfederasi",
-    "region": "Zona Wilayah",
-    "subregion": "Sub Zona Wilayah"
+  "table": {
+    "columns": {
+      "name": "Nama",
+      "fifaCode": "Kode FIFA ",
+      "confederation": "Konfederasi",
+      "region": "Zona Wilayah",
+      "subregion": "Sub Zona Wilayah"
+    }
   }
 }

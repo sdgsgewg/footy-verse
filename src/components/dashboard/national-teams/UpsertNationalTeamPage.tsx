@@ -10,11 +10,11 @@ import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { useRouter } from "@/navigation";
 import { ENTITY_CONFIG } from "@/config/entities";
-import { useTranslations } from "next-intl";
 import NationalTeamForm from "@/components/forms/national-teams/NationalTeamForm";
 import { useNationalTeams } from "@/hooks/national-teams";
 import { NationalTeamTable } from "../nationalities/table";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   nationalityLookup: NationalityLookupResponse;
@@ -23,7 +23,7 @@ interface Props {
 export default function UpsertNationalTeamPage({ nationalityLookup }: Props) {
   const router = useRouter();
 
-  const tTable = useTranslations("dashboard.nationalTeams.table");
+  const { tTable } = useDashboardTranslations("nationalTeam");
 
   const { getTitle } = useCrudPageTitle();
 

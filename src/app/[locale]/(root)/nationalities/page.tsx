@@ -9,15 +9,14 @@ import PageHeader from "@/components/shared/PageHeader";
 import { PaginationSection } from "@/components/shared/pagination";
 import { useFilterSync } from "@/hooks/filter";
 import { useNationalities, useNationalityFilter } from "@/hooks/nationalities";
+import { useCommonTranslations } from "@/hooks/translations";
 import { mapNationalityToEntityItem } from "@/lib/entities/mapper";
 import { EntityItem } from "@/types/entity";
 import { useTranslations } from "next-intl";
 
 export default function Page() {
   const t = useTranslations("public.nationalities");
-
-  const tCommonStates = useTranslations("common.states");
-  const tEntities = useTranslations("entities");
+  const { tCommonStates, tEntities } = useCommonTranslations();
 
   const {
     filters,

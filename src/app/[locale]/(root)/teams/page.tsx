@@ -5,6 +5,7 @@ import PageHeader from "@/components/shared/PageHeader";
 import { ROUTES } from "@/constants/routes";
 import { useClubs } from "@/hooks/clubs";
 import { useNationalities } from "@/hooks/nationalities";
+import { useCommonTranslations } from "@/hooks/translations";
 import { useRouter } from "@/navigation";
 import { TeamItem } from "@/types/team";
 import { useTranslations } from "next-intl";
@@ -14,8 +15,7 @@ export default function TeamsPage() {
   const tClubs = useTranslations("public.clubs");
   const tNationalities = useTranslations("public.nationalities");
 
-  const tCommonStates = useTranslations("common.states");
-  const tEntities = useTranslations("entities");
+  const { tCommonStates, tEntities } = useCommonTranslations();
 
   const router = useRouter();
 

@@ -1,10 +1,9 @@
 import { ArrowRight, Database } from "lucide-react";
-import { useTranslations } from "next-intl";
-
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/feedback/EmptyState";
 import { EntityItem } from "@/types/entity";
 import { EntityCard, EntityCardSkeleton, EntityCardWrapper } from "./cards";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface Props {
   items: EntityItem[];
@@ -32,8 +31,7 @@ export default function EntityDataSection({
   empty,
   showMore,
 }: Props) {
-  const tCommonActions = useTranslations("common.actions");
-  const tCommonStates = useTranslations("common.states");
+  const { tCommonActions, tCommonStates } = useCommonTranslations();
 
   const modifiedItems = showAllData ? items : items.slice(0, 10);
 

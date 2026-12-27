@@ -9,15 +9,17 @@ import { useCompetitionFilter, useCompetitions } from "@/hooks/competitions";
 import { isLikelyConnectionError } from "@/lib/utils/connection-error";
 import { createSortHandler } from "@/lib/utils/crud";
 import { CompetitionFilter } from "@/types/competition";
-import { useTranslations } from "next-intl";
 import { CompetitionFilterContent } from "@/components/competitions/filter";
 import { useCrudFilterDialog } from "@/hooks/crud/useCrudFilterDialog";
 import { createCompetitionColumns } from "@/components/dashboard/competitions/columns/competition-columns";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 export default function PlayersManagementPage() {
-  const t = useTranslations();
-  const tCommon = useTranslations("common");
-  const tColumn = useTranslations("dashboard.competitions.columns");
+  const { t, tCommon, tCommonTableColumns } = useCommonTranslations();
+  const { tTableColumns } = useDashboardTranslations("competition");
 
   const { getTitle } = useCrudPageTitle();
 
@@ -63,17 +65,14 @@ export default function PlayersManagementPage() {
   const { handleCreate, handleView, handleEdit, handleDelete } =
     useCompetitionActions();
 
-  const columns = createCompetitionColumns(
-    {
-      name: tColumn("name"),
-      category: tColumn("category"),
-      scope: tColumn("scope"),
-      participantType: tColumn("participant"),
-      gender: tColumn("gender"),
-      location: tColumn("location"),
-    },
-    t,
-  );
+  const columns = createCompetitionColumns(t, {
+    name: tCommonTableColumns("name"),
+    category: tCommonTableColumns("category"),
+    scope: tTableColumns("scope"),
+    participantType: tTableColumns("participant"),
+    gender: tCommonTableColumns("gender"),
+    location: tTableColumns("location"),
+  });
 
   const handleSort = createSortHandler({
     sortBy: filters.sortBy,

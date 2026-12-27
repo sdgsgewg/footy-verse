@@ -11,17 +11,17 @@ import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { PlayerMarketValueHistoryTable } from "@/components/players/table";
 import { ENTITY_CONFIG } from "@/config/entities";
-import { useTranslations } from "next-intl";
 import PlayerMarketValueForm from "@/components/forms/player-market-values/PlayerMarketValueForm";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
 import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
 }
 
 export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
-  const tTable = useTranslations("dashboard.playerMarketValues.table");
+  const { tTable } = useDashboardTranslations("playerMarketValue");
 
   const { getTitle } = useCrudPageTitle();
 

@@ -66,12 +66,14 @@
     }
   },
 
-  "columns": {
-    "name": "Name",
-    "category": "Category",
-    "scope": "Scope",
-    "participant": "Participant",
-    "gender": "Gender",
-    "location": "Location"
+  "table": {
+    "columns": {
+      "name": "Name",
+      "category": "Category",
+      "scope": "Scope",
+      "participant": "Participant",
+      "gender": "Gender",
+      "location": "Location"
+    }
   }
 }

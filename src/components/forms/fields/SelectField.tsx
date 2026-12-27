@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { Loader2 } from "lucide-react";
 import type { AnyFieldApi } from "@tanstack/react-form";
-import { useTranslations } from "next-intl";
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
@@ -15,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import { Option } from "@/types/option";
 import { cn } from "@/lib/utils";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface SelectFieldProps {
   field: AnyFieldApi;
@@ -43,7 +43,7 @@ export default function SelectField({
   disabled = false,
   className,
 }: SelectFieldProps) {
-  const tCommonStates = useTranslations("common.states");
+  const { tCommonStates } = useCommonTranslations();
 
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 

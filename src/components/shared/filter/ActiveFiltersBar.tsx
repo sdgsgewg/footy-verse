@@ -1,5 +1,5 @@
+import { useCommonTranslations } from "@/hooks/translations";
 import { X } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 export interface ActiveFilterChip {
   key: string;
@@ -16,7 +16,7 @@ export default function ActiveFiltersBar({
   chips,
   clearFilters,
 }: ActiveFiltersBarProps) {
-  const tCommonActions = useTranslations("common.actions");
+  const { tCommonActions } = useCommonTranslations();
 
   if (chips.length === 0) return null;
 

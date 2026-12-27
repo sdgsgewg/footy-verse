@@ -10,10 +10,9 @@ import FormWrapper from "../base/FormWrapper";
 import FormContentWrapper from "../base/FormContentWrapper";
 
 import { useNationalTeamForm } from "@/hooks/dashboard/national-teams";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 
 import { DynamicTableSection, FormTableHead } from "../shared";
-import { useTranslations } from "next-intl";
 import { getAgeGroupOptions, getGenderOptions } from "@/lib/constants/options";
 import { getNationalTeamTypeOptions } from "@/lib/national-teams/options";
 import { Gender } from "@/enums/Gender";
@@ -21,6 +20,10 @@ import { AgeGroup } from "@/enums/AgeGroup";
 import { NationalTeamType } from "@/enums/NationalTeamType";
 import { TableCell } from "@/components/ui/table";
 import { SelectField } from "../fields";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 interface Props {
   nationalTeams?: NationalTeamEditResponse[];
@@ -33,10 +36,9 @@ const NationalTeamForm = ({
   loading = false,
   onSubmit,
 }: Props) => {
-  const t = useTranslations();
-
+  const { t } = useCommonTranslations();
   const { tForm, tLabels, tPlaceholders } =
-    useCrudFormTranslations("nationalTeam");
+    useDashboardTranslations("nationalTeam");
 
   const arrayFieldName = "nationalTeams";
 

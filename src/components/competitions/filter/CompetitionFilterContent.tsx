@@ -4,9 +4,9 @@ import { SelectField } from "@/components/shared/fields";
 import { Gender } from "@/enums/Gender";
 import { ParticipantType } from "@/enums/ParticipantType";
 import { useCompetitionFilterOptions } from "@/hooks/competitions";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 import { CompetitionFilter } from "@/types/competition";
-import { useTranslations } from "next-intl";
 
 interface CompetitionFilterContentProps {
   filters: CompetitionFilter;
@@ -22,10 +22,7 @@ export default function CompetitionFilterContent({
   updateFilter,
   showLabel = false,
 }: CompetitionFilterContentProps) {
-  const tLabels = useTranslations("dashboard.competitions.form.labels");
-  const tPlaceholders = useTranslations(
-    "dashboard.competitions.form.placeholders",
-  );
+  const { tLabels, tPlaceholders } = useDashboardTranslations("competition");
 
   const {
     competitionCategoryOptions,

@@ -1,7 +1,7 @@
-import { useTranslations } from "next-intl";
 import { NationalityFilter } from "@/types/nationality";
 import { SearchFilter } from "@/components/shared/filter";
 import { NationalityFilterContent } from "@/components/nationalities/filter";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface NationalityFiltersProps {
   filters: NationalityFilter;
@@ -17,7 +17,7 @@ const NationalityFilters = ({
   updateFilter,
   isSearching,
 }: NationalityFiltersProps) => {
-  const tCommon = useTranslations("common");
+  const { tCommon } = useCommonTranslations();
 
   return (
     <div className="flex flex-col gap-4 mb-4">

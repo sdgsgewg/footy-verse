@@ -21,10 +21,10 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Option } from "@/types/option";
-import { useTranslations } from "next-intl";
 import { Entity } from "@/config/entities";
 import { Field, FieldLabel } from "@/components/ui/field";
 import ComboboxFieldImage from "./ComboboxFieldImage";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface ComboboxFieldProps {
   label?: string;
@@ -61,9 +61,7 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
 
   className,
 }) => {
-  const tCommon = useTranslations("common");
-  const tEntities = useTranslations("entities");
-  const tCommonStates = useTranslations("common.states");
+  const { tCommon, tCommonStates, tEntities } = useCommonTranslations();
 
   const searchPlaceholder = tCommon("combobox.searchEntity", {
     entity: tEntities(entityKey).toLowerCase(),

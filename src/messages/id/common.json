@@ -68,6 +68,13 @@
         "clickToUpload": "Klik untuk mengunggah",
         "change": "Ubah Gambar",
         "supportedFormats": "Format yang didukung: {formats}"
+      },
+
+      "combobox": {
+        "search": "Cari...",
+        "searchEntity": "Cari {entity}...",
+        "noResults": "Data tidak ditemukan.",
+        "noEntityFound": "{entity} tidak ditemukan."
       }
     },
 
@@ -225,20 +232,23 @@
     "entry": "Entri"
   },
 
-  "combobox": {
-    "search": "Cari...",
-    "searchEntity": "Cari {entity}...",
-    "noResults": "Data tidak ditemukan.",
-    "noEntityFound": "{entity} tidak ditemukan."
-  },
-
   "table": {
     "title": {
       "history": "Riwayat {entity}"
     },
 
     "actions": "Aksi",
-    "noData": "Tidak ada data yang ditemukan."
+    "noData": "Tidak ada data yang ditemukan.",
+
+    "columns": {
+      "name": "Nama",
+      "description": "Deskripsi",
+      "category": "Kategori",
+      "gender": "Jenis Kelamin",
+      "ageGroup": "Kelompok Usia",
+      "region": "Zona Wilayah",
+      "actions": "Aksi"
+    }
   },
 
   "search": {

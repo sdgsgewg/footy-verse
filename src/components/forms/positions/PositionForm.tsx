@@ -8,7 +8,11 @@ import { PositionEditResponse, UpsertPositionInput } from "@/types/position";
 import { usePositionForm } from "@/hooks/dashboard/positions";
 import { usePositionCategoryOptions } from "@/hooks/dashboard/position-categories";
 import { FormMode } from "@/types/form";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 interface Props {
   mode: FormMode;
@@ -27,8 +31,8 @@ const PositionForm = ({
   disableGuard = false,
   onSubmit,
 }: Props) => {
-  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("position");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
+  const { tLabels, tPlaceholders } = useDashboardTranslations("position");
 
   const form = usePositionForm({ position, onSubmit });
 

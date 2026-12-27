@@ -21,9 +21,11 @@
     }
   },
 
-  "columns": {
-    "name": "Nama",
-    "founded": "Tanggal Ditemukan",
-    "region": "Zona Wilayah"
+  "table": {
+    "columns": {
+      "name": "Nama",
+      "founded": "Tanggal Ditemukan",
+      "region": "Zona Wilayah"
+    }
   }
 }

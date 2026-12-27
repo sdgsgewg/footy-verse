@@ -21,9 +21,11 @@
     }
   },
 
-  "columns": {
-    "name": "Name",
-    "founded": "Founded",
-    "region": "Region"
+  "table": {
+    "columns": {
+      "name": "Name",
+      "founded": "Founded",
+      "region": "Region"
+    }
   }
 }

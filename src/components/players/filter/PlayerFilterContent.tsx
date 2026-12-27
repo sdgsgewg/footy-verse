@@ -2,8 +2,8 @@
 
 import { ComboboxField } from "@/components/shared/fields";
 import { usePlayerFilterOptions } from "@/hooks/players";
+import { useDashboardTranslations } from "@/hooks/translations";
 import { PlayerFilter } from "@/types/player";
-import { useTranslations } from "next-intl";
 
 interface PlayerFilterContentProps {
   filters: PlayerFilter;
@@ -19,10 +19,8 @@ export default function PlayerFilterContent({
   updateFilter,
   showLabel = false,
 }: PlayerFilterContentProps) {
-  const tLabels = useTranslations("dashboard.players.filter.form.labels");
-  const tPlaceholders = useTranslations(
-    "dashboard.players.filter.form.placeholders",
-  );
+  const { tFilterFormLabels, tFilterFormPlaceholders } =
+    useDashboardTranslations("player");
 
   const { positionOptions, nationalityOptions, clubTeamOptions, loading } =
     usePlayerFilterOptions();
@@ -31,11 +29,11 @@ export default function PlayerFilterContent({
     <>
       {/* Position */}
       <ComboboxField
-        label={showLabel ? tLabels("position") : undefined}
+        label={showLabel ? tFilterFormLabels("position") : undefined}
         name={`position`}
         entityKey="position"
         options={positionOptions}
-        placeholder={tPlaceholders("position")}
+        placeholder={tFilterFormPlaceholders("position")}
         loading={loading.position}
         value={filters.positionId || null}
         onChange={(value) => updateFilter("positionId", value)}
@@ -43,11 +41,11 @@ export default function PlayerFilterContent({
 
       {/* Nationality */}
       <ComboboxField
-        label={showLabel ? tLabels("nation") : undefined}
+        label={showLabel ? tFilterFormLabels("nation") : undefined}
         name={`nation`}
         entityKey="nationality"
         options={nationalityOptions}
-        placeholder={tPlaceholders("nation")}
+        placeholder={tFilterFormPlaceholders("nation")}
         loading={loading.nationality}
         value={filters.nationId || null}
         onChange={(value) => updateFilter("nationId", value)}
@@ -55,11 +53,11 @@ export default function PlayerFilterContent({
 
       {/* Club Team */}
       <ComboboxField
-        label={showLabel ? tLabels("club") : undefined}
+        label={showLabel ? tFilterFormLabels("club") : undefined}
         name={`club_team`}
         entityKey="club"
         options={clubTeamOptions}
-        placeholder={tPlaceholders("club")}
+        placeholder={tFilterFormPlaceholders("club")}
         loading={loading.clubTeam}
         value={filters.clubTeamId || null}
         onChange={(value) => updateFilter("clubTeamId", value)}

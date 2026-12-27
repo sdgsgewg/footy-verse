@@ -9,8 +9,10 @@
     }
   },
 
-  "columns": {
-    "name": "Nama",
-    "nationality": "Negara"
+  "table": {
+    "columns": {
+      "name": "Nama",
+      "nationality": "Negara"
+    }
   }
 }

@@ -10,8 +10,8 @@ import {
   PlayerClubTeamCareerHistoryTable,
   PlayerNationalTeamCareerHistoryTable,
 } from "../table";
-import { useTranslations } from "next-intl";
 import SubsectionHeader from "./SubsectionHeader";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -22,13 +22,14 @@ const PlayerCareerHistory = ({ playerLookup }: Props) => {
   const pathname = usePathname();
   const isDashboard = isDashboardPath(pathname);
 
-  const tCareerTable = useTranslations("dashboard.playerCareers.table");
+  const { tTable: tCareerTable } = useDashboardTranslations("playerCareer");
 
-  const tClubCareerTable = useTranslations(
-    "dashboard.playerClubTeamCareers.table",
+  const { tTable: tClubCareerTable } = useDashboardTranslations(
+    "playerClubTeamCareer",
   );
-  const tNationalTeamCareerTable = useTranslations(
-    "dashboard.playerNationalTeamCareers.table",
+
+  const { tTable: tNationalTeamCareerTable } = useDashboardTranslations(
+    "playerNationalTeamCareer",
   );
 
   const { playerClubTeamCareers, loading: isPlayerClubTeamCareersLoading } =

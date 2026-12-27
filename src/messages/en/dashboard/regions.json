@@ -18,9 +18,11 @@
     }
   },
 
-  "columns": {
-    "name": "Name",
-    "regionType": "Type",
-    "parentRegion": "Parent"
+  "table": {
+    "columns": {
+      "name": "Name",
+      "regionType": "Type",
+      "parentRegion": "Parent"
+    }
   }
 }

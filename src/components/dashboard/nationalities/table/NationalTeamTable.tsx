@@ -12,6 +12,7 @@ import { getNationalTeamTypeLabel } from "@/lib/national-teams/labels";
 import { NationalTeamType } from "@/enums/NationalTeamType";
 import { NationalityImageLabel } from "@/components/shared/tables/cells";
 import { NationalityLookupResponse } from "@/types/nationality";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   nationalityLookup: NationalityLookupResponse;
@@ -24,8 +25,8 @@ const NationalTeamTable = ({
   nationalTeams,
   showActions = false,
 }: Props) => {
-  const t = useTranslations("");
-  const tColumn = useTranslations("dashboard.nationalTeams.table.columns");
+  const t = useTranslations();
+  const { tTableColumns } = useDashboardTranslations("nationalTeam");
 
   const { handleView, handleDelete } =
     useNationalTeamActions(nationalityLookup);
@@ -33,7 +34,7 @@ const NationalTeamTable = ({
   const columns: DataColumn<NationalTeamListItem>[] = [
     {
       key: "name",
-      label: tColumn("name"),
+      label: tTableColumns("name"),
       className: "min-w-[320px]",
 
       render: (team) => (
@@ -43,14 +44,14 @@ const NationalTeamTable = ({
 
     {
       key: "gender",
-      label: tColumn("gender"),
+      label: tTableColumns("gender"),
 
       render: (team) => getGenderLabel(team.gender as Gender, t),
     },
 
     {
       key: "ageGroup",
-      label: tColumn("ageGroup"),
+      label: tTableColumns("ageGroup"),
 
       render: (team) =>
         team.ageGroup ? getAgeGroupLabel(team.ageGroup as AgeGroup, t) : "-",
@@ -58,7 +59,7 @@ const NationalTeamTable = ({
 
     {
       key: "teamType",
-      label: tColumn("teamType"),
+      label: tTableColumns("teamType"),
 
       render: (team) =>
         team.teamType

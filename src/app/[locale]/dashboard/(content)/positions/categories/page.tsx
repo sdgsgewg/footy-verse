@@ -2,7 +2,6 @@
 
 import ConnectionErrorAlert from "@/components/feedback/ConnectionErrorAlert";
 import { isLikelyConnectionError } from "@/lib/utils/connection-error";
-import { useTranslations } from "next-intl";
 
 import { CrudFormTablePage } from "@/components/templates/crud";
 
@@ -24,10 +23,10 @@ import {
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 
 import PositionCategoryForm from "@/components/forms/position-categories/PositionCategoryForm";
+import { useCommonTranslations } from "@/hooks/translations";
 
 export default function Page() {
-  const tCommon = useTranslations("common");
-  const tColumn = useTranslations("dashboard.positionCategories.columns");
+  const { tCommon, tCommonTableColumns } = useCommonTranslations();
 
   const { getTitle } = useCrudPageTitle();
 
@@ -62,7 +61,7 @@ export default function Page() {
   const columns: DataColumn<PositionCategoryListItem>[] = [
     {
       key: "name",
-      label: tColumn("name"),
+      label: tCommonTableColumns("name"),
       className: "min-w-[300px]",
       sortable: true,
     },

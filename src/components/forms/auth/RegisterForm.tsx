@@ -9,6 +9,7 @@ import { useRegisterForm, useRegisterMutation } from "@/hooks/auth/register";
 import { useCrudFormState } from "@/hooks/crud";
 import { toast } from "sonner";
 import { RegisterInput } from "@/types/auth/register";
+import { useCommonTranslations } from "@/hooks/translations";
 
 interface RegisterFormProps {
   locale: string;
@@ -16,21 +17,20 @@ interface RegisterFormProps {
 }
 
 export default function RegisterForm({ locale, next }: RegisterFormProps) {
-  const t = useTranslations("auth");
+  const tAuth = useTranslations("auth");
 
-  const tCommonLabels = useTranslations("common.form.labels");
-  const tCommonPlaceholders = useTranslations("common.form.placeholders");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
 
   const router = useRouter();
 
   const registerMutation = useRegisterMutation({
     onSuccess: (data) => {
       if (data.hasSession) {
-        toast.success(t("loginSuccess"));
+        toast.success(tAuth("loginSuccess"));
         router.push(next);
         router.refresh();
       } else {
-        toast.success(t("registerSuccess"), {
+        toast.success(tAuth("registerSuccess"), {
           duration: 6000,
         });
         form.reset();
@@ -83,7 +83,7 @@ export default function RegisterForm({ locale, next }: RegisterFormProps) {
         {(field) => (
           <EmailField
             field={field}
-            label={t("email")}
+            label={tAuth("email")}
             placeholder="name@example.com"
             disabled={isSubmitting}
             required
@@ -96,7 +96,7 @@ export default function RegisterForm({ locale, next }: RegisterFormProps) {
         {(field) => (
           <PasswordField
             field={field}
-            label={t("password")}
+            label={tAuth("password")}
             placeholder="••••••••"
             autoComplete="new-password"
             disabled={isSubmitting}
@@ -110,7 +110,7 @@ export default function RegisterForm({ locale, next }: RegisterFormProps) {
         {(field) => (
           <PasswordField
             field={field}
-            label={t("confirmPassword")}
+            label={tAuth("confirmPassword")}
             placeholder="••••••••"
             autoComplete="new-password"
             disabled={isSubmitting}
@@ -128,12 +128,12 @@ export default function RegisterForm({ locale, next }: RegisterFormProps) {
         {isSubmitting ? (
           <>
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-            {t("signingUp")}
+            {tAuth("signingUp")}
           </>
         ) : (
           <>
             <UserPlus className="h-4 w-4" />
-            {t("register")}
+            {tAuth("register")}
           </>
         )}
       </Button>

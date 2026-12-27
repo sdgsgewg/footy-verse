@@ -26,8 +26,12 @@ import {
 import FormHeader from "../base/FormHeader";
 import FormWrapper from "../base/FormWrapper";
 import FormContentWrapper from "../base/FormContentWrapper";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 import { FormMode } from "@/types/form";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 interface Props {
   mode: FormMode;
@@ -46,14 +50,13 @@ const PlayerForm = ({
   disableGuard = false,
   onSubmit,
 }: Props) => {
-  const t = useTranslations("dashboard.players");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
+
+  const { tForm, tLabels, tPlaceholders } = useDashboardTranslations("player");
 
   const tPrefFoot = useTranslations(
     "dashboard.players.form.options.preferredFoot",
   );
-
-  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("player");
 
   const form = usePlayerForm({
     player,
@@ -201,7 +204,7 @@ const PlayerForm = ({
                 label={tLabels("positions")}
                 placeholder={tPlaceholders("positions")}
                 loading={isPositionOptionsLoading}
-                instruction={t("form.positions.instruction")}
+                instruction={tForm("positions.instruction")}
                 options={positionOptions}
                 getId={(item) => item.position_id}
                 createValue={(id, order) => ({
@@ -221,7 +224,7 @@ const PlayerForm = ({
                 label={tLabels("nationalities")}
                 placeholder={tPlaceholders("nationalities")}
                 loading={isNationalityOptionsLoading}
-                instruction={t("form.nationalities.instruction")}
+                instruction={tForm("nationalities.instruction")}
                 options={nationalityOptions}
                 getId={(item) => item.nation_id}
                 createValue={(id, order) => ({

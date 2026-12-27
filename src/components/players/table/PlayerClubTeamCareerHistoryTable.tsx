@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { formatLocaleDate } from "@/lib/utils/date";
 import { usePlayerClubTeamCareerActions } from "@/hooks/dashboard/player-club-team-careers";
 import { PlayerClubTeamCareerListItem } from "@/types/player-club-team-career";
@@ -8,6 +8,7 @@ import { DataColumn } from "@/types/table";
 import { DataTable } from "../../shared/tables/DataTable";
 import { ClubImageLabel } from "@/components/shared/tables/cells";
 import { PlayerLookupResponse } from "@/types/player";
+import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -22,9 +23,7 @@ const PlayerClubTeamCareerHistoryTable = ({
   loading,
   showActions = false,
 }: Props) => {
-  const tColumn = useTranslations(
-    "dashboard.playerClubTeamCareers.table.columns",
-  );
+  const { tTableColumns } = useDashboardTranslations("playerClubTeamCareer");
 
   const locale = useLocale();
 
@@ -34,7 +33,7 @@ const PlayerClubTeamCareerHistoryTable = ({
   const columns: DataColumn<PlayerClubTeamCareerListItem>[] = [
     {
       key: "name",
-      label: tColumn("club"),
+      label: tTableColumns("club"),
       className: "min-w-[320px]",
 
       render: (team) => (
@@ -44,7 +43,7 @@ const PlayerClubTeamCareerHistoryTable = ({
 
     {
       key: "joinedAt",
-      label: tColumn("joinedAt"),
+      label: tTableColumns("joinedAt"),
 
       render: (team) =>
         team.joinedAt ? formatLocaleDate(team.joinedAt, locale) : "-",
@@ -52,7 +51,7 @@ const PlayerClubTeamCareerHistoryTable = ({
 
     {
       key: "leftAt",
-      label: tColumn("leftAt"),
+      label: tTableColumns("leftAt"),
 
       render: (team) =>
         team.leftAt ? formatLocaleDate(team.leftAt, locale) : "-",

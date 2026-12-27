@@ -9,8 +9,12 @@ import { useConfederationOptions } from "@/hooks/confederations/useConfederation
 import { ImageField, SelectField, TextField } from "../fields";
 
 import { FormHeader, FormWrapper, SideBySideFormContentWrapper } from "../base";
-import { useCrudFormState, useCrudFormTranslations } from "@/hooks/crud";
+import { useCrudFormState } from "@/hooks/crud";
 import { useSubregionOptions } from "@/hooks/dashboard/regions";
+import {
+  useCommonTranslations,
+  useDashboardTranslations,
+} from "@/hooks/translations";
 
 interface Props {
   mode: FormMode;
@@ -29,8 +33,8 @@ const NationalityForm = ({
   disableGuard = false,
   onSubmit,
 }: Props) => {
-  const { tLabels, tPlaceholders, tCommonLabels, tCommonPlaceholders } =
-    useCrudFormTranslations("nationality");
+  const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
+  const { tLabels, tPlaceholders } = useDashboardTranslations("nationality");
 
   const form = useNationalityForm(nationality, onSubmit);
 
