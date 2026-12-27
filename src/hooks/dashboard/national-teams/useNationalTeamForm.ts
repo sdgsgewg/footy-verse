@@ -21,16 +21,8 @@ interface UseNationalTeamFormOptions {
   onSubmit: (payload: UpsertNationalTeamsInput) => void;
 }
 
-const createEmptyNationalTeam =
-  (): NationalTeamFormValues["nationalTeams"][number] => ({
-    id: null,
-    gender: null,
-    age_group: null,
-    team_type: null,
-  });
-
 const createEmptyForm = (): NationalTeamFormValues => ({
-  nationalTeams: [createEmptyNationalTeam()],
+  nationalTeams: [],
 });
 
 function mapNationalTeams(
