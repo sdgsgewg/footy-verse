@@ -1,6 +1,7 @@
 import { deletePlayerNationalTeamCareer } from "@/lib/api/player-national-team-career";
 import { useCrudMutation } from "../useCrudMutation";
 import { playerNationalTeamCareerKeys } from "@/lib/react-query/keys/playerNationalTeamCareerKeys";
+import { playerKeys } from "@/lib/react-query/keys/playerKeys";
 
 interface DeletePlayerNationalTeamCareerPayload {
   playerNationalTeamCareerId: string;
@@ -12,7 +13,12 @@ export function useDeletePlayerNationalTeamCareer(playerId: string) {
     mutationFn: ({ playerNationalTeamCareerId }) =>
       deletePlayerNationalTeamCareer(playerId, playerNationalTeamCareerId),
 
-    invalidateQueries: [{ queryKey: playerNationalTeamCareerKeys.lists() }],
+    invalidateQueries: [
+      { queryKey: playerKeys.detail(playerId) },
+      { queryKey: playerKeys.summary(playerId) },
+
+      { queryKey: playerNationalTeamCareerKeys.lists() },
+    ],
 
     entityKey: "playerNationalTeamCareer",
 

@@ -47,7 +47,7 @@ export const fetchNationalTeamOptions = async (): Promise<Option[]> => {
  * @param nationId
  * @returns NationalTeamEditResponse[]
  */
-export const fetchNationalTeamEdit = async (
+export const fetchNationalTeamsForEdit = async (
   nationId: string,
 ): Promise<NationalTeamEditResponse[]> => {
   const { data } = await apiClient.get<{

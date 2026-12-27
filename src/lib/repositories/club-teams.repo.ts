@@ -9,7 +9,7 @@ import {
   ClubTeamLookupResponse,
   ClubTeamSummaryResponse,
   DbClubTeamDetailRow,
-  DbClubTeamEditRow,
+  DbClubTeamEditRpcRow,
   DbClubTeamListRow,
   DbClubTeamOptionRpcRow,
   DbClubTeamSummaryRpcRow,
@@ -17,8 +17,8 @@ import {
 } from "@/types/club-team";
 import {
   mapClubTeamDetailResponse,
-  mapClubTeamEditResponse,
   mapClubTeamListItem,
+  mapClubTeamsForEditResponse,
   mapClubTeamSummaryResponse,
 } from "../club-teams/mapper";
 import { createEntityActivityLog } from "./activity-logs.repo";
@@ -119,21 +119,20 @@ export async function getClubTeamOptionsRepo(): Promise<Option[]> {
  * @param clubId
  * @returns ClubTeamEditResponse[]
  */
-export async function getClubTeamEditRepo(
+export async function getClubTeamsForEditRepo(
   clubId: string,
 ): Promise<ClubTeamEditResponse[]> {
   const supabase = await getSupabase();
 
-  const { data, error } = await supabase
-    .from(getTable())
-    .select("id, gender, squad_type, age_group")
-    .eq("club_id", clubId)
-    .overrideTypes<DbClubTeamEditRow[]>();
+  const { data, error } = await supabase.rpc("get_club_teams_for_edit", {
+    p_club_id: clubId,
+  });
 
   if (error) throw error;
-  if (!data) return [];
 
-  return data.map(mapClubTeamEditResponse);
+  const rows = (data ?? []) as DbClubTeamEditRpcRow[];
+
+  return rows.map(mapClubTeamsForEditResponse);
 }
 
 function getClubTeamDetailBaseQuery() {

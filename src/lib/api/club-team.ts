@@ -48,7 +48,7 @@ export const fetchClubTeamOptions = async (): Promise<Option[]> => {
  * @param clubId
  * @returns ClubTeamEditResponse[]
  */
-export const fetchClubTeamEdit = async (
+export const fetchClubTeamsForEdit = async (
   clubId: string,
 ): Promise<ClubTeamEditResponse[]> => {
   const { data } = await apiClient.get<{

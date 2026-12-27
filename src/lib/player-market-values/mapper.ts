@@ -37,7 +37,7 @@ export function mapPlayerMarketValueListItem(
   };
 }
 
-export function mapPlayerMarketValueEditResponse(
+export function mapPlayerMarketValuesForEditResponse(
   playerMarketValue: DbPlayerMarketValueEditRow,
 ): PlayerMarketValueEditResponse {
   const { market_value } = playerMarketValue;

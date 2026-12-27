@@ -6,9 +6,9 @@ import {
   NationalTeamListItem,
   NationalTeamResponse,
   DbNationalTeamRow,
-  DbNationalTeamEditRow,
   DbNationalTeamSummaryRpcRow,
   NationalTeamSummaryResponse,
+  DbNationalTeamEditRpcRow,
 } from "@/types/national-team";
 import { getImageUrl } from "../images/image-url";
 import { STORAGE_BUCKETS } from "../storage";
@@ -37,8 +37,8 @@ export function mapNationalTeamListItem(
   };
 }
 
-export function mapNationalTeamEditResponse(
-  nationalTeam: DbNationalTeamEditRow,
+export function mapNationalTeamsForEditResponse(
+  nationalTeam: DbNationalTeamEditRpcRow,
 ): NationalTeamEditResponse {
   const { id, gender, age_group, team_type } = nationalTeam;
 

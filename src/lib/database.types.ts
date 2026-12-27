@@ -1261,6 +1261,15 @@ export type Database = {
           total_market_value: number
         }[]
       }
+      get_club_teams_for_edit: {
+        Args: { p_club_id: string }
+        Returns: {
+          age_group: string
+          gender: string
+          id: string
+          squad_type: string
+        }[]
+      }
       get_clubs: {
         Args: {
           p_limit?: number
@@ -1275,6 +1284,40 @@ export type Database = {
           image: string
           nationality_image: string
           nationality_name: string
+          short_name: string
+          slug: string
+          total_count: number
+        }[]
+      }
+      get_contract_expiring_players: {
+        Args: {
+          p_club_team_id?: string
+          p_end_of_contract_year?: number
+          p_limit?: number
+          p_nation_id?: string
+          p_page?: number
+          p_position_id?: string
+          p_search?: string
+          p_sort_by?: string
+          p_sort_order?: string
+        }
+        Returns: {
+          club_team_shirt_number: number
+          current_club_team_image: string
+          current_club_team_name: string
+          current_nationality_image: string
+          current_nationality_name: string
+          dob: string
+          id: string
+          image: string
+          main_position_display_order: number
+          main_position_id: string
+          main_position_name: string
+          market_value: number
+          national_team_shirt_number: number
+          position_category_display_order: number
+          position_category_id: string
+          position_category_name: string
           short_name: string
           slug: string
           total_count: number
@@ -1345,6 +1388,15 @@ export type Database = {
           squad_size: number
           team_type: string
           total_market_value: number
+        }[]
+      }
+      get_national_teams_for_edit: {
+        Args: { p_nation_id: string }
+        Returns: {
+          age_group: string
+          gender: string
+          id: string
+          team_type: string
         }[]
       }
       get_nationalities: {
@@ -1555,6 +1607,10 @@ export type Database = {
       upsert_club_teams_trx: {
         Args: { p_club_id: string; p_club_teams: Json }
         Returns: undefined
+      }
+      upsert_club_trx: {
+        Args: { p_club: Json; p_club_id: string; p_club_slug: string }
+        Returns: string
       }
       upsert_national_teams_trx: {
         Args: { p_nation_id: string; p_national_teams: Json }

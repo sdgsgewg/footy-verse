@@ -3,26 +3,24 @@
 import { usePlayerDetail } from "@/hooks/dashboard/players";
 import { PlayerLookupResponse } from "@/types/player";
 import {
-  usePlayerMarketValueEdit,
   usePlayerMarketValues,
+  usePlayerMarketValuesForEdit,
   usePlayerMarketValueSubmit,
 } from "@/hooks/dashboard/player-market-values";
 import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { PlayerMarketValueHistoryTable } from "@/components/players/table";
-import { useRouter } from "@/navigation";
 import { ENTITY_CONFIG } from "@/config/entities";
 import { useTranslations } from "next-intl";
 import PlayerMarketValueForm from "@/components/forms/player-market-values/PlayerMarketValueForm";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
+import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
 }
 
 export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
-  const router = useRouter();
-
   const tTable = useTranslations("dashboard.playerMarketValues.table");
 
   const { getTitle } = useCrudPageTitle();
@@ -44,13 +42,17 @@ export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
   });
 
   const {
-    editPlayerMarketValues,
-    isLoading: isEditPlayerMarketValuesLoading,
-    error: isEditPlayerMarketValuesError,
-    refetch: refetchEditPlayerMarketValues,
-  } = usePlayerMarketValueEdit(playerLookup.id);
+    playerMarketValuesForEdit,
+    isLoading: isPlayerMarketValuesForEditLoading,
+    error: isPlayerMarketValuesForEditError,
+    refetch: refetchPlayerMarketValuesForEdit,
+  } = usePlayerMarketValuesForEdit(playerLookup.id);
 
   const { submit, isSubmitting } = usePlayerMarketValueSubmit(playerLookup);
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
+  );
 
   return (
     <PageStateWrapper
@@ -71,12 +73,12 @@ export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
           {(readyPlayerMarketValues) => (
             <PageStateWrapper
               entityKey="playerMarketValue"
-              data={editPlayerMarketValues}
-              isLoading={isEditPlayerMarketValuesLoading}
-              error={isEditPlayerMarketValuesError}
-              onRetry={refetchEditPlayerMarketValues}
+              data={playerMarketValuesForEdit}
+              isLoading={isPlayerMarketValuesForEditLoading}
+              error={isPlayerMarketValuesForEditError}
+              onRetry={refetchPlayerMarketValuesForEdit}
             >
-              {(readyEditPlayerMarketValues) => (
+              {(readyPlayerMarketValuesForEdit) => (
                 <TableFormLayout
                   title={getTitle(
                     "upsert",
@@ -92,16 +94,13 @@ export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
                   }
                   form={
                     <PlayerMarketValueForm
-                      playerMarketValues={readyEditPlayerMarketValues}
+                      playerMarketValues={readyPlayerMarketValuesForEdit}
                       loading={isSubmitting}
+                      disableGuard={disableGuard}
                       onSubmit={(payload) =>
                         submit({
                           payload,
-                          onSuccess: () => {
-                            router.push(
-                              `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
-                            );
-                          },
+                          onSuccess: navigateBack,
                         })
                       }
                     />

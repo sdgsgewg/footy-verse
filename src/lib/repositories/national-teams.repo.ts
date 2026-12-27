@@ -3,7 +3,7 @@ import { requireEntity } from "./helpers/require-entity";
 import { ENTITY_CONFIG } from "@/config/entities";
 import {
   DbNationalTeamDetailRow,
-  DbNationalTeamEditRow,
+  DbNationalTeamEditRpcRow,
   DbNationalTeamListRow,
   DbNationalTeamOptionRpcRow,
   DbNationalTeamSummaryRpcRow,
@@ -17,8 +17,8 @@ import {
 } from "@/types/national-team";
 import {
   mapNationalTeamDetailResponse,
-  mapNationalTeamEditResponse,
   mapNationalTeamListItem,
+  mapNationalTeamsForEditResponse,
   mapNationalTeamSummaryResponse,
 } from "../national-teams/mapper";
 import { createEntityActivityLog } from "./activity-logs.repo";
@@ -118,21 +118,20 @@ export async function getNationalTeamOptionsRepo(): Promise<Option[]> {
  * @param nationId
  * @returns NationalTeamEditResponse[]
  */
-export async function getNationalTeamEditRepo(
+export async function getNationalTeamsForEditRepo(
   nationId: string,
 ): Promise<NationalTeamEditResponse[]> {
   const supabase = await getSupabase();
 
-  const { data, error } = await supabase
-    .from(getTable())
-    .select("id, gender, age_group, team_type")
-    .eq("nation_id", nationId)
-    .overrideTypes<DbNationalTeamEditRow[]>();
+  const { data, error } = await supabase.rpc("get_national_teams_for_edit", {
+    p_nation_id: nationId,
+  });
 
   if (error) throw error;
-  if (!data) return [];
 
-  return data.map(mapNationalTeamEditResponse);
+  const rows = (data ?? []) as DbNationalTeamEditRpcRow[];
+
+  return rows.map(mapNationalTeamsForEditResponse);
 }
 
 function getNationalTeamDetailBaseQuery() {

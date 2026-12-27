@@ -14,6 +14,8 @@ export function useCrudFormTranslations(entityKey?: Entity) {
     return entityKey;
   };
 
+  const tForm = useTranslations(`dashboard.${getModifiedEntityKey()}s.form`);
+
   const tLabels = useTranslations(
     `dashboard.${getModifiedEntityKey()}s.form.labels`,
   );
@@ -29,6 +31,7 @@ export function useCrudFormTranslations(entityKey?: Entity) {
   const tCommon = useTranslations("common");
 
   return {
+    tForm,
     tLabels,
     tPlaceholders,
     tCommonLabels,

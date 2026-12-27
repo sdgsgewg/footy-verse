@@ -1,18 +1,17 @@
 import { z } from "zod";
-import { idSchema } from "../primitives.schema";
+import { idSchema, nullableIdSchema } from "../primitives.schema";
 import { ageGroupSchema, genderSchema, squadTypeSchema } from "../enums.schema";
 import { SquadType } from "@/enums/SquadType";
 
 export const clubTeamMutationSchema = z
   .object({
-    id: idSchema.optional().nullable(),
+    id: nullableIdSchema,
     gender: z.union([genderSchema, z.literal("")]).nullable(),
     squad_type: z.union([squadTypeSchema, z.literal("")]).nullable(),
     age_group: z
       .union([ageGroupSchema, z.literal("")])
       .nullable()
       .optional(),
-    club_id: idSchema.optional(),
   })
   .superRefine(({ squad_type, age_group }, ctx) => {
     if (squad_type === SquadType.ACADEMY) {
@@ -25,14 +24,6 @@ export const clubTeamMutationSchema = z
       }
 
       return;
-    }
-
-    if (age_group) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Age group is only allowed for Academy squad",
-        path: ["age_group"],
-      });
     }
   });
 

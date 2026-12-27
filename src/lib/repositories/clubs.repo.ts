@@ -16,8 +16,6 @@ import {
   mapClubEditResponse,
   mapClubListItem,
 } from "../clubs/mapper";
-import { ClubTeamCreateInput } from "@/types/club-team";
-import { SquadType } from "@/enums/SquadType";
 import { ClubListResponse } from "@/types/club/responses";
 import { createPaginatedResponse } from "../pagination";
 import { slugify } from "@/lib/utils/slug";
@@ -28,7 +26,6 @@ import { ensureUniqueFieldsRepo } from "./helpers/uniqueness";
 import { SearchResult } from "@/types/search";
 import { DbEntitySearchRow } from "@/types/entity";
 import { mapEntitySearchResult } from "../entities/mapper";
-import { Gender } from "@/enums/Gender";
 
 async function getSupabase() {
   return createClient();
@@ -40,10 +37,6 @@ const getClubLabel = () => {
 
 const getClubTable = () => {
   return ENTITY_CONFIG["club"]["table"];
-};
-
-const getClubTeamTable = () => {
-  return ENTITY_CONFIG["clubTeam"]["table"];
 };
 
 /**
@@ -222,27 +215,6 @@ export async function ensureClubUniqueRepo({
 
 /**
  *
- * @param clubId
- */
-async function insertClubTeam(clubId: string) {
-  const supabase = await getSupabase();
-
-  const clubTeamInsert: ClubTeamCreateInput = {
-    gender: Gender.MEN,
-    squad_type: SquadType.FIRST_TEAM,
-    age_group: "",
-    club_id: clubId,
-  };
-
-  const { error } = await supabase
-    .from(getClubTeamTable())
-    .insert(clubTeamInsert);
-
-  if (error) throw error;
-}
-
-/**
- *
  * @param club
  * @returns ClubEditResponse
  */
@@ -255,18 +227,18 @@ export async function createClubRepo(
     name: club.short_name,
   });
 
-  const { data: insertedClub, error } = await supabase
-    .from(getClubTable())
-    .insert({ ...club, slug })
-    .select(`*`)
-    .single();
+  const { data: insertedClubId, error } = await supabase.rpc(
+    "upsert_club_trx",
+    {
+      p_club_id: null,
+      p_club_slug: slug,
+      p_club: club,
+    },
+  );
 
   if (error) throw error;
 
-  // Auto insert club first team
-  insertClubTeam(insertedClub.id);
-
-  const result = await getClubEditRepo(insertedClub.id);
+  const result = await getClubEditRepo(insertedClubId);
   if (!result) {
     throw new Error("Failed to retrieve created club");
   }
@@ -300,16 +272,11 @@ export async function updateClubRepo(
     ignoreId: id,
   });
 
-  const { error } = await supabase
-    .from(getClubTable())
-    .update({
-      ...club,
-      slug,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", id)
-    .select("*")
-    .single();
+  const { error } = await supabase.rpc("upsert_club_trx", {
+    p_club_id: id,
+    p_club_slug: slug,
+    p_club: club,
+  });
 
   if (error) throw error;
 

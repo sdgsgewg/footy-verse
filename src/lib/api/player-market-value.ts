@@ -28,7 +28,7 @@ export const fetchPlayerMarketValues = async (
  * @param playerId
  * @returns PlayerMarketValueEditResponse[]
  */
-export const fetchPlayerMarketValueEdit = async (
+export const fetchPlayerMarketValuesForEdit = async (
   playerId: string,
 ): Promise<PlayerMarketValueEditResponse[]> => {
   const { data } = await apiClient.get<{

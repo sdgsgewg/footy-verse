@@ -1,6 +1,7 @@
 import { deletePlayerClubTeamCareer } from "@/lib/api/player-club-team-career";
 import { useCrudMutation } from "../useCrudMutation";
 import { playerClubTeamCareerKeys } from "@/lib/react-query/keys/playerClubTeamCareerKeys";
+import { playerKeys } from "@/lib/react-query/keys/playerKeys";
 
 interface DeletePlayerClubTeamCareerPayload {
   playerClubTeamCareerId: string;
@@ -12,7 +13,13 @@ export function useDeletePlayerClubTeamCareer(playerId: string) {
     mutationFn: ({ playerClubTeamCareerId }) =>
       deletePlayerClubTeamCareer(playerId, playerClubTeamCareerId),
 
-    invalidateQueries: [{ queryKey: playerClubTeamCareerKeys.lists() }],
+    invalidateQueries: [
+      { queryKey: playerKeys.detail(playerId) },
+      { queryKey: playerKeys.summary(playerId) },
+      { queryKey: playerKeys.profile(playerId) },
+
+      { queryKey: playerClubTeamCareerKeys.lists() },
+    ],
 
     entityKey: "playerClubTeamCareer",
 

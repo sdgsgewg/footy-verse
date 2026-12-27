@@ -1,6 +1,6 @@
 import { UpsertPlayerMarketValueInput } from "@/types/player-market-value";
 import {
-  getPlayerMarketValueEditRepo,
+  getPlayerMarketValuesForEditRepo,
   getPlayerMarketValuesRepo,
   upsertPlayerMarketValuesRepo,
 } from "../repositories/player-market-values.repo";
@@ -20,10 +20,10 @@ export async function getPlayerMarketValuesService(
   return getPlayerMarketValuesRepo(parsedPlayerId, parsed);
 }
 
-export async function getPlayerMarketValueEditService(playerId: string) {
+export async function getPlayerMarketValuesForEditService(playerId: string) {
   const parsedPlayerId = idSchema.parse(playerId);
 
-  return getPlayerMarketValueEditRepo(parsedPlayerId);
+  return getPlayerMarketValuesForEditRepo(parsedPlayerId);
 }
 
 export async function upsertPlayerMarketValueService(

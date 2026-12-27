@@ -1,5 +1,5 @@
 export * from "./usePlayerMarketValues";
-export * from "./usePlayerMarketValueEdit";
+export * from "./usePlayerMarketValuesForEdit";
 
 export * from "./usePlayerMarketValueForm";
 export * from "./usePlayerMarketValueSubmit";

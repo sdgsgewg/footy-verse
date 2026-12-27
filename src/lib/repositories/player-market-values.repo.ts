@@ -9,8 +9,8 @@ import {
 } from "@/types/player-market-value";
 import { createClient } from "@/utils/supabase/server";
 import {
-  mapPlayerMarketValueEditResponse,
   mapPlayerMarketValueListItem,
+  mapPlayerMarketValuesForEditResponse,
 } from "../player-market-values/mapper";
 
 const getTable = () => {
@@ -45,7 +45,7 @@ export async function getPlayerMarketValuesRepo(
  * @param playerId
  * @returns PlayerMarketValueEditResponse[]
  */
-export async function getPlayerMarketValueEditRepo(
+export async function getPlayerMarketValuesForEditRepo(
   playerId: string,
 ): Promise<PlayerMarketValueEditResponse[]> {
   const supabase = await getSupabase();
@@ -59,7 +59,7 @@ export async function getPlayerMarketValueEditRepo(
   if (error) throw error;
   if (!data) return [];
 
-  return data.map(mapPlayerMarketValueEditResponse);
+  return data.map(mapPlayerMarketValuesForEditResponse);
 }
 
 /**

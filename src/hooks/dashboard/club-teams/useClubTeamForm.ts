@@ -56,7 +56,6 @@ export function useClubTeamForm({
     defaultValues,
 
     validators: {
-      onMount: clubTeamFormSchema,
       onChange: clubTeamFormSchema,
       onSubmit: clubTeamFormSchema,
     },

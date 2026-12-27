@@ -25,7 +25,7 @@ export interface DbNationalTeamOptionRpcRow {
 
 // National Team Edit
 
-export type DbNationalTeamEditRow = Pick<
+export type DbNationalTeamEditRpcRow = Pick<
   NationalTeam,
   "id" | "gender" | "age_group" | "team_type"
 >;

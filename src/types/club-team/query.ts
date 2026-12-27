@@ -22,7 +22,7 @@ export interface DbClubTeamOptionRpcRow {
 
 // Club Team Edit
 
-export type DbClubTeamEditRow = Pick<
+export type DbClubTeamEditRpcRow = Pick<
   ClubTeam,
   "id" | "gender" | "squad_type" | "age_group"
 >;

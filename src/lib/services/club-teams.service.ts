@@ -2,7 +2,7 @@ import { UpsertClubTeamsInput } from "@/types/club-team";
 import {
   deleteClubTeamRepo,
   getClubTeamDetailRepo,
-  getClubTeamEditRepo,
+  getClubTeamsForEditRepo,
   getClubTeamLookupRepo,
   getClubTeamOptionsRepo,
   getClubTeamsRepo,
@@ -25,10 +25,10 @@ export async function getClubTeamOptionsService() {
   return getClubTeamOptionsRepo();
 }
 
-export async function getClubTeamEditService(clubId: string) {
+export async function getClubTeamsForEditService(clubId: string) {
   const parsedClubId = idSchema.parse(clubId);
 
-  return getClubTeamEditRepo(parsedClubId);
+  return getClubTeamsForEditRepo(parsedClubId);
 }
 
 export async function getClubTeamDetailService(id: string) {

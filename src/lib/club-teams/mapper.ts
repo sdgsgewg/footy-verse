@@ -5,7 +5,7 @@ import {
   ClubTeamResponse,
   ClubTeamSummaryResponse,
   DbClubTeamDetailRow,
-  DbClubTeamEditRow,
+  DbClubTeamEditRpcRow,
   DbClubTeamListRow,
   DbClubTeamRow,
   DbClubTeamSummaryRpcRow,
@@ -32,8 +32,8 @@ export function mapClubTeamListItem(
   };
 }
 
-export function mapClubTeamEditResponse(
-  clubTeam: DbClubTeamEditRow,
+export function mapClubTeamsForEditResponse(
+  clubTeam: DbClubTeamEditRpcRow,
 ): ClubTeamEditResponse {
   const { id, gender, squad_type, age_group } = clubTeam;
 

@@ -3,7 +3,7 @@
 import { useNationalityDetail } from "@/hooks/dashboard/nationalities";
 import { NationalityLookupResponse } from "@/types/nationality";
 import {
-  useNationalTeamEdit,
+  useNationalTeamsForEdit,
   useNationalTeamSubmit,
 } from "@/hooks/dashboard/national-teams";
 import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
@@ -44,11 +44,11 @@ export default function UpsertNationalTeamPage({ nationalityLookup }: Props) {
   });
 
   const {
-    editNationalTeams,
-    isLoading: isEditNationalTeamsLoading,
-    error: isEditNationalTeamsError,
-    refetch: refetchEditNationalTeams,
-  } = useNationalTeamEdit(nationalityLookup.id);
+    nationalTeamsForEdit,
+    isLoading: isNationalTeamsForEditLoading,
+    error: isNationalTeamsForEditError,
+    refetch: refetchNationalTeamsForEdit,
+  } = useNationalTeamsForEdit(nationalityLookup.id);
 
   const { submit, isSubmitting } = useNationalTeamSubmit(nationalityLookup);
 
@@ -70,13 +70,13 @@ export default function UpsertNationalTeamPage({ nationalityLookup }: Props) {
         >
           {(readyNationalTeams) => (
             <PageStateWrapper
-              entityKey="clubTeam"
-              data={editNationalTeams}
-              isLoading={isEditNationalTeamsLoading}
-              error={isEditNationalTeamsError}
-              onRetry={refetchEditNationalTeams}
+              entityKey="nationalTeam"
+              data={nationalTeamsForEdit}
+              isLoading={isNationalTeamsForEditLoading}
+              error={isNationalTeamsForEditError}
+              onRetry={refetchNationalTeamsForEdit}
             >
-              {(readyEditNationalTeams) => (
+              {(readyNationalTeamsForEdit) => (
                 <TableFormLayout
                   title={getTitle(
                     "upsert",
@@ -93,7 +93,7 @@ export default function UpsertNationalTeamPage({ nationalityLookup }: Props) {
                   }
                   form={
                     <NationalTeamForm
-                      nationalTeams={readyEditNationalTeams}
+                      nationalTeams={readyNationalTeamsForEdit}
                       loading={isSubmitting}
                       onSubmit={(payload) =>
                         submit({

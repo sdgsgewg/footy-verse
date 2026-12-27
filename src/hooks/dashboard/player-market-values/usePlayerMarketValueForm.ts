@@ -55,7 +55,6 @@ export function usePlayerMarketValueForm({
     defaultValues,
 
     validators: {
-      onMount: playerMarketValueFormSchema,
       onChange: playerMarketValueFormSchema,
       onSubmit: playerMarketValueFormSchema,
     },

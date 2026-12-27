@@ -62,7 +62,6 @@ export function useNationalTeamForm({
     defaultValues,
 
     validators: {
-      onMount: nationalTeamFormSchema,
       onChange: nationalTeamFormSchema,
       onSubmit: nationalTeamFormSchema,
     },

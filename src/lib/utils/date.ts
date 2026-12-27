@@ -73,3 +73,17 @@ export function parseDateString(value?: string | null): Date | undefined {
 
   return new Date(year, month - 1, day);
 }
+
+export function getMinDate(
+  previousDate: string | null | undefined,
+  fallbackDate: Date,
+): Date {
+  if (!previousDate) {
+    return fallbackDate;
+  }
+
+  const minDate = new Date(`${previousDate}T00:00:00`);
+  minDate.setDate(minDate.getDate() + 1);
+
+  return minDate;
+}

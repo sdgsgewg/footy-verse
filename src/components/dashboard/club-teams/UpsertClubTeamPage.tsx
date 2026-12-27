@@ -2,13 +2,12 @@
 
 import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
 import { useClubTeams } from "@/hooks/club-teams";
-import { useCrudPageTitle } from "@/hooks/crud";
+import { useCrudPageTitle, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import {
-  useClubTeamEdit,
+  useClubTeamsForEdit,
   useClubTeamSubmit,
 } from "@/hooks/dashboard/club-teams";
 import { useClubDetail } from "@/hooks/dashboard/clubs";
-import { useRouter } from "@/navigation";
 import { ClubLookupResponse } from "@/types/club";
 import { useTranslations } from "next-intl";
 import { ClubTeamTable } from "../clubs/table";
@@ -21,8 +20,6 @@ interface Props {
 }
 
 export default function UpsertClubTeamPage({ clubLookup }: Props) {
-  const router = useRouter();
-
   const tTable = useTranslations("dashboard.clubTeams.table");
 
   const { getTitle } = useCrudPageTitle();
@@ -44,13 +41,17 @@ export default function UpsertClubTeamPage({ clubLookup }: Props) {
   });
 
   const {
-    editClubTeams,
-    isLoading: isEditClubTeamsLoading,
-    error: isEditClubTeamsError,
-    refetch: refetchEditClubTeams,
-  } = useClubTeamEdit(clubLookup.id);
+    clubTeamsForEdit,
+    isLoading: isClubTeamsForEditLoading,
+    error: isClubTeamsForEditError,
+    refetch: refetchClubTeamsForEdit,
+  } = useClubTeamsForEdit(clubLookup.id);
 
   const { submit, isSubmitting } = useClubTeamSubmit(clubLookup);
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    `${ENTITY_CONFIG["club"]["dashboardRoute"]}/${clubLookup.slug}`,
+  );
 
   return (
     <PageStateWrapper
@@ -71,12 +72,12 @@ export default function UpsertClubTeamPage({ clubLookup }: Props) {
           {(readyClubTeams) => (
             <PageStateWrapper
               entityKey="clubTeam"
-              data={editClubTeams}
-              isLoading={isEditClubTeamsLoading}
-              error={isEditClubTeamsError}
-              onRetry={refetchEditClubTeams}
+              data={clubTeamsForEdit}
+              isLoading={isClubTeamsForEditLoading}
+              error={isClubTeamsForEditError}
+              onRetry={refetchClubTeamsForEdit}
             >
-              {(readyEditClubTeams) => (
+              {(readyClubTeamsForEdit) => (
                 <TableFormLayout
                   title={getTitle(
                     "upsert",
@@ -93,21 +94,18 @@ export default function UpsertClubTeamPage({ clubLookup }: Props) {
                   }
                   form={
                     <ClubTeamForm
-                      clubTeams={readyEditClubTeams}
+                      clubTeams={readyClubTeamsForEdit}
                       loading={isSubmitting}
+                      disableGuard={disableGuard}
                       onSubmit={(payload) =>
                         submit({
                           payload,
-                          onSuccess: () => {
-                            router.push(
-                              `${ENTITY_CONFIG["club"]["dashboardRoute"]}/${readyClub.slug}`,
-                            );
-                          },
+                          onSuccess: () => navigateBack,
                         })
                       }
                     />
                   }
-                  backHref={`${ENTITY_CONFIG["club"]["dashboardRoute"]}/${readyClub.slug}`}
+                  backHref={`${ENTITY_CONFIG["club"]["dashboardRoute"]}/${clubLookup.slug}`}
                 />
               )}
             </PageStateWrapper>

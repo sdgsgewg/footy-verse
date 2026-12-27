@@ -1,4 +1,4 @@
-export * from "./useNationalTeamEdit";
+export * from "./useNationalTeamsForEdit";
 export * from "./useNationalTeamDetail";
 export * from "./useNationalTeamSummary";
 

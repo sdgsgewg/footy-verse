@@ -6,7 +6,7 @@ import {
 import {
   deleteNationalTeamRepo,
   getNationalTeamDetailRepo,
-  getNationalTeamEditRepo,
+  getNationalTeamsForEditRepo,
   getNationalTeamLookupRepo,
   getNationalTeamOptionsRepo,
   getNationalTeamsRepo,
@@ -25,10 +25,10 @@ export async function getNationalTeamOptionsService() {
   return getNationalTeamOptionsRepo();
 }
 
-export async function getNationalTeamEditService(nationId: string) {
+export async function getNationalTeamsForEditService(nationId: string) {
   const parsedNationId = idSchema.parse(nationId);
 
-  return getNationalTeamEditRepo(parsedNationId);
+  return getNationalTeamsForEditRepo(parsedNationId);
 }
 
 export async function getNationalTeamDetailService(id: string) {
