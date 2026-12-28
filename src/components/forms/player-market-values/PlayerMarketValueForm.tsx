@@ -62,7 +62,7 @@ const PlayerMarketValueForm = ({
                   const items = marketValues ?? [];
                   const itemCount = items.length;
 
-                  const minItems = 0;
+                  const minItems = undefined;
                   const maxItems = undefined;
 
                   const canAdd = maxItems === undefined || itemCount < maxItems;

@@ -695,9 +695,10 @@ export type Database = {
           contract_end: string
           contract_start: string
           created_at: string
+          gross_salary: number | null
           id: string
+          net_salary: number | null
           player_club_team_career_id: string
-          salary: number | null
           updated_at: string | null
         }
         ComputedFields: never
@@ -705,18 +706,20 @@ export type Database = {
           contract_end: string
           contract_start: string
           created_at?: string
+          gross_salary?: number | null
           id?: string
+          net_salary?: number | null
           player_club_team_career_id: string
-          salary?: number | null
           updated_at?: string | null
         }
         Update: {
           contract_end?: string
           contract_start?: string
           created_at?: string
+          gross_salary?: number | null
           id?: string
+          net_salary?: number | null
           player_club_team_career_id?: string
-          salary?: number | null
           updated_at?: string | null
         }
         Relationships: [

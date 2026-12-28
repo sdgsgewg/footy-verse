@@ -36,7 +36,8 @@
       "contracts": {
         "contractStart": "Tanggal Mulai",
         "contractEnd": "Tanggal Akhir",
-        "salary": "Gaji"
+        "grossSalary": "Gaji Kotor (per tahun)",
+        "netSalary": "Gaji Bersih (per tahun)"
       },
 
       "shirtNumbers": {
@@ -64,7 +65,8 @@
       "contracts": {
         "contractStart": "Pilih Tanggal Mulai",
         "contractEnd": "Pilih Tanggal Akhir",
-        "salary": "Masukkan gaji (per tahun dalam juta euro)"
+        "grossSalary": "Masukkan Gaji Kotor (per tahun dalam euro)",
+        "netSalary": "Masukkan Gaji Bersih (per tahun dalam euro)"
       },
 
       "shirtNumbers": {
@@ -77,7 +79,7 @@
         "fromClub": "Pilih Klub Asal",
         "toClub": "Pilih Klub Tujuan",
         "transferType": "Pilih Tipe Transfer",
-        "transferFee": "Masukkan Biaya Transfer (dalam juta euro)",
+        "transferFee": "Masukkan Biaya Transfer (dalam euro)",
         "transferDate": "Pilih Tanggal Transfer"
       }
     },

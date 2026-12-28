@@ -6,7 +6,8 @@ export interface PlayerContractListItem {
   id: string;
   contractStart: string;
   contractEnd: string;
-  salary: number;
+  grossSalary: number | null;
+  netSalary: number | null;
 }
 
 // Player Contract Detail
@@ -16,7 +17,8 @@ export interface PlayerContractListItem {
 export interface PlayerContractEditResponse {
   contractStart: string;
   contractEnd: string;
-  salary: number | null;
+  grossSalary: number | null;
+  netSalary: number | null;
 }
 
 // Model View Detail
@@ -25,5 +27,6 @@ export interface PlayerContractDetailResponse {
   id: string;
   contractStart: string;
   contractEnd: string;
-  salary: number | null;
+  grossSalary: number | null;
+  netSalary: number | null;
 }

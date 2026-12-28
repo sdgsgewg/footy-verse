@@ -61,7 +61,8 @@ function mapPlayerClubTeamCareer(
     contracts: contracts.map((pc) => ({
       contract_start: pc.contractStart,
       contract_end: pc.contractEnd,
-      salary: pc.salary,
+      gross_salary: pc.grossSalary,
+      net_salary: pc.netSalary,
     })),
 
     shirt_numbers: shirtNumbers.map((psn) => ({
@@ -119,13 +120,15 @@ export function usePlayerClubTeamCareerForm({
         contracts: value.contracts
           ? value.contracts.map((item) => ({
               ...item,
+              gross_salary: item.gross_salary ?? null,
+              net_salary: item.net_salary ?? null,
             }))
           : [],
 
         shirt_numbers: value.shirt_numbers
           ? value.shirt_numbers.map((item) => ({
               ...item,
-              end_date: item.end_date || null,
+              end_date: item.end_date ?? null,
             }))
           : [],
 

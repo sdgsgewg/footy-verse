@@ -63,14 +63,19 @@ export default function DynamicTableSection({
 
   const canRemove = itemCount > minItems;
 
-  const modifiedTitle =
-    minItems > 0
+  const getModifiedTitle = () => {
+    if (!minItems) {
+      return `${tForm("title")} (optional)`;
+    }
+
+    return minItems > 0
       ? `${tForm("title")} (min ${minItems})`
       : `${tForm("title")} (optional)`;
+  };
 
   return (
     <FormSection
-      title={modifiedTitle}
+      title={getModifiedTitle()}
       action={
         !loading &&
         itemCount > 0 && (

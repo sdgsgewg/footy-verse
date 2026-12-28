@@ -36,7 +36,8 @@
       "contracts": {
         "contractStart": "Start Date",
         "contractEnd": "End Date",
-        "salary": "Salary"
+        "grossSalary": "Gross Salary (per year)",
+        "netSalary": "Net Salary (per year)"
       },
 
       "shirtNumbers": {
@@ -64,7 +65,8 @@
       "contracts": {
         "contractStart": "Select Start Date",
         "contractEnd": "Select End Date",
-        "salary": "Input Salary (in million euro per year)"
+        "grossSalary": "Input Gross Salary (in euro per year)",
+        "netSalary": "Input Net Salary (in euro per year)"
       },
 
       "shirtNumbers": {
@@ -77,7 +79,7 @@
         "fromClub": "Select From Club",
         "toClub": "Select To Club",
         "transferType": "Select Transfer Type",
-        "transferFee": "Input Transfer Fee (in million euro)",
+        "transferFee": "Input Transfer Fee (in euro)",
         "transferDate": "Select Transfer Date"
       }
     },

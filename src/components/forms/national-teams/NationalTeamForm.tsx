@@ -77,7 +77,7 @@ const NationalTeamForm = ({
                   const items = nationalTeams ?? [];
                   const itemCount = items.length;
 
-                  const minItems = 0;
+                  const minItems = undefined;
                   const maxItems = undefined;
 
                   const canAdd = maxItems === undefined || itemCount < maxItems;

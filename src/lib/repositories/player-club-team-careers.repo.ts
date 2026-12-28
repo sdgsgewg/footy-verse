@@ -121,7 +121,8 @@ function getPlayerClubTeamCareerDetailBaseQuery() {
 
     player_contracts (
       id,
-      salary,
+      gross_salary,
+      net_salary,
       contract_start,
       contract_end
     ),

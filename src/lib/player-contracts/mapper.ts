@@ -7,10 +7,12 @@ import {
 export function mapPlayerContractEditResponse(
   playerContract: DbPlayerContractDetailRow,
 ): PlayerContractEditResponse {
-  const { salary, contract_start, contract_end } = playerContract;
+  const { gross_salary, net_salary, contract_start, contract_end } =
+    playerContract;
 
   return {
-    salary,
+    grossSalary: gross_salary,
+    netSalary: net_salary,
     contractStart: contract_start,
     contractEnd: contract_end,
   };
@@ -19,11 +21,13 @@ export function mapPlayerContractEditResponse(
 export function mapPlayerContractDetailResponse(
   playerContract: DbPlayerContractDetailRow,
 ): PlayerContractDetailResponse {
-  const { id, salary, contract_start, contract_end } = playerContract;
+  const { id, gross_salary, net_salary, contract_start, contract_end } =
+    playerContract;
 
   return {
     id,
-    salary,
+    grossSalary: gross_salary,
+    netSalary: net_salary,
     contractStart: contract_start,
     contractEnd: contract_end,
   };
