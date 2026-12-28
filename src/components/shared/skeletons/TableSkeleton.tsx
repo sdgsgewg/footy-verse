@@ -6,16 +6,20 @@ interface TableSkeletonProps {
   columnCount?: number;
   rowCount?: number;
   showActions?: boolean;
+  className?: string;
 }
 
 const TableSkeleton: React.FC<TableSkeletonProps> = ({
   columnCount = 3,
   rowCount = 5,
   showActions = true,
+  className,
 }) => {
   return (
     <div className="animate-pulse">
-      <div className="bg-card border border-border/50 shadow-sm rounded-2xl overflow-hidden">
+      <div
+        className={`bg-card border border-border/50 shadow-sm overflow-hidden ${className}`}
+      >
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             {/* Header */}

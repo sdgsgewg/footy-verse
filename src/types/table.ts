@@ -38,6 +38,8 @@ export interface DataTableProps<T extends DataRow> {
   sortOrder?: SortOrder;
 
   onSort?: (column: string) => void;
+
+  className?: string;
 }
 
 export type ActionRowProps<T extends DataRow> = {

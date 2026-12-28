@@ -12,8 +12,8 @@ const SectionHeader = ({ title, onAdd, onUpsert }: Props) => {
   const { tCommonActions } = useCommonTranslations();
 
   return (
-    <div className="flex items-center justify-between bg-foreground/80 px-4 py-2 uppercase mb-1">
-      <p className="text-start text-primary-foreground text-xl font-bold">
+    <div className="flex items-center justify-between bg-foreground/80 px-4 py-1 uppercase mb-1">
+      <p className="text-start text-primary-foreground text-lg font-bold">
         {title}
       </p>
       {onAdd && (

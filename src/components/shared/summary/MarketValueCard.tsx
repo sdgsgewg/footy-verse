@@ -19,7 +19,7 @@ export const MarketValueCard = ({
           {t("labels.marketValue")}
         </p>
 
-        <p className="text-2xl lg:text-4xl font-bold tracking-tight">{value}</p>
+        <p className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight">{value}</p>
 
         <p className="text-xs opacity-70">{subtitle}</p>
       </CardContent>

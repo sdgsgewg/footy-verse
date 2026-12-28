@@ -17,12 +17,12 @@ export function formatEuroValue(
   if (value == 0) return `€${value}`;
 
   if (value >= 1_000_000_000) {
-    return `€${(value / 1_000_000_000).toFixed(decimals)}bn`;
+    return `€${(value / 1_000_000_000).toFixed(decimals)}BN`;
   }
 
   if (value >= 1_000_000) {
-    return `€${(value / 1_000_000).toFixed(decimals)}m`;
+    return `€${(value / 1_000_000).toFixed(decimals)}M`;
   }
 
-  return `€${(value / 1000).toFixed(0)}k`;
+  return `€${(value / 1000).toFixed(0)}K`;
 }

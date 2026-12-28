@@ -61,6 +61,7 @@ export const CrudListPage = <TData extends DataRow>({
         sortBy={sortBy}
         sortOrder={sortOrder}
         onSort={onSort}
+        className="rounded-sm"
       />
 
       {paginationProps && (

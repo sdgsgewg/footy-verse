@@ -31,6 +31,7 @@ export const DataTable = <T extends DataRow>({
   sortBy,
   sortOrder,
   onSort,
+  className,
 }: DataTableProps<T>) => {
   const { tCommonTable, tCommonTableColumns } = useCommonTranslations();
 
@@ -65,12 +66,15 @@ export const DataTable = <T extends DataRow>({
       <TableSkeleton
         columnCount={columns.length + (shouldShowActions ? 1 : 0)}
         rowCount={5}
+        className={className}
       />
     );
   }
 
   return (
-    <div className="bg-card border border-border/50 shadow-sm rounded-sm overflow-hidden">
+    <div
+      className={`bg-card border border-border/50 shadow-sm overflow-hidden ${className}`}
+    >
       <div className="max-h-[50dvh] lg:max-h-[60dvh] overflow-auto">
         <Table>
           <TableHeader>
@@ -83,7 +87,7 @@ export const DataTable = <T extends DataRow>({
                   <TableHead
                     key={String(column.key)}
                     className={cn(
-                      "sticky top-0 z-20 bg-muted px-6 py-4 tracking-wider",
+                      "sticky top-0 z-20 bg-muted px-4 text-sm font-semibold",
                       column.headerClassName,
                     )}
                   >
@@ -91,7 +95,7 @@ export const DataTable = <T extends DataRow>({
                       <button
                         type="button"
                         className={cn(
-                          "flex items-center gap-1 font-semibold uppercase",
+                          "flex items-center gap-1",
                           "hover:text-foreground",
                           active && "text-foreground",
                         )}
@@ -107,16 +111,14 @@ export const DataTable = <T extends DataRow>({
                           ))}
                       </button>
                     ) : (
-                      <span className="font-semibold uppercase">
-                        {column.label}
-                      </span>
+                      <span>{column.label}</span>
                     )}
                   </TableHead>
                 );
               })}
 
               {shouldShowActions && (
-                <TableHead className="sticky top-0 z-20 bg-muted w-24 px-6 py-4 font-semibold uppercase tracking-wider">
+                <TableHead className="sticky top-0 z-20 bg-muted w-24 px-4 text-sm font-semibold">
                   {tCommonTableColumns("actions")}
                 </TableHead>
               )}
@@ -128,7 +130,7 @@ export const DataTable = <T extends DataRow>({
               <TableRow>
                 <TableCell
                   colSpan={columns.length + (shouldShowActions ? 1 : 0)}
-                  className="h-40 px-6 py-12 text-center text-muted-foreground"
+                  className="h-40 px-4 py-12 text-center text-muted-foreground"
                 >
                   <div className="flex flex-col items-center justify-center text-muted-foreground">
                     <Database className="mb-3 h-10 w-10 opacity-30" />
@@ -153,7 +155,7 @@ export const DataTable = <T extends DataRow>({
                       <TableCell
                         key={String(column.key)}
                         className={cn(
-                          `px-6 py-4 ${column.className}`,
+                          `text-sm px-4 py-3 ${column.className}`,
                           index === 0 && "font-medium text-foreground",
                         )}
                       >
@@ -163,7 +165,7 @@ export const DataTable = <T extends DataRow>({
                   })}
 
                   {shouldShowActions && (
-                    <TableCell className="px-6 py-4 text-right">
+                    <TableCell className="px-4 py-3 text-right">
                       <div className="hidden items-center justify-end gap-2 opacity-0 transition-opacity group-hover:opacity-100 md:flex">
                         <ActionRow
                           item={item}
