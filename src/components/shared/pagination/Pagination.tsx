@@ -28,6 +28,7 @@ export default function Pagination({
           <PaginationPrevious
             href="#"
             text=""
+            disabled={page <= 1}
             onClick={(e) => {
               e.preventDefault();
 
@@ -61,6 +62,7 @@ export default function Pagination({
           <PaginationNext
             href="#"
             text=""
+            disabled={page >= totalPages}
             onClick={(e) => {
               e.preventDefault();
 
