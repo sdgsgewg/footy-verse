@@ -1,35 +1,45 @@
-import { useTranslations } from "next-intl";
+import { Entity } from "@/config/entities";
+import { useCommonTranslations } from "../translations";
 
 interface UseDeleteActionOptions<TItem, TVariables> {
+  entity: Entity;
+
   deleteMutation: {
-    mutate: (variables: TVariables) => void;
+    mutateAsync: (variables: TVariables) => Promise<unknown>;
   };
 
-  entity: string;
-
   getVariables: (item: TItem) => TVariables;
+  getName?: (item: TItem) => string | null | undefined;
 }
 
 export function useDeleteAction<TItem extends { id: string }, TVariables>({
-  deleteMutation,
   entity,
+  deleteMutation,
   getVariables,
+  getName,
 }: UseDeleteActionOptions<TItem, TVariables>) {
-  const t = useTranslations("common");
+  const { tCommon, tEntities } = useCommonTranslations();
 
-  const handleDelete = (item: TItem) => {
-    if (
-      !confirm(
-        t("crud.confirm.delete", {
-          entity: entity.toLowerCase(),
-        }),
-      )
-    ) {
-      return;
-    }
-
-    deleteMutation.mutate(getVariables(item));
+  const handleDelete = async (item: TItem) => {
+    await deleteMutation.mutateAsync(getVariables(item));
   };
 
-  return handleDelete;
+  const getDeleteDescription = (item: TItem) => {
+    const name = getName?.(item);
+    const entityLabel = tEntities(entity);
+
+    return name
+      ? tCommon("crud.delete.descriptionWithName", {
+          entity: entityLabel,
+          name,
+        })
+      : tCommon("crud.delete.description", {
+          entity: entityLabel,
+        });
+  };
+
+  return {
+    handleDelete,
+    getDeleteDescription,
+  };
 }

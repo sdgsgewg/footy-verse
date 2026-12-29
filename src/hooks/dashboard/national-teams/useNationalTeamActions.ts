@@ -1,4 +1,3 @@
-import { useTranslations } from "next-intl";
 import { useRouter } from "@/navigation";
 import { useDeleteNationalTeam } from "./useDeleteNationalTeam";
 import { NationalityLookupResponse } from "@/types/nationality";
@@ -9,8 +8,6 @@ import { ENTITY_CONFIG } from "@/config/entities";
 export function useNationalTeamActions(
   nationalityLookup: NationalityLookupResponse,
 ) {
-  const tEntities = useTranslations("entities");
-
   const router = useRouter();
 
   const baseRoute = ENTITY_CONFIG["nationality"]["dashboardRoute"];
@@ -25,18 +22,20 @@ export function useNationalTeamActions(
     router.push(`${baseRoute}/${nationalityLookup.slug}/teams/modify`);
   };
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "nationalTeam",
     deleteMutation,
-    entity: tEntities("nationalTeam"),
     getVariables: (team: NationalTeamListItem) => ({
       teamId: team.id,
       data: team,
     }),
+    getName: (team) => team.name,
   });
 
   return {
     handleView,
     handleUpsert,
     handleDelete,
+    getDeleteDescription,
   };
 }

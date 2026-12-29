@@ -62,8 +62,13 @@ export default function Page() {
     search: debouncedFilters.search || undefined,
   });
 
-  const { handleCreate, handleView, handleEdit, handleDelete } =
-    usePlayerActions();
+  const {
+    handleCreate,
+    handleView,
+    handleEdit,
+    handleDelete,
+    getDeleteDescription,
+  } = usePlayerActions();
 
   const columns = createPlayerColumns(
     {
@@ -101,6 +106,7 @@ export default function Page() {
         onView: handleView,
         onEdit: handleEdit,
         onDelete: handleDelete,
+        getDeleteDescription,
       }}
       toolbar={{
         searchValue: filters.search,

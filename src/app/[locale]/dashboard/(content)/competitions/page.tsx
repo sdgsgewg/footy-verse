@@ -62,8 +62,13 @@ export default function PlayersManagementPage() {
     search: debouncedFilters.search || undefined,
   });
 
-  const { handleCreate, handleView, handleEdit, handleDelete } =
-    useCompetitionActions();
+  const {
+    handleCreate,
+    handleView,
+    handleEdit,
+    handleDelete,
+    getDeleteDescription,
+  } = useCompetitionActions();
 
   const columns = createCompetitionColumns(t, {
     name: tCommonTableColumns("name"),
@@ -99,6 +104,7 @@ export default function PlayersManagementPage() {
         onView: handleView,
         onEdit: handleEdit,
         onDelete: handleDelete,
+        getDeleteDescription,
       }}
       toolbar={{
         searchValue: filters.search,

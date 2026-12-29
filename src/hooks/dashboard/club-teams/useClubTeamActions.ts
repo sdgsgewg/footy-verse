@@ -1,4 +1,3 @@
-import { useTranslations } from "next-intl";
 import { useRouter } from "@/navigation";
 import { useDeleteClubTeam } from "./useDeleteClubTeam";
 import { ClubLookupResponse } from "@/types/club";
@@ -7,8 +6,6 @@ import { ClubTeamListItem } from "@/types/club-team";
 import { ENTITY_CONFIG } from "@/config/entities";
 
 export function useClubTeamActions(clubLookup: ClubLookupResponse) {
-  const tEntities = useTranslations("entities");
-
   const router = useRouter();
 
   const baseRoute = ENTITY_CONFIG["club"]["dashboardRoute"];
@@ -23,18 +20,20 @@ export function useClubTeamActions(clubLookup: ClubLookupResponse) {
     router.push(`${baseRoute}/${clubLookup.slug}/teams/modify`);
   };
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "clubTeam",
     deleteMutation,
-    entity: tEntities("clubTeam"),
     getVariables: (team: ClubTeamListItem) => ({
       teamId: team.id,
       data: team,
     }),
+    getName: (team) => team.name,
   });
 
   return {
     handleView,
     handleUpsert,
     handleDelete,
+    getDeleteDescription,
   };
 }

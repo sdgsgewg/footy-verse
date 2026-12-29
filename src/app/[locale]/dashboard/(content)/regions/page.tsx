@@ -39,8 +39,13 @@ export default function Page() {
     search: debouncedFilters.search || undefined,
   });
 
-  const { handleCreate, handleView, handleEdit, handleDelete } =
-    useRegionActions();
+  const {
+    handleCreate,
+    handleView,
+    handleEdit,
+    handleDelete,
+    getDeleteDescription,
+  } = useRegionActions();
 
   const columns = createRegionColumns(tRegionType, {
     name: tCommonTableColumns("name"),
@@ -73,6 +78,7 @@ export default function Page() {
         onView: handleView,
         onEdit: handleEdit,
         onDelete: handleDelete,
+        getDeleteDescription,
       }}
       toolbar={{
         searchValue: filters.search,

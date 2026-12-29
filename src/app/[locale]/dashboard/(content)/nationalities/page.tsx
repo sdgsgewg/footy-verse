@@ -63,8 +63,13 @@ export default function NationalitiesManagementPage() {
     search: debouncedFilters.search || undefined,
   });
 
-  const { handleCreate, handleView, handleEdit, handleDelete } =
-    useNationalityActions();
+  const {
+    handleCreate,
+    handleView,
+    handleEdit,
+    handleDelete,
+    getDeleteDescription,
+  } = useNationalityActions();
 
   const columns = createNationalityColumns({
     name: tCommonTableColumns("name"),
@@ -99,6 +104,7 @@ export default function NationalitiesManagementPage() {
         onView: handleView,
         onEdit: handleEdit,
         onDelete: handleDelete,
+        getDeleteDescription,
       }}
       toolbar={{
         searchValue: filters.search,

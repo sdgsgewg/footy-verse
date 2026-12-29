@@ -6,4 +6,5 @@ export * from "./useNavigateBackAfterSubmit";
 
 export * from "./useImageField";
 
+export * from "./useDeleteConfirmation";
 export * from "./useDeleteAction";

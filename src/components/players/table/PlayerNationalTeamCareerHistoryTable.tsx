@@ -9,6 +9,7 @@ import { DataTable } from "@/components/shared/tables/DataTable";
 import { NationalityImageLabel } from "@/components/shared/tables/cells";
 import { PlayerLookupResponse } from "@/types/player";
 import { useDashboardTranslations } from "@/hooks/translations";
+import { DeleteConfirmation } from "@/components/feedback/dialogs";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -29,7 +30,7 @@ const PlayerNationalTeamCareerHistoryTable = ({
 
   const locale = useLocale();
 
-  const { handleEdit, handleDelete } =
+  const { handleEdit, handleDelete, getDeleteDescription } =
     usePlayerNationalTeamCareerActions(playerLookup);
 
   const columns: DataColumn<PlayerNationalTeamCareerListItem>[] = [
@@ -61,18 +62,25 @@ const PlayerNationalTeamCareerHistoryTable = ({
   ];
 
   return (
-    <DataTable
-      data={playerNationalTeamCareers}
-      columns={columns}
-      loading={loading}
-      showActions
-      onEdit={
-        showActions
-          ? (pnt: PlayerNationalTeamCareerListItem) => handleEdit(pnt.id)
-          : undefined
-      }
-      onDelete={showActions ? handleDelete : undefined}
-    />
+    <DeleteConfirmation
+      onDelete={handleDelete}
+      getDescription={getDeleteDescription}
+    >
+      {(requestDelete) => (
+        <DataTable
+          data={playerNationalTeamCareers}
+          columns={columns}
+          loading={loading}
+          showActions
+          onEdit={
+            showActions
+              ? (pnt: PlayerNationalTeamCareerListItem) => handleEdit(pnt.id)
+              : undefined
+          }
+          onDelete={showActions ? requestDelete : undefined}
+        />
+      )}
+    </DeleteConfirmation>
   );
 };
 

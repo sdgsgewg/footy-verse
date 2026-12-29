@@ -44,7 +44,7 @@ export default function Page() {
       search: debouncedFilters.search || undefined,
     });
 
-  const { handleDelete } = useCompetitionScopeActions();
+  const { handleDelete, getDeleteDescription } = useCompetitionScopeActions();
 
   const { isSubmitting, getButtonText, submit } = useCompetitionScopeSubmit();
 
@@ -103,6 +103,7 @@ export default function Page() {
       actions={{
         onEdit: handleEdit,
         onDelete: handleDelete,
+        getDeleteDescription,
       }}
       toolbar={{
         searchValue: filters.search,

@@ -47,8 +47,14 @@ export default function Page() {
     search: debouncedFilters.search || undefined,
   });
 
-  const { handleCreate, handleReorder, handleView, handleEdit, handleDelete } =
-    usePositionActions();
+  const {
+    handleCreate,
+    handleReorder,
+    handleView,
+    handleEdit,
+    handleDelete,
+    getDeleteDescription,
+  } = usePositionActions();
 
   const columns: DataColumn<PositionListItem>[] = [
     {
@@ -91,6 +97,7 @@ export default function Page() {
         onView: handleView,
         onEdit: handleEdit,
         onDelete: handleDelete,
+        getDeleteDescription,
       }}
       toolbar={{
         searchValue: filters.search,

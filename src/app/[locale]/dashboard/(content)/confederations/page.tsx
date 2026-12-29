@@ -41,8 +41,13 @@ export default function Page() {
       search: debouncedFilters.search || undefined,
     });
 
-  const { handleCreate, handleView, handleEdit, handleDelete } =
-    useConfederationActions();
+  const {
+    handleCreate,
+    handleView,
+    handleEdit,
+    handleDelete,
+    getDeleteDescription,
+  } = useConfederationActions();
 
   const columns = createConfederationColumns(locale, {
     name: tCommonTableColumns("name"),
@@ -75,6 +80,7 @@ export default function Page() {
         onView: handleView,
         onEdit: handleEdit,
         onDelete: handleDelete,
+        getDeleteDescription,
       }}
       toolbar={{
         searchValue: filters.search,

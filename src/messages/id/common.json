@@ -50,8 +50,13 @@
       "duplicate": "{entity} dengan nama ini sudah ada."
     },
 
-    "confirm": {
-      "delete": "Apakah kamu yakin ingin menghapus {entity} ini?"
+    "delete": {
+      "title": "Konfirmasi Penghapusan",
+      "description": "Apakah kamu yakin ingin menghapus {entity} ini? Tindakan ini tidak dapat dibatalkan.",
+      "descriptionWithName": "Apakah kamu yakin ingin menghapus {entity} \"{name}\"? Tindakan ini tidak dapat dibatalkan.",
+      "cancel": "Batal",
+      "confirm": "Hapus",
+      "loading": "Menghapus..."
     }
   },
 

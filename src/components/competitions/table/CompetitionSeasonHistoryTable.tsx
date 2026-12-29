@@ -1,5 +1,6 @@
 "use client";
 
+import { DeleteConfirmation } from "@/components/feedback/dialogs";
 import { DataTable } from "@/components/shared/tables/DataTable";
 import { useCompetitionSeasonActions } from "@/hooks/dashboard/competition-seasons";
 import { useDashboardTranslations } from "@/hooks/translations";
@@ -26,7 +27,7 @@ const CompetitionSeasonHistoryTable = ({
 
   const locale = useLocale();
 
-  const { handleView, handleEdit, handleDelete } =
+  const { handleView, handleEdit, handleDelete, getDeleteDescription } =
     useCompetitionSeasonActions(competitionLookup);
 
   const columns: DataColumn<CompetitionSeasonListItem>[] = [
@@ -76,20 +77,27 @@ const CompetitionSeasonHistoryTable = ({
   ];
 
   return (
-    <DataTable
-      data={competitionSeasons}
-      columns={columns}
-      loading={loading}
-      showActions
-      onView={(season) => handleView(season.id)}
-      onEdit={
-        showActions
-          ? (competitionSeason: CompetitionSeasonListItem) =>
-              handleEdit(competitionSeason.id)
-          : undefined
-      }
-      onDelete={showActions ? handleDelete : undefined}
-    />
+    <DeleteConfirmation
+      onDelete={handleDelete}
+      getDescription={getDeleteDescription}
+    >
+      {(requestDelete) => (
+        <DataTable
+          data={competitionSeasons}
+          columns={columns}
+          loading={loading}
+          showActions
+          onView={(season) => handleView(season.id)}
+          onEdit={
+            showActions
+              ? (competitionSeason: CompetitionSeasonListItem) =>
+                  handleEdit(competitionSeason.id)
+              : undefined
+          }
+          onDelete={showActions ? requestDelete : undefined}
+        />
+      )}
+    </DeleteConfirmation>
   );
 };
 

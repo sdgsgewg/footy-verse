@@ -1,23 +1,22 @@
-import { useTranslations } from "next-intl";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
 import { CompetitionScopeListItem } from "@/types/competition-scope";
 import { useDeleteCompetitionScope } from "./useDeleteCompetitionScope";
 
 export function useCompetitionScopeActions() {
-  const tEntities = useTranslations("entities");
-
   const deleteMutation = useDeleteCompetitionScope();
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "competitionScope",
     deleteMutation,
-    entity: tEntities("competitionScope"),
     getVariables: (competitionScope: CompetitionScopeListItem) => ({
       id: competitionScope.id,
       data: competitionScope,
     }),
+    getName: (competitionScope) => competitionScope.name,
   });
 
   return {
     handleDelete,
+    getDeleteDescription,
   };
 }

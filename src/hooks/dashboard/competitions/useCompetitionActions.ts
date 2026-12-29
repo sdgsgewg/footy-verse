@@ -1,14 +1,14 @@
 import { ROUTES } from "@/constants/routes";
 import { useRouter } from "@/navigation";
-import { useTranslations } from "next-intl";
 import { useDeleteCompetition } from "./useDeleteCompetition";
 import { CompetitionListItem } from "@/types/competition";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 export function useCompetitionActions() {
-  const tEntities = useTranslations("entities");
-
   const router = useRouter();
+
+  const baseRoute = ENTITY_CONFIG["competition"]["dashboardRoute"];
 
   const deleteMutation = useDeleteCompetition();
 
@@ -17,24 +17,21 @@ export function useCompetitionActions() {
   };
 
   const handleView = (competition: CompetitionListItem) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.COMPETITIONS.BASE}/${competition.slug}`,
-    );
+    router.push(`${baseRoute}/${competition.slug}`);
   };
 
   const handleEdit = (competition: CompetitionListItem) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.COMPETITIONS.BASE}/${competition.slug}/edit`,
-    );
+    router.push(`${baseRoute}/${competition.slug}/edit`);
   };
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "competition",
     deleteMutation,
-    entity: tEntities("competition"),
     getVariables: (competition: CompetitionListItem) => ({
       id: competition.id,
       data: competition,
     }),
+    getName: (competition) => competition.name,
   });
 
   return {
@@ -42,5 +39,6 @@ export function useCompetitionActions() {
     handleView,
     handleEdit,
     handleDelete,
+    getDeleteDescription,
   };
 }

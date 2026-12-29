@@ -1,16 +1,8 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { ConfirmationDialog } from "@/components/feedback/dialogs";
 
 type PendingNavigation =
   | { type: "href"; href: string }
@@ -183,23 +175,16 @@ const UnsavedChangesGuard = ({ when }: Props) => {
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && stayOnPage()}>
-      <DialogContent showCloseButton={false}>
-        <DialogHeader>
-          <DialogTitle>{t("title")}</DialogTitle>
-          <DialogDescription>{t("description")}</DialogDescription>
-        </DialogHeader>
-
-        <DialogFooter>
-          <Button variant="outline" onClick={stayOnPage}>
-            {t("stay")}
-          </Button>
-          <Button variant="destructive" onClick={leavePage}>
-            {t("leave")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <ConfirmationDialog
+      open={isOpen}
+      onOpenChange={(open) => !open && stayOnPage()}
+      title={t("title")}
+      description={t("description")}
+      confirmLabel={t("leave")}
+      cancelLabel={t("stay")}
+      onConfirm={leavePage}
+      confirmVariant="destructive"
+    />
   );
 };
 

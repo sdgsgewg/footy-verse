@@ -1,42 +1,41 @@
-import { useTranslations } from "next-intl";
 import { ROUTES } from "@/constants/routes";
 import { useRouter } from "@/navigation";
 import { useDeletePosition } from "./useDeletePosition";
 import { PositionListItem } from "@/types/position";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 export function usePositionActions() {
-  const tEntities = useTranslations("entities");
-
   const router = useRouter();
 
   const deleteMutation = useDeletePosition();
+
+  const baseRoute = ENTITY_CONFIG["position"]["dashboardRoute"];
 
   const handleCreate = () => {
     router.push(ROUTES.DASHBOARD.CONTENT.POSITIONS.CREATE);
   };
 
   const handleReorder = () => {
-    router.push(`${ROUTES.DASHBOARD.CONTENT.POSITIONS.BASE}/reorder`);
+    router.push(`${baseRoute}/reorder`);
   };
 
   const handleView = (position: PositionListItem) => {
-    router.push(`${ROUTES.DASHBOARD.CONTENT.POSITIONS.BASE}/${position.slug}`);
+    router.push(`${baseRoute}/${position.slug}`);
   };
 
   const handleEdit = (position: PositionListItem) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.POSITIONS.BASE}/${position.slug}/edit`,
-    );
+    router.push(`${baseRoute}/${position.slug}/edit`);
   };
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "position",
     deleteMutation,
-    entity: tEntities("position"),
-    getVariables: (position) => ({
+    getVariables: (position: PositionListItem) => ({
       id: position.id,
       data: position,
     }),
+    getName: (position) => position.name,
   });
 
   return {
@@ -45,5 +44,6 @@ export function usePositionActions() {
     handleView,
     handleEdit,
     handleDelete,
+    getDeleteDescription,
   };
 }

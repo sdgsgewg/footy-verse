@@ -44,7 +44,8 @@ export default function Page() {
       search: debouncedFilters.search || undefined,
     });
 
-  const { handleReorder, handleDelete } = usePositionCategoryActions();
+  const { handleReorder, handleDelete, getDeleteDescription } =
+    usePositionCategoryActions();
 
   const { isSubmitting, getButtonText, submit } = usePositionCategorySubmit();
 
@@ -100,6 +101,7 @@ export default function Page() {
         onReorder: handleReorder,
         onEdit: handleEdit,
         onDelete: handleDelete,
+        getDeleteDescription,
       }}
       toolbar={{
         searchValue: filters.search,

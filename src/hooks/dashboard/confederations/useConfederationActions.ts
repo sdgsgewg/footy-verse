@@ -1,14 +1,14 @@
 import { ROUTES } from "@/constants/routes";
 import { useRouter } from "@/navigation";
-import { useTranslations } from "next-intl";
 import { useDeleteConfederation } from "./useDeleteConfederation";
 import { ConfederationListItem } from "@/types/confederation";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 export function useConfederationActions() {
-  const tEntities = useTranslations("entities");
-
   const router = useRouter();
+
+  const baseRoute = ENTITY_CONFIG["confederation"]["dashboardRoute"];
 
   const deleteMutation = useDeleteConfederation();
 
@@ -17,24 +17,21 @@ export function useConfederationActions() {
   };
 
   const handleView = (Confederation: ConfederationListItem) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.CONFEDERATIONS.BASE}/${Confederation.slug}`,
-    );
+    router.push(`${baseRoute}/${Confederation.slug}`);
   };
 
   const handleEdit = (Confederation: ConfederationListItem) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.CONFEDERATIONS.BASE}/${Confederation.slug}/edit`,
-    );
+    router.push(`${baseRoute}/${Confederation.slug}/edit`);
   };
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "confederation",
     deleteMutation,
-    entity: tEntities("confederation"),
     getVariables: (confederation: ConfederationListItem) => ({
       id: confederation.id,
       data: confederation,
     }),
+    getName: (nationality) => nationality.name,
   });
 
   return {
@@ -42,5 +39,6 @@ export function useConfederationActions() {
     handleView,
     handleEdit,
     handleDelete,
+    getDeleteDescription,
   };
 }

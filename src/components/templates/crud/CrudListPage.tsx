@@ -1,3 +1,5 @@
+"use client";
+
 import { CrudListPageProps } from "@/types/crud";
 import { CrudPageHeader } from "./CrudPageHeader";
 import { DataTable } from "@/components/shared/tables/DataTable";
@@ -6,6 +8,8 @@ import CrudToolbar from "./CrudToolbar";
 import CrudFilterDialog from "./CrudFilterDialog";
 import { CrudPaginationSection } from "./pagination";
 
+import { DeleteConfirmation } from "@/components/feedback/dialogs";
+
 export const CrudListPage = <TData extends DataRow>({
   title,
   loading,
@@ -13,7 +17,14 @@ export const CrudListPage = <TData extends DataRow>({
   columns,
   headerContent,
 
-  actions: { onCreate, onReorder, onView, onEdit, onDelete },
+  actions: {
+    onCreate,
+    onReorder,
+    onView,
+    onEdit,
+    onDelete,
+    getDeleteDescription,
+  },
 
   toolbar: { searchValue, searchPlaceholder, onSearchChange, onFilter } = {},
 
@@ -50,19 +61,26 @@ export const CrudListPage = <TData extends DataRow>({
         </CrudFilterDialog>
       )}
 
-      <DataTable
-        data={data}
-        loading={loading}
-        columns={columns}
-        showActions
-        onView={onView}
-        onEdit={onEdit}
+      <DeleteConfirmation
         onDelete={onDelete}
-        sortBy={sortBy}
-        sortOrder={sortOrder}
-        onSort={onSort}
-        className="rounded-sm"
-      />
+        getDescription={getDeleteDescription}
+      >
+        {(requestDelete) => (
+          <DataTable
+            data={data}
+            loading={loading}
+            columns={columns}
+            showActions
+            onView={onView}
+            onEdit={onEdit}
+            onDelete={requestDelete}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={onSort}
+            className="rounded-sm"
+          />
+        )}
+      </DeleteConfirmation>
 
       {paginationProps && (
         <CrudPaginationSection {...paginationProps} isLoading={loading} />

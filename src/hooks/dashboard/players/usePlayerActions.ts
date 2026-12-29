@@ -1,27 +1,27 @@
 import { ROUTES } from "@/constants/routes";
 import { useDeletePlayer } from "./useDeletePlayer";
 import { useRouter } from "@/navigation";
-import { useTranslations } from "next-intl";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
 import { PlayerListItem } from "@/types/player";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 interface UsePlayerActionsOptions {
   returnTo?: string;
 }
 
 export function usePlayerActions({ returnTo }: UsePlayerActionsOptions = {}) {
-  const tEntities = useTranslations("entities");
-
   const router = useRouter();
 
   const deleteMutation = useDeletePlayer();
+
+  const baseRoute = ENTITY_CONFIG["player"]["dashboardRoute"];
 
   const handleCreate = () => {
     router.push(ROUTES.DASHBOARD.CONTENT.PLAYERS.CREATE);
   };
 
   const handleView = (player: PlayerListItem) => {
-    const playerHref = `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${player.slug}`;
+    const playerHref = `${baseRoute}/${player.slug}`;
 
     if (!returnTo) {
       router.push(playerHref);
@@ -36,7 +36,7 @@ export function usePlayerActions({ returnTo }: UsePlayerActionsOptions = {}) {
   };
 
   const handleEdit = (player: PlayerListItem) => {
-    const playerHref = `${ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE}/${player.slug}/edit`;
+    const playerHref = `${baseRoute}/${player.slug}/edit`;
 
     if (!returnTo) {
       router.push(playerHref);
@@ -50,13 +50,14 @@ export function usePlayerActions({ returnTo }: UsePlayerActionsOptions = {}) {
     router.push(`${playerHref}?${params.toString()}`);
   };
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "player",
     deleteMutation,
-    entity: tEntities("player"),
     getVariables: (player: PlayerListItem) => ({
       id: player.id,
       data: player,
     }),
+    getName: (player) => player.shortName,
   });
 
   return {
@@ -64,5 +65,6 @@ export function usePlayerActions({ returnTo }: UsePlayerActionsOptions = {}) {
     handleView,
     handleEdit,
     handleDelete,
+    getDeleteDescription,
   };
 }

@@ -92,13 +92,13 @@ export interface CrudFormProps<T extends CrudForm> {
   resetForm: () => void;
 }
 
-export interface CrudActions<T extends DataRow> {
+export interface CrudActions<TData extends DataRow> {
   onCreate?: () => void;
   onReorder?: () => void;
-
-  onView?: (item: T) => void;
-  onEdit: (item: T) => void;
-  onDelete: (item: T) => void;
+  onView?: (item: TData) => void;
+  onEdit?: (item: TData) => void;
+  onDelete: (item: TData) => Promise<unknown>;
+  getDeleteDescription: (item: TData) => string;
 }
 
 export interface CrudToolbarProps {

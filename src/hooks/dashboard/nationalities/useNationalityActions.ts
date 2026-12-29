@@ -1,14 +1,14 @@
 import { ROUTES } from "@/constants/routes";
 import { useRouter } from "@/navigation";
 import { NationalityListItem } from "@/types/nationality";
-import { useTranslations } from "next-intl";
 import { useDeleteNationality } from "./useDeleteNationality";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 export function useNationalityActions() {
-  const tEntities = useTranslations("entities");
-
   const router = useRouter();
+
+  const baseRoute = ENTITY_CONFIG["nationality"]["dashboardRoute"];
 
   const deleteMutation = useDeleteNationality();
 
@@ -17,24 +17,21 @@ export function useNationalityActions() {
   };
 
   const handleView = (nation: NationalityListItem) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}/${nation.slug}`,
-    );
+    router.push(`${baseRoute}/${nation.slug}`);
   };
 
   const handleEdit = (nation: NationalityListItem) => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}/${nation.slug}/edit`,
-    );
+    router.push(`${baseRoute}/${nation.slug}/edit`);
   };
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "nationality",
     deleteMutation,
-    entity: tEntities("nationality"),
     getVariables: (nation: NationalityListItem) => ({
       id: nation.id,
       data: nation,
     }),
+    getName: (nationality) => nationality.name,
   });
 
   return {
@@ -42,5 +39,6 @@ export function useNationalityActions() {
     handleView,
     handleEdit,
     handleDelete,
+    getDeleteDescription,
   };
 }

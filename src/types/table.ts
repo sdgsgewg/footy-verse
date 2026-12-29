@@ -19,18 +19,18 @@ export interface DataColumn<T> {
   headerClassName?: string;
 }
 
-export interface DataTableProps<T extends DataRow> {
+export interface DataTableProps<TData extends DataRow> {
   loading?: boolean;
 
-  data: T[];
+  data: TData[];
 
-  columns: DataColumn<T>[];
+  columns: DataColumn<TData>[];
 
   showActions?: boolean;
 
-  onView?: (item: T) => void;
-  onEdit?: (item: T) => void;
-  onDelete?: (item: T) => void;
+  onView?: (item: TData) => void;
+  onEdit?: (item: TData) => void;
+  onDelete?: (item: TData) => void;
 
   emptyMessage?: string;
 
@@ -42,10 +42,10 @@ export interface DataTableProps<T extends DataRow> {
   className?: string;
 }
 
-export type ActionRowProps<T extends DataRow> = {
-  item: T;
+export type ActionRowProps<TData extends DataRow> = {
+  item: TData;
 
-  onView?: (item: T) => void;
-  onEdit?: (item: T) => void;
-  onDelete?: (item: T) => void;
+  onView?: (item: TData) => void;
+  onEdit?: (item: TData) => void;
+  onDelete?: (item: TData) => void;
 };

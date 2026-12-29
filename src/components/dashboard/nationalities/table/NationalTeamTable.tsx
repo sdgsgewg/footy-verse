@@ -8,6 +8,7 @@ import { NationalityLookupResponse } from "@/types/nationality";
 import { useDashboardTranslations } from "@/hooks/translations";
 import { useNationalTeams } from "@/hooks/national-teams";
 import { createNationalTeamColumns } from "../../national-teams/columns/national-team-columns";
+import { DeleteConfirmation } from "@/components/feedback/dialogs";
 
 interface Props {
   nationalityLookup: NationalityLookupResponse;
@@ -25,7 +26,7 @@ const NationalTeamTable = ({
     nationId: nationalityLookup.id,
   });
 
-  const { handleView, handleDelete } =
+  const { handleView, handleDelete, getDeleteDescription } =
     useNationalTeamActions(nationalityLookup);
 
   const columns = createNationalTeamColumns(t, {
@@ -36,18 +37,25 @@ const NationalTeamTable = ({
   });
 
   return (
-    <DataTable
-      data={nationalTeams}
-      loading={isLoading}
-      columns={columns}
-      showActions
-      onView={
-        showActions
-          ? (team: NationalTeamListItem) => handleView(team.id)
-          : undefined
-      }
-      onDelete={showActions ? handleDelete : undefined}
-    />
+    <DeleteConfirmation
+      onDelete={handleDelete}
+      getDescription={getDeleteDescription}
+    >
+      {(requestDelete) => (
+        <DataTable
+          data={nationalTeams}
+          loading={isLoading}
+          columns={columns}
+          showActions
+          onView={
+            showActions
+              ? (team: NationalTeamListItem) => handleView(team.id)
+              : undefined
+          }
+          onDelete={showActions ? requestDelete : undefined}
+        />
+      )}
+    </DeleteConfirmation>
   );
 };
 

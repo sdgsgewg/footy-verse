@@ -1,34 +1,33 @@
-import { useTranslations } from "next-intl";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
 import { useDeletePositionCategory } from "./useDeletePositionCategory";
 import { PositionCategoryListItem } from "@/types/position-category";
 import { useRouter } from "@/navigation";
-import { ROUTES } from "@/constants/routes";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 export function usePositionCategoryActions() {
-  const tEntities = useTranslations("entities");
-
   const router = useRouter();
 
   const deleteMutation = useDeletePositionCategory();
 
+  const baseRoute = ENTITY_CONFIG["positionCategory"]["dashboardRoute"];
+
   const handleReorder = () => {
-    router.push(
-      `${ROUTES.DASHBOARD.CONTENT.POSITIONS.CATEGORIES.BASE}/reorder`,
-    );
+    router.push(`${baseRoute}/reorder`);
   };
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "positionCategory",
     deleteMutation,
-    entity: tEntities("positionCategory"),
     getVariables: (positionCategory: PositionCategoryListItem) => ({
       id: positionCategory.id,
       data: positionCategory,
     }),
+    getName: (positionCategory) => positionCategory.name,
   });
 
   return {
     handleReorder,
     handleDelete,
+    getDeleteDescription,
   };
 }

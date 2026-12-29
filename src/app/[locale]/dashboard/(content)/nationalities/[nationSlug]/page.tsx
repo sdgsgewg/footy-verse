@@ -1,5 +1,5 @@
 import NationalityDetailPage from "@/components/dashboard/nationalities/NationalityDetailPage";
-import { ROUTES } from "@/constants/routes";
+import { ENTITY_CONFIG } from "@/config/entities";
 import { getNationalityLookupService } from "@/lib/services/nationalities.service";
 import { notFound } from "next/navigation";
 
@@ -19,7 +19,7 @@ export default async function Page({
   return (
     <NationalityDetailPage
       nationalityLookup={nationalityLookup}
-      returnTo={ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE}
+      returnTo={ENTITY_CONFIG["nationality"]["dashboardRoute"]}
     />
   );
 }

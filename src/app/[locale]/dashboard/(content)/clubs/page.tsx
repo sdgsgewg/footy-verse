@@ -62,8 +62,13 @@ export default function ClubsManagementPage() {
     search: debouncedFilters.search || undefined,
   });
 
-  const { handleCreate, handleView, handleEdit, handleDelete } =
-    useClubActions();
+  const {
+    handleCreate,
+    handleView,
+    handleEdit,
+    handleDelete,
+    getDeleteDescription,
+  } = useClubActions();
 
   const columns = createClubColumns({
     shortName: tCommonTableColumns("name"),
@@ -95,6 +100,7 @@ export default function ClubsManagementPage() {
         onView: handleView,
         onEdit: handleEdit,
         onDelete: handleDelete,
+        getDeleteDescription,
       }}
       toolbar={{
         searchValue: filters.search,

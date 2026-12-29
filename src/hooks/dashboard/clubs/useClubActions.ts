@@ -1,36 +1,37 @@
-import { useTranslations } from "next-intl";
 import { useDeleteClub } from "./useDeleteClub";
 import { ROUTES } from "@/constants/routes";
 import { ClubListItem } from "@/types/club";
 import { useRouter } from "@/navigation";
 import { useDeleteAction } from "@/hooks/crud/useDeleteAction";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 export function useClubActions() {
-  const tEntities = useTranslations("entities");
-
   const router = useRouter();
 
   const deleteMutation = useDeleteClub();
+
+  const baseRoute = ENTITY_CONFIG["club"]["dashboardRoute"];
 
   const handleCreate = () => {
     router.push(`${ROUTES.DASHBOARD.CONTENT.CLUBS.CREATE}`);
   };
 
   const handleView = (club: ClubListItem) => {
-    router.push(`${ROUTES.DASHBOARD.CONTENT.CLUBS.BASE}/${club.slug}`);
+    router.push(`${baseRoute}/${club.slug}`);
   };
 
   const handleEdit = (club: ClubListItem) => {
-    router.push(`${ROUTES.DASHBOARD.CONTENT.CLUBS.BASE}/${club.slug}/edit`);
+    router.push(`${baseRoute}/${club.slug}/edit`);
   };
 
-  const handleDelete = useDeleteAction({
+  const { handleDelete, getDeleteDescription } = useDeleteAction({
+    entity: "club",
     deleteMutation,
-    entity: tEntities("club"),
     getVariables: (club: ClubListItem) => ({
       id: club.id,
       data: club,
     }),
+    getName: (club) => club.shortName,
   });
 
   return {
@@ -38,5 +39,6 @@ export function useClubActions() {
     handleView,
     handleEdit,
     handleDelete,
+    getDeleteDescription,
   };
 }
