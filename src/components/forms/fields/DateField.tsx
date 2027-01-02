@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { AnyFieldApi } from "@tanstack/react-form";
+import type { FormFieldApi } from "@/types/form";
 import { CalendarDays, X } from "lucide-react";
 import { useLocale } from "next-intl";
 
@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { useCommonTranslations } from "@/hooks/translations";
 
 interface DateFieldProps {
-  field: AnyFieldApi;
+  field: FormFieldApi<string | null | undefined, string>;
 
   label: string;
   placeholder?: string;

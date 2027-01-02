@@ -5,12 +5,11 @@ import { requireEntity } from "./helpers/require-entity";
 import {
   DbPlayerClubTeamCareerDetailRow,
   DbPlayerClubTeamCareerListRow,
-  PlayerClubTeamCareerCreateInput,
   PlayerClubTeamCareerDetailResponse,
   PlayerClubTeamCareerEditResponse,
   PlayerClubTeamCareerListItem,
   PlayerClubTeamCareerLookupResponse,
-  PlayerClubTeamCareerUpdateInput,
+  UpsertPlayerClubTeamCareerInput,
 } from "@/types/player-club-team-career";
 import {
   mapPlayerClubTeamCareerDetailResponse,
@@ -230,7 +229,7 @@ export async function getPlayerClubTeamCareerLookupRepo(
  */
 export async function createPlayerClubTeamCareerRepo(
   playerId: string,
-  playerClubTeamCareer: PlayerClubTeamCareerCreateInput,
+  playerClubTeamCareer: UpsertPlayerClubTeamCareerInput,
 ): Promise<PlayerClubTeamCareerDetailResponse> {
   const supabase = await getSupabase();
 
@@ -266,7 +265,7 @@ export async function createPlayerClubTeamCareerRepo(
 export async function updatePlayerClubTeamCareerRepo(
   playerClubTeamCareerId: string,
   playerId: string,
-  playerClubTeamCareer: PlayerClubTeamCareerUpdateInput,
+  playerClubTeamCareer: UpsertPlayerClubTeamCareerInput,
 ): Promise<PlayerClubTeamCareerDetailResponse> {
   const supabase = await getSupabase();
 

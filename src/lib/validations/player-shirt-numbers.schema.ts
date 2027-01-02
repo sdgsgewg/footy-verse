@@ -1,10 +1,11 @@
 import { nullableDate } from "@/lib/validations/helpers";
 import { z } from "zod";
-import { idSchema } from "./primitives.schema";
+import { nullableIdSchema } from "./primitives.schema";
 import { playerShirtNumberSortBySchema, sortOrderSchema } from "./enums.schema";
 
 export const playerShirtNumberMutationSchema = z
   .object({
+    id: nullableIdSchema,
     shirt_number: z.number().positive().min(1).max(99).nullable(),
     start_date: z.string().min(1),
     end_date: nullableDate.optional(),
@@ -13,15 +14,6 @@ export const playerShirtNumberMutationSchema = z
     message: "Start date must be less than or equal to end date",
     path: ["start_date"],
   });
-
-export const playerShirtNumberSchema = playerShirtNumberMutationSchema.extend({
-  id: idSchema,
-  player_career_id: idSchema,
-  created_at: z.string(),
-  updated_at: z.string().nullable(),
-});
-
-export const playerShirtNumbersSchema = z.array(playerShirtNumberSchema);
 
 export const playerShirtNumbersQuerySchema = z.object({
   startDate: z.string().trim().optional(),

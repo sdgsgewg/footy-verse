@@ -1,6 +1,6 @@
 import {
   GroupedPlayerListItem,
-  PlayerCreateInput,
+  UpsertPlayerInput,
   PlayerDuplicateCandidate,
   PlayerListItem,
 } from "@/types/player";
@@ -22,7 +22,7 @@ function sameIds(first: string[], second: string[]): boolean {
 }
 
 export function isDuplicatePlayer(
-  player: PlayerCreateInput,
+  player: UpsertPlayerInput,
   existing: PlayerDuplicateCandidate,
 ): boolean {
   const playerPositionIds = player.positions.map(

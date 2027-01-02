@@ -24,6 +24,7 @@ export interface OrderedFieldProps<T extends OrderedEntity> {
 
   instruction: string;
 
+  isLoading?: boolean;
   disabled?: boolean;
   required?: boolean;
 

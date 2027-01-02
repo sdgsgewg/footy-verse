@@ -3,9 +3,12 @@
 import ConfederationForm from "@/components/forms/confederations/ConfederationForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { ENTITY_CONFIG } from "@/config/entities";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useConfederationSubmit } from "@/hooks/dashboard/confederations";
+import {
+  useConfederationForm,
+  useConfederationSubmit,
+} from "@/hooks/dashboard/confederations";
 
 export default function CreateConfederationPage() {
   const { getTitle } = useCrudPageTitle();
@@ -16,21 +19,31 @@ export default function CreateConfederationPage() {
     ENTITY_CONFIG["confederation"]["dashboardRoute"],
   );
 
+  const formId = ENTITY_CONFIG["confederation"]["formId"];
+
+  const form = useConfederationForm({
+    onSubmit: (payload) =>
+      submit({
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
   return (
     <FormPageLayout
       title={getTitle("create", "confederation")}
-      formSize="large"
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
       form={
         <ConfederationForm
-          mode="create"
-          loading={isSubmitting}
+          form={form}
+          formId={formId}
+          isDirty={isDirty}
           disableGuard={disableGuard}
-          onSubmit={(payload) =>
-            submit({
-              payload,
-              onSuccess: navigateBack,
-            })
-          }
         />
       }
     />

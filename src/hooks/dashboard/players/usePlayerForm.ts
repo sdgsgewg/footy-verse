@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useForm } from "@tanstack/react-form";
+import { useAppForm } from "@/lib/forms/form-hook";
 
 import { PlayerEditResponse } from "@/types/player";
 
@@ -15,6 +15,7 @@ import {
   PlayerFormValues,
   playerFormSchema,
 } from "@/lib/validations/players/player-form.schema";
+import { TransferType } from "@/enums/TransferType";
 
 interface UsePlayerFormOptions {
   player?: PlayerEditResponse;
@@ -38,6 +39,9 @@ const createEmptyPlayerForm = (): PlayerFormValues => ({
 
   positions: [],
   nationalities: [],
+  market_values: [],
+  club_team_careers: [],
+  national_team_careers: [],
 });
 
 function mapPlayer(player: PlayerEditResponse): PlayerFormValues {
@@ -60,15 +64,84 @@ function mapPlayer(player: PlayerEditResponse): PlayerFormValues {
     height: player.height,
     weight: player.weight,
 
-    positions: player.positions.map((position) => ({
-      position_id: position.positionId,
-      display_order: position.displayOrder,
+    positions: player.positions.map((pp) => ({
+      id: pp.id,
+      position_id: pp.positionId,
+      display_order: pp.displayOrder,
     })),
 
-    nationalities: player.nationalities.map((nation) => ({
-      nation_id: nation.nationId,
-      display_order: nation.displayOrder,
+    nationalities: player.nationalities.map((pn) => ({
+      id: pn.id,
+      nation_id: pn.nationId,
+      display_order: pn.displayOrder,
     })),
+
+    market_values:
+      player.marketValues &&
+      player.marketValues.map((pmv) => ({
+        id: pmv.id,
+        date: pmv.date,
+        market_value: pmv.marketValue,
+      })),
+
+    club_team_careers: player.clubTeamCareers
+      ? player.clubTeamCareers.map((pctc) => ({
+          id: pctc.id,
+          club_team_id: pctc.clubTeamId,
+          player_career_id: pctc.playerCareerId,
+
+          career: {
+            id: pctc.career.id,
+            joined_at: pctc.career.joinedAt,
+            left_at: pctc.career.leftAt,
+          },
+
+          transfer: {
+            id: pctc.transfer.id,
+            from_club_team_id: pctc.transfer.fromClubTeamId,
+            to_club_team_id: pctc.transfer.toClubTeamId,
+            transfer_type: pctc.transfer.transferType as TransferType,
+            transfer_fee: pctc.transfer.transferFee,
+            transfer_date: pctc.transfer.transferDate,
+          },
+
+          contracts: pctc.contracts.map((pcn) => ({
+            id: pcn.id,
+            contract_start: pcn.contractStart,
+            contract_end: pcn.contractEnd,
+            gross_salary: pcn.grossSalary,
+            net_salary: pcn.netSalary,
+          })),
+
+          shirt_numbers: pctc.shirtNumbers.map((psn) => ({
+            id: psn.id,
+            shirt_number: psn.shirtNumber,
+            start_date: psn.startDate,
+            end_date: psn.endDate,
+          })),
+        }))
+      : [],
+
+    national_team_careers: player.nationalTeamCareers
+      ? player.nationalTeamCareers.map((pntc) => ({
+          id: pntc.id,
+          national_team_id: pntc.nationalTeamId,
+          player_career_id: pntc.playerCareerId,
+
+          career: {
+            id: pntc.career.id,
+            joined_at: pntc.career.joinedAt,
+            left_at: pntc.career.leftAt,
+          },
+
+          shirt_numbers: pntc.shirtNumbers.map((psn) => ({
+            id: psn.id,
+            shirt_number: psn.shirtNumber,
+            start_date: psn.startDate,
+            end_date: psn.endDate,
+          })),
+        }))
+      : [],
   };
 }
 
@@ -78,7 +151,7 @@ export function usePlayerForm({ player, onSubmit }: UsePlayerFormOptions) {
     [player],
   );
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues,
 
     validators: {
@@ -99,6 +172,9 @@ export function usePlayerForm({ player, onSubmit }: UsePlayerFormOptions) {
           weight: value.weight,
           positions: value.positions,
           nationalities: value.nationalities,
+          market_values: value.market_values,
+          club_team_careers: value.club_team_careers,
+          national_team_careers: value.national_team_careers,
         },
         existingImage: value.imageUrl,
         imageFile: value.image,
@@ -110,3 +186,5 @@ export function usePlayerForm({ player, onSubmit }: UsePlayerFormOptions) {
 
   return form;
 }
+
+export type PlayerForm = ReturnType<typeof usePlayerForm>;

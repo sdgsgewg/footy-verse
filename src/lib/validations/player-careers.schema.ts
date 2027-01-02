@@ -1,10 +1,10 @@
 import { nullableDate } from "@/lib/validations/helpers";
 import { z } from "zod";
-import { idSchema } from "./primitives.schema";
-import { careerTypeSchema } from "./enums.schema";
+import { nullableIdSchema } from "./primitives.schema";
 
 export const playerCareerMutationSchema = z
   .object({
+    id: nullableIdSchema,
     joined_at: nullableDate.optional(),
     left_at: nullableDate.optional(),
   })
@@ -19,13 +19,3 @@ export const playerCareerMutationSchema = z
 export const createPlayerCareerSchema = playerCareerMutationSchema;
 
 export const updatePlayerCareerSchema = playerCareerMutationSchema;
-
-export const playerCareerSchema = playerCareerMutationSchema.extend({
-  id: idSchema,
-  player_id: idSchema,
-  career_type: careerTypeSchema,
-  created_at: z.string(),
-  updated_at: z.string().nullable(),
-});
-
-export const playerCareersSchema = z.array(playerCareerSchema);

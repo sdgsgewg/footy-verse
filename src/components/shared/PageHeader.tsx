@@ -5,7 +5,7 @@ interface Props {
   description?: string;
   icon?: React.ReactNode;
   leftAction?: React.ReactNode;
-  children?: React.ReactNode;
+  rightAction?: React.ReactNode;
 }
 
 const PageHeader = ({
@@ -13,7 +13,7 @@ const PageHeader = ({
   description,
   icon,
   leftAction,
-  children,
+  rightAction,
 }: Props) => {
   return (
     <div className="flex items-center justify-between gap-4 pb-4 border-b border-border/40">
@@ -36,7 +36,9 @@ const PageHeader = ({
         </div>
       </div>
 
-      {children && <div className="flex items-center gap-2">{children}</div>}
+      {rightAction && (
+        <div className="flex items-end justify-end ms-auto">{rightAction}</div>
+      )}
     </div>
   );
 };

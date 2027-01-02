@@ -2,7 +2,10 @@
 
 import { DeleteConfirmation } from "@/components/feedback/dialogs";
 import { DataTable } from "@/components/shared/tables/DataTable";
-import { useCompetitionSeasonActions } from "@/hooks/dashboard/competition-seasons";
+import {
+  useCompetitionSeasonActions,
+  useCompetitionSeasons,
+} from "@/hooks/dashboard/competition-seasons";
 import { useDashboardTranslations } from "@/hooks/translations";
 import { formatLocaleDate } from "@/lib/utils/date";
 import { CompetitionLookupResponse } from "@/types/competition";
@@ -12,20 +15,20 @@ import { useLocale } from "next-intl";
 
 interface Props {
   competitionLookup: CompetitionLookupResponse;
-  competitionSeasons: CompetitionSeasonListItem[];
-  loading?: boolean;
   showActions?: boolean;
 }
 
 const CompetitionSeasonHistoryTable = ({
   competitionLookup,
-  competitionSeasons,
-  loading,
   showActions = false,
 }: Props) => {
   const { tTableColumns } = useDashboardTranslations("competitionSeason");
 
   const locale = useLocale();
+
+  const { competitionSeasons, loading } = useCompetitionSeasons({
+    competitionId: competitionLookup.id,
+  });
 
   const { handleView, handleEdit, handleDelete, getDeleteDescription } =
     useCompetitionSeasonActions(competitionLookup);
@@ -84,8 +87,8 @@ const CompetitionSeasonHistoryTable = ({
       {(requestDelete) => (
         <DataTable
           data={competitionSeasons}
-          columns={columns}
           loading={loading}
+          columns={columns}
           showActions
           onView={(season) => handleView(season.id)}
           onEdit={

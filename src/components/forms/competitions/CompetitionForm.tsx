@@ -1,59 +1,33 @@
 "use client";
 
-import { CompetitionEditResponse } from "@/types/competition";
-import FormHeader from "../base/FormHeader";
-import FormWrapper from "../base/FormWrapper";
-import { useCompetitionForm } from "@/hooks/dashboard/competitions";
+import { CompetitionForm as CompetitionFormApi } from "@/hooks/dashboard/competitions";
+
 import FormContentWrapper from "../base/FormContentWrapper";
 import BasicInformationSection from "./BasicInformationSection";
 import CompetitionClassificationSection from "./CompetitionClassificationSection";
 import ScopeAndLocationSection from "./ScopeAndLocationSection";
-import { useCrudFormState } from "@/hooks/crud";
-import { FormMode } from "@/types/form";
+import { BaseForm } from "../base";
 
 interface Props {
-  mode: FormMode;
-  competition?: CompetitionEditResponse;
-
-  loading?: boolean;
+  form: CompetitionFormApi;
+  formId: string;
+  isDirty?: boolean;
   disableGuard?: boolean;
-
-  onSubmit: (payload: FormData) => void;
 }
 
 const CompetitionForm = ({
-  mode,
-  competition,
-  loading = false,
+  form,
+  formId,
+  isDirty = false,
   disableGuard = false,
-  onSubmit,
 }: Props) => {
-  const form = useCompetitionForm({
-    competition,
-    onSubmit,
-  });
-
-  const { isDirty, canSubmit } = useCrudFormState({ form });
-
-  const handleSubmit = () => {
-    form.handleSubmit();
-  };
-
   return (
-    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
-      {/* <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          form.handleSubmit();
-        }}
-      > */}
-      <FormHeader
-        loading={loading}
-        mode={mode}
-        canSubmit={canSubmit}
-        onSubmit={handleSubmit}
-      />
-
+    <BaseForm
+      id={formId}
+      isDirty={isDirty}
+      disableGuard={disableGuard}
+      onSubmit={form.handleSubmit}
+    >
       <FormContentWrapper className="space-y-8">
         <div>
           <BasicInformationSection form={form} />
@@ -69,8 +43,7 @@ const CompetitionForm = ({
           </div>
         </div>
       </FormContentWrapper>
-      {/* </form> */}
-    </FormWrapper>
+    </BaseForm>
   );
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "@tanstack/react-form";
+import { useAppForm } from "@/lib/forms/form-hook";
 import { useMemo } from "react";
 import {
   PlayerNationalTeamCareerEditResponse,
@@ -10,9 +10,12 @@ import { playerNationalTeamCareerMutationSchema } from "@/lib/validations/player
 
 const createEmptyUpdatePlayerNationalTeamCareerForm =
   (): PlayerNationalTeamCareerUpdateInput => ({
+    id: null,
+    player_career_id: null,
     national_team_id: "",
 
     career: {
+      id: null,
       joined_at: "",
       left_at: "",
     },
@@ -60,7 +63,7 @@ export function useEditPlayerNationalTeamCareerForm({
     [playerNationalTeamCareer],
   );
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues,
 
     validators: {

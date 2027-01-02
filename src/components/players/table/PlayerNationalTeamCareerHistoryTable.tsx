@@ -4,24 +4,21 @@ import { useLocale } from "next-intl";
 import { formatLocaleDate } from "@/lib/utils/date";
 import { PlayerNationalTeamCareerListItem } from "@/types/player-national-team-career";
 import { DataColumn } from "@/types/table";
-import { usePlayerNationalTeamCareerActions } from "@/hooks/dashboard/player-national-teams/usePlayerNationalTeamCareerActions";
+import { usePlayerNationalTeamCareerActions } from "@/hooks/dashboard/player-national-team-careers/usePlayerNationalTeamCareerActions";
 import { DataTable } from "@/components/shared/tables/DataTable";
 import { NationalityImageLabel } from "@/components/shared/tables/cells";
 import { PlayerLookupResponse } from "@/types/player";
 import { useDashboardTranslations } from "@/hooks/translations";
 import { DeleteConfirmation } from "@/components/feedback/dialogs";
+import { usePlayerNationalTeamCareers } from "@/hooks/dashboard/player-national-team-careers";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
-  playerNationalTeamCareers: PlayerNationalTeamCareerListItem[];
-  loading?: boolean;
   showActions?: boolean;
 }
 
 const PlayerNationalTeamCareerHistoryTable = ({
   playerLookup,
-  playerNationalTeamCareers,
-  loading,
   showActions = false,
 }: Props) => {
   const { tTableColumns } = useDashboardTranslations(
@@ -29,6 +26,10 @@ const PlayerNationalTeamCareerHistoryTable = ({
   );
 
   const locale = useLocale();
+
+  const { playerNationalTeamCareers, loading } = usePlayerNationalTeamCareers({
+    playerId: playerLookup.id,
+  });
 
   const { handleEdit, handleDelete, getDeleteDescription } =
     usePlayerNationalTeamCareerActions(playerLookup);

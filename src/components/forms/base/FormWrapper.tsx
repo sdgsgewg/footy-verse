@@ -1,21 +1,28 @@
 import React from "react";
 import UnsavedChangesGuard from "./UnsavedChangesGuard";
+import { cn } from "@/lib/utils";
 
 interface Props {
   isDirty?: boolean;
   disableGuard?: boolean;
+  className?: string;
   children: React.ReactNode;
 }
 
-const FormWrapper = ({ isDirty, disableGuard = false, children }: Props) => {
+const FormWrapper = ({
+  isDirty,
+  disableGuard = false,
+  className,
+  children,
+}: Props) => {
   const shouldGuard = Boolean(isDirty && !disableGuard);
 
   return (
-    <div className="bg-card border border-border/50 shadow-sm rounded-2xl overflow-hidden">
+    <>
       {shouldGuard && <UnsavedChangesGuard when={shouldGuard} />}
 
-      {children}
-    </div>
+      <div className={cn("", `${className}`)}>{children}</div>
+    </>
   );
 };
 

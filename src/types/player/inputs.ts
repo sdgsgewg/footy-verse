@@ -1,14 +1,12 @@
 import z from "zod";
 
 import {
-  createPlayerSchema,
-  updatePlayerSchema,
   playersQuerySchema,
-  playerMutationSchema,
   groupedPlayersQuerySchema,
+  upsertPlayerSchema,
 } from "@/lib/validations/players/players.schema";
-import { createPlayerPositionSchema } from "@/lib/validations/player-positions.schema";
-import { createPlayerNationalitySchema } from "@/lib/validations/player-nationalities.schema";
+import { upsertPlayerPositionSchema } from "@/lib/validations/player-positions.schema";
+import { upsertPlayerNationalitySchema } from "@/lib/validations/player-nationalities.schema";
 
 /**
  * Input dari client (dari URL / API route)
@@ -26,20 +24,14 @@ export type GroupedPlayerQuery = Partial<
 
 export type GroupedPlayerFilter = z.infer<typeof groupedPlayersQuerySchema>;
 
-export type PlayerCreateInput = z.infer<typeof createPlayerSchema>;
-export type PlayerUpdateInput = z.infer<typeof updatePlayerSchema>;
-
-export type PlayerPositionCreateInput = z.infer<
-  typeof createPlayerPositionSchema
->;
-
-export type PlayerNationalityCreateInput = z.infer<
-  typeof createPlayerNationalitySchema
->;
-
 // Mutation
 
-export type UpsertPlayerInput = z.infer<typeof playerMutationSchema> & {
-  id?: string;
-  imageUrl: string | null; // public URL untuk preview
-};
+export type UpsertPlayerInput = z.infer<typeof upsertPlayerSchema>;
+
+export type UpsertPlayerPositionInput = z.infer<
+  typeof upsertPlayerPositionSchema
+>;
+
+export type UpsertPlayerNationalityInput = z.infer<
+  typeof upsertPlayerNationalitySchema
+>;

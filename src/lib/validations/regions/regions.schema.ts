@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { idSchema, imageUrlSchema, nullableIdSchema, slugSchema } from "../primitives.schema";
+import {
+  idSchema,
+  imageUrlSchema,
+  nullableIdSchema,
+  slugSchema,
+} from "../primitives.schema";
 import { baseQuerySchema, sortingQuerySchema } from "../query.schema";
 import { regionSortBySchema, regionTypeSchema } from "../enums.schema";
 

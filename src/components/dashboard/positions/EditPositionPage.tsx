@@ -1,32 +1,71 @@
 "use client";
 
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
-import { PositionLookupResponse } from "@/types/position";
+import { PositionEditResponse, PositionLookupResponse } from "@/types/position";
 import {
   usePositionEdit,
+  usePositionForm,
   usePositionSubmit,
 } from "@/hooks/dashboard/positions";
 import PositionForm from "@/components/forms/positions/PositionForm";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { ENTITY_CONFIG } from "@/config/entities";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
 
 interface Props {
   positionLookup: PositionLookupResponse;
 }
 
-const EditPositionPage = ({ positionLookup }: Props) => {
+interface ContentProps {
+  positionLookup: PositionLookupResponse;
+  readyPosition: PositionEditResponse;
+}
+
+function EditPositionContent({ positionLookup, readyPosition }: ContentProps) {
   const { getTitle } = useCrudPageTitle();
-
-  const { position, isLoading, error, refetch } = usePositionEdit(
-    positionLookup.id,
-  );
-
   const { submit, isSubmitting } = usePositionSubmit();
 
   const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
     ENTITY_CONFIG["position"]["dashboardRoute"],
+  );
+
+  const formId = ENTITY_CONFIG["position"]["formId"];
+
+  const form = usePositionForm({
+    position: readyPosition,
+    onSubmit: (payload) =>
+      submit({
+        id: positionLookup.id,
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
+  return (
+    <FormPageLayout
+      title={getTitle("edit", "position", readyPosition.name)}
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
+      form={
+        <PositionForm
+          form={form}
+          formId={formId}
+          isDirty={isDirty}
+          disableGuard={disableGuard}
+        />
+      }
+    />
+  );
+}
+
+const EditPositionPage = ({ positionLookup }: Props) => {
+  const { position, isLoading, error, refetch } = usePositionEdit(
+    positionLookup.id,
   );
 
   return (
@@ -38,24 +77,9 @@ const EditPositionPage = ({ positionLookup }: Props) => {
       onRetry={refetch}
     >
       {(readyPosition) => (
-        <FormPageLayout
-          title={getTitle("edit", "position")}
-          formSize="small"
-          form={
-            <PositionForm
-              mode="edit"
-              position={readyPosition}
-              loading={isSubmitting}
-              disableGuard={disableGuard}
-              onSubmit={(payload) =>
-                submit({
-                  id: positionLookup.id,
-                  payload,
-                  onSuccess: navigateBack,
-                })
-              }
-            />
-          }
+        <EditPositionContent
+          positionLookup={positionLookup}
+          readyPosition={readyPosition}
         />
       )}
     </PageStateWrapper>

@@ -1,5 +1,8 @@
 {
   "form": {
+    "title": "Riwayat Klun",
+    "noData": "Belum ada riwayat klub yang ditambahkan.",
+
     "career": {
       "title": "Karir",
       "noData": "Karir tidak ditemukan",

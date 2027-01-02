@@ -2,31 +2,76 @@
 
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { ConfederationLookupResponse } from "@/types/confederation";
+import {
+  ConfederationEditResponse,
+  ConfederationLookupResponse,
+} from "@/types/confederation";
 import {
   useConfederationEdit,
+  useConfederationForm,
   useConfederationSubmit,
 } from "@/hooks/dashboard/confederations";
 import ConfederationForm from "@/components/forms/confederations/ConfederationForm";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { ENTITY_CONFIG } from "@/config/entities";
 
 interface Props {
   confederationLookup: ConfederationLookupResponse;
 }
 
-const EditConfederationPage = ({ confederationLookup }: Props) => {
+interface ContentProps {
+  confederationLookup: ConfederationLookupResponse;
+  readyConfederation: ConfederationEditResponse;
+}
+
+function EditConfederationContent({
+  confederationLookup,
+  readyConfederation,
+}: ContentProps) {
   const { getTitle } = useCrudPageTitle();
-
-  const { confederation, isLoading, error, refetch } = useConfederationEdit(
-    confederationLookup.id,
-  );
-
   const { submit, isSubmitting } = useConfederationSubmit();
 
   const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
     ENTITY_CONFIG["confederation"]["dashboardRoute"],
+  );
+
+  const formId = ENTITY_CONFIG["confederation"]["formId"];
+
+  const form = useConfederationForm({
+    confederation: readyConfederation,
+    onSubmit: (payload) =>
+      submit({
+        id: confederationLookup.id,
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
+  return (
+    <FormPageLayout
+      title={getTitle("edit", "confederation", readyConfederation.shortName)}
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
+      form={
+        <ConfederationForm
+          form={form}
+          formId={formId}
+          isDirty={isDirty}
+          disableGuard={disableGuard}
+        />
+      }
+    />
+  );
+}
+
+const EditConfederationPage = ({ confederationLookup }: Props) => {
+  const { confederation, isLoading, error, refetch } = useConfederationEdit(
+    confederationLookup.id,
   );
 
   return (
@@ -38,24 +83,9 @@ const EditConfederationPage = ({ confederationLookup }: Props) => {
       onRetry={refetch}
     >
       {(readyConfederation) => (
-        <FormPageLayout
-          title={getTitle("edit", "confederation")}
-          formSize="large"
-          form={
-            <ConfederationForm
-              mode="edit"
-              confederation={readyConfederation}
-              loading={isSubmitting}
-              disableGuard={disableGuard}
-              onSubmit={(payload) =>
-                submit({
-                  id: confederationLookup.id,
-                  payload,
-                  onSuccess: navigateBack,
-                })
-              }
-            />
-          }
+        <EditConfederationContent
+          confederationLookup={confederationLookup}
+          readyConfederation={readyConfederation}
         />
       )}
     </PageStateWrapper>

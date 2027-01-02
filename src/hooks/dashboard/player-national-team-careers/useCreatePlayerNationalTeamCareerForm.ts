@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useForm } from "@tanstack/react-form";
+import { useAppForm } from "@/lib/forms/form-hook";
 
 import { PlayerNationalTeamCareerCreateInput } from "@/types/player-national-team-career";
 import {
@@ -11,15 +11,19 @@ import {
 
 const createEmptyCareer =
   (): PlayerNationalTeamCareerFormValues["careers"][number] => ({
+    id: null,
+    player_career_id: null,
     national_team_id: "",
 
     career: {
+      id: null,
       joined_at: "",
       left_at: "",
     },
 
     shirt_numbers: [
       {
+        id: null,
         shirt_number: null,
         start_date: "",
         end_date: "",
@@ -40,7 +44,7 @@ export function useCreatePlayerNationalTeamCareerForm({
 }: UseCreatePlayerNationalTeamCareerFormOptions) {
   const defaultValues = useMemo(() => createEmptyForm(), []);
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues,
 
     validators: {
@@ -73,3 +77,7 @@ export function useCreatePlayerNationalTeamCareerForm({
 
   return form;
 }
+
+export type CreatePlayerNationalTeamCareerForm = ReturnType<
+  typeof useCreatePlayerNationalTeamCareerForm
+>;

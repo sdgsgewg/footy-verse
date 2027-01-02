@@ -3,9 +3,12 @@
 import NationalityForm from "@/components/forms/nationalities/NationalityForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { ENTITY_CONFIG } from "@/config/entities";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useNationalitySubmit } from "@/hooks/dashboard/nationalities";
+import {
+  useNationalityForm,
+  useNationalitySubmit,
+} from "@/hooks/dashboard/nationalities";
 
 export default function CreateNationalityPage() {
   const { getTitle } = useCrudPageTitle();
@@ -16,21 +19,31 @@ export default function CreateNationalityPage() {
     ENTITY_CONFIG["nationality"]["dashboardRoute"],
   );
 
+  const formId = ENTITY_CONFIG["nationality"]["formId"];
+
+  const form = useNationalityForm({
+    onSubmit: (payload) =>
+      submit({
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
   return (
     <FormPageLayout
       title={getTitle("create", "nationality")}
-      formSize="large"
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
       form={
         <NationalityForm
-          mode="create"
-          loading={isSubmitting}
+          form={form}
+          formId={formId}
+          isDirty={isDirty}
           disableGuard={disableGuard}
-          onSubmit={(payload) =>
-            submit({
-              payload,
-              onSuccess: navigateBack,
-            })
-          }
         />
       }
     />

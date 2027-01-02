@@ -67,3 +67,5 @@ export function useClubTeamForm({
 
   return form;
 }
+
+export type ClubTeamForm = ReturnType<typeof useClubTeamForm>;

@@ -41,13 +41,14 @@ export default function ImageField({
 
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { previewUrl, updatePreview } = useImageField({
+  const { previewUrl } = useImageField({
+    file: field.state.value instanceof File ? field.state.value : null,
     initialPreviewUrl: existingImageUrl,
   });
 
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
-  const value = previewUrl ?? existingImageUrl;
+  const value = previewUrl;
 
   useEffect(() => {
     if (!value && inputRef.current) {
@@ -67,7 +68,6 @@ export default function ImageField({
     if (!file) return;
 
     field.handleChange(file);
-    updatePreview(file);
   };
 
   return (

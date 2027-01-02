@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import FormSection from "../../base/FormSection";
 import { ComboboxField, DateField } from "../../fields";
-import { EditPlayerNationalTeamCareerForm } from "@/hooks/dashboard/player-national-teams";
+import { EditPlayerNationalTeamCareerForm } from "@/hooks/dashboard/player-national-team-careers";
 import { useNationalTeamOptions } from "@/hooks/national-teams";
 import { parseDateString } from "@/lib/utils/date";
 

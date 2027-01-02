@@ -1,89 +1,61 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
-import { FormContentWrapper, FormHeader, FormWrapper } from "../base";
+import { BaseForm, FormContentWrapper } from "../base";
 
 import { OrderedField } from "../fields";
 
 import {
   usePositionCategories,
-  useReorderPositionCategoriesForm,
+  ReorderPositionCategoriesForm as ReorderPositionCategoriesFormApi,
 } from "@/hooks/dashboard/position-categories";
 
-import { ReorderPositionCategoriesInput } from "@/types/position-category";
-
-import { useCrudFormState } from "@/hooks/crud";
 import { useDashboardTranslations } from "@/hooks/translations";
 
 interface Props {
-  loading?: boolean;
-  onSubmit: (payload: ReorderPositionCategoriesInput) => void;
+  form: ReorderPositionCategoriesFormApi;
+  formId: string;
+  isDirty?: boolean;
+  disableGuard?: boolean;
+  fieldDisabled?: boolean;
 }
 
 const ReorderPositionCategoriesForm = ({
-  loading = false,
-  onSubmit,
+  form,
+  formId,
+  isDirty = false,
+  disableGuard = false,
+  fieldDisabled = false,
 }: Props) => {
   const { tForm } = useDashboardTranslations("positionCategory");
-
-  const form = useReorderPositionCategoriesForm({ onSubmit });
 
   const { positionCategories, loading: positionCategoriesLoading } =
     usePositionCategories();
 
-  const initializedRef = useRef(false);
-
-  useEffect(() => {
-    if (
-      positionCategoriesLoading ||
-      positionCategories.length === 0 ||
-      initializedRef.current
-    ) {
-      return;
-    }
-
-    const categoryIds = [...positionCategories]
-      .sort((a, b) => a.display_order - b.display_order)
-      .map((category) => category.id);
-
-    form.setFieldValue("position_category_ids", categoryIds);
-
-    initializedRef.current = true;
-  }, [positionCategories, positionCategoriesLoading, form]);
-
-  const { isDirty, canSubmit } = useCrudFormState({ form });
-
-  const fieldDisabled = positionCategoriesLoading || loading;
-
   return (
-    <FormWrapper isDirty={isDirty}>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          form.handleSubmit();
-        }}
-      >
-        <FormHeader loading={loading} mode="edit" canSubmit={canSubmit} />
-
-        <FormContentWrapper className="space-y-5">
-          <form.Field name="position_category_ids">
-            {(field) => (
-              <OrderedField
-                field={field}
-                label={tForm("labels.categories")}
-                items={positionCategories}
-                getId={(item) => item.id}
-                getLabel={(item) => item.name}
-                instruction={tForm("instructions.reorderPositionCategories")}
-                disabled={fieldDisabled}
-                required
-              />
-            )}
-          </form.Field>
-        </FormContentWrapper>
-      </form>
-    </FormWrapper>
+    <BaseForm
+      id={formId}
+      isDirty={isDirty}
+      disableGuard={disableGuard}
+      onSubmit={form.handleSubmit}
+    >
+      <FormContentWrapper className="space-y-5">
+        <form.Field name="position_category_ids">
+          {(field) => (
+            <OrderedField
+              field={field}
+              label={tForm("labels.categories")}
+              items={positionCategories}
+              getId={(item) => item.id}
+              getLabel={(item) => item.name}
+              instruction={tForm("instructions.reorderPositionCategories")}
+              isLoading={positionCategoriesLoading}
+              disabled={fieldDisabled}
+              required
+            />
+          )}
+        </form.Field>
+      </FormContentWrapper>
+    </BaseForm>
   );
 };
 

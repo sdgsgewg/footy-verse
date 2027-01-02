@@ -1,29 +1,90 @@
 "use client";
 
 import { usePlayerDetail } from "@/hooks/dashboard/players";
-import { PlayerLookupResponse } from "@/types/player";
+import { PlayerDetailResponse, PlayerLookupResponse } from "@/types/player";
 import {
+  usePlayerMarketValueForm,
   usePlayerMarketValuesForEdit,
   usePlayerMarketValueSubmit,
 } from "@/hooks/dashboard/player-market-values";
-import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { PlayerMarketValueHistoryTable } from "@/components/players/table";
 import { ENTITY_CONFIG } from "@/config/entities";
 import PlayerMarketValueForm from "@/components/forms/player-market-values/PlayerMarketValueForm";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useDashboardTranslations } from "@/hooks/translations";
+import { PlayerMarketValueEditResponse } from "@/types/player-market-value";
+import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
 }
 
-export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
+interface ContentProps {
+  playerLookup: PlayerLookupResponse;
+  readyPlayer: PlayerDetailResponse;
+  readyPlayerMarketValuesForEdit: PlayerMarketValueEditResponse[];
+  isInitialLoading?: boolean;
+}
+
+function UpsertPlayerMarketValueContent({
+  playerLookup,
+  readyPlayer,
+  readyPlayerMarketValuesForEdit,
+  isInitialLoading,
+}: ContentProps) {
   const { tTable } = useDashboardTranslations("playerMarketValue");
 
   const { getTitle } = useCrudPageTitle();
+  const { submit, isSubmitting } = usePlayerMarketValueSubmit(playerLookup);
 
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["player"]["dashboardRoute"],
+  );
+
+  const formId = ENTITY_CONFIG["playerMarketValue"]["formId"];
+
+  const form = usePlayerMarketValueForm({
+    playerMarketValues: readyPlayerMarketValuesForEdit,
+    onSubmit: (payload) =>
+      submit({
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
+  return (
+    <FormPageLayout
+      title={getTitle(
+        "upsert",
+        "playerMarketValue",
+        `${readyPlayer.shortName}`,
+      )}
+      columns={1}
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
+      tableTitle={tTable("title")}
+      table={<PlayerMarketValueHistoryTable playerLookup={playerLookup} />}
+      form={
+        <PlayerMarketValueForm
+          form={form}
+          formId={formId}
+          isInitialLoading={isInitialLoading}
+          isDirty={isDirty}
+          disableGuard={disableGuard}
+        />
+      }
+      backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`}
+    />
+  );
+}
+
+export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
   const {
     player,
     isLoading: isPlayerLoading,
@@ -37,12 +98,6 @@ export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
     error: isPlayerMarketValuesForEditError,
     refetch: refetchPlayerMarketValuesForEdit,
   } = usePlayerMarketValuesForEdit(playerLookup.id);
-
-  const { submit, isSubmitting } = usePlayerMarketValueSubmit(playerLookup);
-
-  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
-    `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
-  );
 
   return (
     <PageStateWrapper
@@ -61,32 +116,11 @@ export default function UpsertPlayerMarketValuePage({ playerLookup }: Props) {
           onRetry={refetchPlayerMarketValuesForEdit}
         >
           {(readyPlayerMarketValuesForEdit) => (
-            <TableFormLayout
-              title={getTitle(
-                "upsert",
-                "playerMarketValue",
-                `${readyPlayer.shortName}`,
-              )}
-              columns={1}
-              tableTitle={tTable("title")}
-              table={
-                <PlayerMarketValueHistoryTable playerLookup={playerLookup} />
-              }
-              form={
-                <PlayerMarketValueForm
-                  playerMarketValues={readyPlayerMarketValuesForEdit}
-                  loading={isSubmitting}
-                  isInitialLoading={isPlayerMarketValuesForEditLoading}
-                  disableGuard={disableGuard}
-                  onSubmit={(payload) =>
-                    submit({
-                      payload,
-                      onSuccess: navigateBack,
-                    })
-                  }
-                />
-              }
-              backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`}
+            <UpsertPlayerMarketValueContent
+              playerLookup={playerLookup}
+              readyPlayer={readyPlayer}
+              readyPlayerMarketValuesForEdit={readyPlayerMarketValuesForEdit}
+              isInitialLoading={isPlayerMarketValuesForEditLoading}
             />
           )}
         </PageStateWrapper>

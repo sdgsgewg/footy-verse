@@ -3,9 +3,12 @@
 import CompetitionForm from "@/components/forms/competitions/CompetitionForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { ENTITY_CONFIG } from "@/config/entities";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useCompetitionSubmit } from "@/hooks/dashboard/competitions";
+import {
+  useCompetitionForm,
+  useCompetitionSubmit,
+} from "@/hooks/dashboard/competitions";
 
 export default function CreateCompetitionPage() {
   const { getTitle } = useCrudPageTitle();
@@ -16,21 +19,31 @@ export default function CreateCompetitionPage() {
     ENTITY_CONFIG["competition"]["dashboardRoute"],
   );
 
+  const formId = ENTITY_CONFIG["competition"]["formId"];
+
+  const form = useCompetitionForm({
+    onSubmit: (payload) =>
+      submit({
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
   return (
     <FormPageLayout
       title={getTitle("create", "competition")}
-      formSize="large"
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
       form={
         <CompetitionForm
-          mode="create"
-          loading={isSubmitting}
+          form={form}
+          formId={formId}
+          isDirty={isDirty}
           disableGuard={disableGuard}
-          onSubmit={(payload) =>
-            submit({
-              payload,
-              onSuccess: navigateBack,
-            })
-          }
         />
       }
     />

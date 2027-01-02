@@ -2,7 +2,10 @@
 
 import { useLocale } from "next-intl";
 import { formatLocaleDate } from "@/lib/utils/date";
-import { usePlayerClubTeamCareerActions } from "@/hooks/dashboard/player-club-team-careers";
+import {
+  usePlayerClubTeamCareerActions,
+  usePlayerClubTeamCareers,
+} from "@/hooks/dashboard/player-club-team-careers";
 import { PlayerClubTeamCareerListItem } from "@/types/player-club-team-career";
 import { DataColumn } from "@/types/table";
 import { DataTable } from "../../shared/tables/DataTable";
@@ -13,20 +16,20 @@ import { DeleteConfirmation } from "@/components/feedback/dialogs";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
-  playerClubTeamCareers: PlayerClubTeamCareerListItem[];
-  loading?: boolean;
   showActions?: boolean;
 }
 
 const PlayerClubTeamCareerHistoryTable = ({
   playerLookup,
-  playerClubTeamCareers,
-  loading,
   showActions = false,
 }: Props) => {
   const { tTableColumns } = useDashboardTranslations("playerClubTeamCareer");
 
   const locale = useLocale();
+
+  const { playerClubTeamCareers, loading } = usePlayerClubTeamCareers({
+    playerId: playerLookup.id,
+  });
 
   const { handleEdit, handleDelete, getDeleteDescription } =
     usePlayerClubTeamCareerActions(playerLookup);

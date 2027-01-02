@@ -2,8 +2,6 @@ import z from "zod";
 
 export type FormMode = "create" | "edit" | "upsert";
 
-export type FormSize = "small" | "medium" | "large";
-
 export type FormErrors<T extends string = string> = Partial<Record<T, string>>;
 
 export type EntityFormOptions<
@@ -25,3 +23,17 @@ export type FormState<T> = T & {
   imageFile: File | null;
   previewUrl: string | null;
 };
+
+export interface FormFieldApi<TValue, TSetValue = TValue> {
+  name: string;
+  state: {
+    value: TValue;
+    meta: {
+      isTouched: boolean;
+      isValid: boolean;
+      errors: Array<{ message?: string } | undefined>;
+    };
+  };
+  handleChange: (value: TSetValue) => void;
+  handleBlur: () => void;
+}

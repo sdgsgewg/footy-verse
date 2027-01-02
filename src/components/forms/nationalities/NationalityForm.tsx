@@ -1,15 +1,12 @@
 "use client";
 
-import { NationalityEditResponse } from "@/types/nationality";
-import { FormMode } from "@/types/form";
+import { NationalityForm as NationalityFormApi } from "@/hooks/dashboard/nationalities";
 
-import { useNationalityForm } from "@/hooks/dashboard/nationalities";
 import { useConfederationOptions } from "@/hooks/confederations/useConfederationOptions";
 
 import { ImageField, SelectField, TextField } from "../fields";
 
-import { FormHeader, FormWrapper, SideBySideFormContentWrapper } from "../base";
-import { useCrudFormState } from "@/hooks/crud";
+import { BaseForm, SideBySideFormContentWrapper } from "../base";
 import { useSubregionOptions } from "@/hooks/dashboard/regions";
 import {
   useCommonTranslations,
@@ -17,38 +14,26 @@ import {
 } from "@/hooks/translations";
 
 interface Props {
-  mode: FormMode;
-  nationality?: NationalityEditResponse;
-
-  loading?: boolean;
+  form: NationalityFormApi;
+  formId: string;
+  isDirty?: boolean;
   disableGuard?: boolean;
-
-  onSubmit: (payload: FormData) => void;
 }
 
 const NationalityForm = ({
-  mode,
-  nationality,
-  loading = false,
+  form,
+  formId,
+  isDirty = false,
   disableGuard = false,
-  onSubmit,
 }: Props) => {
   const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
   const { tLabels, tPlaceholders } = useDashboardTranslations("nationality");
-
-  const form = useNationalityForm(nationality, onSubmit);
-
-  const { isDirty, canSubmit } = useCrudFormState({ form });
 
   const { confederationOptions, loading: isConfederationLoading } =
     useConfederationOptions();
 
   const { subregionOptions, loading: isSubregionOptionsLoading } =
     useSubregionOptions();
-
-  const handleSubmit = () => {
-    form.handleSubmit();
-  };
 
   const LeftSideContent = () => {
     return (
@@ -125,26 +110,17 @@ const NationalityForm = ({
   };
 
   return (
-    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
-      {/* <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          form.handleSubmit();
-        }}
-      > */}
-      <FormHeader
-        loading={loading}
-        mode={mode}
-        canSubmit={canSubmit}
-        onSubmit={handleSubmit}
-      />
-
+    <BaseForm
+      id={formId}
+      isDirty={isDirty}
+      disableGuard={disableGuard}
+      onSubmit={form.handleSubmit}
+    >
       <SideBySideFormContentWrapper
         left={LeftSideContent()}
         right={RightSideContent()}
       />
-      {/* </form> */}
-    </FormWrapper>
+    </BaseForm>
   );
 };
 

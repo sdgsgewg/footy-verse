@@ -16,5 +16,12 @@ export function getPlayerInputFromFormData(formData: FormData) {
     weight: parseNumberField(formData, "weight"),
     positions: parseJsonField(formData, "positions", []),
     nationalities: parseJsonField(formData, "nationalities", []),
+    market_values: parseJsonField(formData, "market_values", []),
+    club_team_careers: parseJsonField(formData, "club_team_careers", []),
+    national_team_careers: parseJsonField(
+      formData,
+      "national_team_careers",
+      [],
+    ),
   };
 }

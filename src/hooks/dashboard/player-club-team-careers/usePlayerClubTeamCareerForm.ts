@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "@tanstack/react-form";
+import { useAppForm } from "@/lib/forms/form-hook";
 import { useMemo } from "react";
 
 import { TransferType } from "@/enums/TransferType";
@@ -12,7 +12,7 @@ import {
 
 const createEmptyPlayerClubTeamCareerForm =
   (): UpsertPlayerClubTeamCareerInput => ({
-    id: "",
+    id: null,
 
     club_team_id: null,
     player_career_id: "",
@@ -98,7 +98,7 @@ export function usePlayerClubTeamCareerForm({
     [playerClubTeamCareer],
   );
 
-  const form = useForm({
+  const form = useAppForm({
     defaultValues,
 
     validators: {

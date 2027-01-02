@@ -1,83 +1,79 @@
 "use client";
 
-import {
-  PlayerClubTeamCareerEditResponse,
-  UpsertPlayerClubTeamCareerInput,
-} from "@/types/player-club-team-career";
-import FormHeader from "../base/FormHeader";
-import FormWrapper from "../base/FormWrapper";
-import { usePlayerClubTeamCareerForm } from "@/hooks/dashboard/player-club-team-careers";
+import { PlayerClubTeamCareerForm as PlayerClubTeamCareerFormApi } from "@/hooks/dashboard/player-club-team-careers";
+
+import { BaseForm, FormContentWrapper } from "../base";
 import PlayerContractSection from "./PlayerContractSection";
-import FormContentWrapper from "../base/FormContentWrapper";
 import PlayerCareerSection from "./PlayerCareerSection";
 import PlayerTransferSection from "./PlayerTransferSection";
-import { useCrudFormState } from "@/hooks/crud";
-import { FormMode } from "@/types/form";
 import PlayerShirtNumberSection from "../shared/PlayerShirtNumberSection";
 
 interface Props {
-  mode: FormMode;
-  playerClubTeamCareer?: PlayerClubTeamCareerEditResponse;
-
-  loading?: boolean;
+  form: PlayerClubTeamCareerFormApi;
+  formId: string;
+  isDirty?: boolean;
   disableGuard?: boolean;
-
-  onSubmit: (payload: UpsertPlayerClubTeamCareerInput) => void;
 }
 
 const PlayerClubTeamCareerForm = ({
-  mode,
-  playerClubTeamCareer,
-  loading = false,
+  form,
+  formId,
+  isDirty = false,
   disableGuard = false,
-  onSubmit,
 }: Props) => {
-  const form = usePlayerClubTeamCareerForm({ playerClubTeamCareer, onSubmit });
-
-  const { isDirty, canSubmit } = useCrudFormState({ form });
-
-  const handleSubmit = () => {
-    form.handleSubmit();
-  };
-
   return (
-    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
-      {/* <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          form.handleSubmit();
-        }}
-      > */}
-      <FormHeader
-        loading={loading}
-        mode={mode}
-        canSubmit={canSubmit}
-        onSubmit={handleSubmit}
-      />
-
-      <FormContentWrapper className="space-y-8">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
+    <BaseForm
+      id={formId}
+      isDirty={isDirty}
+      disableGuard={disableGuard}
+      onSubmit={form.handleSubmit}
+    >
+      <FormContentWrapper className="space-y-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           <div className="xl:grid-cols-6">
-            <PlayerCareerSection form={form} />
+            <PlayerCareerSection
+              form={form}
+              fields={{
+                club_team_id: "club_team_id",
+                career: "career",
+                transfer: "transfer",
+                shirt_numbers: "shirt_numbers",
+              }}
+            />
           </div>
 
           <div className="xl:grid-cols-6">
-            <PlayerTransferSection form={form} />
+            <PlayerTransferSection
+              form={form}
+              fields={{
+                career: "career",
+                transfer: "transfer",
+              }}
+            />
           </div>
         </div>
 
-        <div className="flex flex-col gap-8">
-          <PlayerContractSection form={form} />
+        <div className="flex flex-col gap-6">
+          <PlayerContractSection
+            form={form}
+            fields={{
+              career: "career",
+              contracts: "contracts",
+            }}
+          />
 
           <PlayerShirtNumberSection
             form={form}
+            fields={{
+              career: "career",
+              shirt_numbers: "shirt_numbers",
+            }}
             entityType="clubTeam"
             minItems={0}
           />
         </div>
       </FormContentWrapper>
-      {/* </form> */}
-    </FormWrapper>
+    </BaseForm>
   );
 };
 

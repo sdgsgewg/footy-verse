@@ -1,7 +1,3 @@
-import {
-  createPlayerClubTeamCareerSchema,
-  updatePlayerClubTeamCareerSchema,
-} from "../validations/player-club-team-careers.schema";
 import { apiClient } from "./client";
 import {
   PlayerClubTeamCareerDetailResponse,
@@ -77,11 +73,9 @@ export const createPlayerClubTeamCareer = async (
   playerId: string,
   payload: unknown,
 ) => {
-  const parsed = createPlayerClubTeamCareerSchema.parse(payload); // validation
-
   await apiClient.post(
     `${baseRoute}/${playerId}/${clubTeamCareerRoute}`,
-    parsed,
+    payload,
   );
 };
 
@@ -96,11 +90,9 @@ export const updatePlayerClubTeamCareer = async (
   playerClubTeamCareerId: string,
   payload: unknown,
 ) => {
-  const parsed = updatePlayerClubTeamCareerSchema.parse(payload); // validation
-
   await apiClient.put(
     `${baseRoute}/${playerId}/${clubTeamCareerRoute}/${playerClubTeamCareerId}`,
-    parsed,
+    payload,
   );
 };
 

@@ -5,6 +5,7 @@ import { useCompetitionScopeForm } from "@/hooks/dashboard/competition-scopes";
 import { useCrudFormState } from "@/hooks/crud";
 import CrudListPageForm from "@/components/templates/crud/CrudListPageForm";
 import { useCommonTranslations } from "@/hooks/translations";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 interface Props {
   form: ReturnType<typeof useCompetitionScopeForm>["form"];
@@ -29,6 +30,7 @@ const CompetitionScopeForm = ({
 
   return (
     <CrudListPageForm
+      id={ENTITY_CONFIG["competitionScope"]["formId"]}
       isDirty={isDirty}
       isEditing={isEditing}
       isSubmitting={loading}

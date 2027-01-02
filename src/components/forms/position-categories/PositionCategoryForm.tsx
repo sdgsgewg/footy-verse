@@ -5,6 +5,7 @@ import { usePositionCategoryForm } from "@/hooks/dashboard/position-categories";
 import { useCrudFormState } from "@/hooks/crud";
 import CrudListPageForm from "@/components/templates/crud/CrudListPageForm";
 import { useCommonTranslations } from "@/hooks/translations";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 interface Props {
   form: ReturnType<typeof usePositionCategoryForm>["form"];
@@ -29,6 +30,7 @@ const PositionCategoryForm = ({
 
   return (
     <CrudListPageForm
+      id={ENTITY_CONFIG["positionCategory"]["formId"]}
       isDirty={isDirty}
       isEditing={isEditing}
       isSubmitting={loading}

@@ -54,3 +54,5 @@ export function usePositionForm({
 
   return form;
 }
+
+export type PositionForm = ReturnType<typeof usePositionForm>;

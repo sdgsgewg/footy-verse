@@ -25,6 +25,8 @@ export type CrudForm = {
 // Form
 
 export interface CrudListPageFormProps {
+  id: string;
+
   children: React.ReactNode;
 
   isDirty: boolean;

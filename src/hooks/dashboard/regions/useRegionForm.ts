@@ -11,6 +11,11 @@ import { ENTITY_CONFIG } from "@/config/entities";
 import { useForm } from "@tanstack/react-form";
 import { buildFormData } from "@/lib/forms/buildFormData";
 
+interface UseRegionFormOptions {
+  region?: RegionEditResponse;
+  onSubmit: (payload: FormData) => void;
+}
+
 const createEmptyRegionForm = (): RegionFormValues => ({
   image: null,
   imageUrl: null,
@@ -36,10 +41,7 @@ function mapRegion(region: RegionEditResponse): RegionFormValues {
   };
 }
 
-export function useRegionForm(
-  region: RegionEditResponse | undefined,
-  onSubmit: (payload: FormData) => void,
-) {
+export function useRegionForm({ region, onSubmit }: UseRegionFormOptions) {
   const initialValue = useMemo(
     () => (region ? mapRegion(region) : createEmptyRegionForm()),
     [region],
@@ -71,3 +73,5 @@ export function useRegionForm(
 
   return form;
 }
+
+export type RegionForm = ReturnType<typeof useRegionForm>;

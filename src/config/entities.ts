@@ -17,6 +17,7 @@ interface EntityConfig {
   label: string;
   publicRoute?: string;
   dashboardRoute?: string;
+  formId?: string;
   icon?: LucideIcon;
   storageBucket?: string;
   activityType: string;
@@ -28,6 +29,7 @@ export const ENTITY_CONFIG = {
     label: "Club",
     publicRoute: ROUTES.CLUBS,
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.CLUBS.BASE,
+    formId: "club-form",
     icon: Shield,
     storageBucket: STORAGE_BUCKETS.CLUBS,
     activityType: "CLUB",
@@ -36,6 +38,7 @@ export const ENTITY_CONFIG = {
   clubTeam: {
     table: "club_teams",
     label: "Club Team",
+    formId: "club-team-form",
     activityType: "CLUB_TEAM",
   },
 
@@ -44,6 +47,7 @@ export const ENTITY_CONFIG = {
     label: "Nationality",
     publicRoute: ROUTES.NATIONALITIES,
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.NATIONALITIES.BASE,
+    formId: "nationality-form",
     icon: Flag,
     storageBucket: STORAGE_BUCKETS.NATIONALITIES,
     activityType: "NATIONALITY",
@@ -52,6 +56,7 @@ export const ENTITY_CONFIG = {
   nationalTeam: {
     table: "national_teams",
     label: "National Team",
+    formId: "national-team-form",
     activityType: "NATIONAL_TEAM",
   },
 
@@ -59,6 +64,7 @@ export const ENTITY_CONFIG = {
     table: "positions",
     label: "Position",
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.POSITIONS.BASE,
+    formId: "position-form",
     icon: Goal,
     activityType: "POSITION",
   },
@@ -67,6 +73,7 @@ export const ENTITY_CONFIG = {
     table: "position_categories",
     label: "Position Category",
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.POSITIONS.CATEGORIES.BASE,
+    formId: "position-category-form",
     activityType: "POSITION_CATEGORY",
   },
 
@@ -75,6 +82,7 @@ export const ENTITY_CONFIG = {
     label: "Player",
     publicRoute: ROUTES.PLAYERS,
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.PLAYERS.BASE,
+    formId: "player-form",
     icon: Users,
     storageBucket: STORAGE_BUCKETS.PLAYERS,
     activityType: "PLAYER",
@@ -83,6 +91,7 @@ export const ENTITY_CONFIG = {
   playerMarketValue: {
     table: "player_market_values",
     label: "Player Market Value",
+    formId: "player-market-value-form",
     activityType: "PLAYER_MARKET_VALUE",
   },
 
@@ -107,12 +116,14 @@ export const ENTITY_CONFIG = {
   playerClubTeamCareer: {
     table: "player_club_team_careers",
     label: "Player club team career",
+    formId: "player-club-team-career-form",
     activityType: "PLAYER_CLUB_TEAM_CAREER",
   },
 
   playerNationalTeamCareer: {
     table: "player_national_team_careers",
     label: "Player national team career",
+    formId: "player-national-team-career-form",
     activityType: "PLAYER_NATIONAL_TEAM_CAREER",
   },
 
@@ -138,6 +149,7 @@ export const ENTITY_CONFIG = {
     table: "regions",
     label: "Region",
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.REGIONS.BASE,
+    formId: "region-form",
     icon: Map,
     storageBucket: STORAGE_BUCKETS.REGIONS,
     activityType: "REGION",
@@ -147,6 +159,7 @@ export const ENTITY_CONFIG = {
     table: "confederations",
     label: "Confederation",
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.CONFEDERATIONS.BASE,
+    formId: "confederation-form",
     icon: Network,
     storageBucket: STORAGE_BUCKETS.CONFEDERATIONS,
     activityType: "CONFEDERATION",
@@ -156,6 +169,7 @@ export const ENTITY_CONFIG = {
     table: "competition_categories",
     label: "Competition Category",
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.COMPETITIONS.CATEGORIES,
+    formId: "competition-category-form",
     activityType: "COMPETITION_CATEGORY",
   },
 
@@ -163,6 +177,7 @@ export const ENTITY_CONFIG = {
     table: "competition_scopes",
     label: "Competition Scope",
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.COMPETITIONS.SCOPES,
+    formId: "competition-scope-form",
     activityType: "COMPETITION_SCOPE",
   },
 
@@ -171,6 +186,7 @@ export const ENTITY_CONFIG = {
     label: "Competition",
     publicRoute: ROUTES.COMPETITIONS,
     dashboardRoute: ROUTES.DASHBOARD.CONTENT.COMPETITIONS.BASE,
+    formId: "competition-form",
     icon: Trophy,
     storageBucket: STORAGE_BUCKETS.COMPETITIONS,
     activityType: "COMPETITION",
@@ -179,6 +195,7 @@ export const ENTITY_CONFIG = {
   competitionSeason: {
     table: "competition_seasons",
     label: "Competition Season",
+    formId: "competition-season-form",
     activityType: "COMPETITION_SEASON",
   },
 

@@ -20,7 +20,7 @@ import {
 } from "@dnd-kit/sortable";
 
 import { ListOrdered } from "lucide-react";
-import { AnyFieldApi } from "@tanstack/react-form";
+// import { AnyFieldApi } from "@tanstack/react-form";
 
 // Fields
 import SortableOrderedItem from "./SortableOrderedItem";
@@ -28,6 +28,7 @@ import SortableOrderedItem from "./SortableOrderedItem";
 import { cn } from "@/lib/utils";
 import { OrderedEntity, OrderedItem, OrderedFieldProps } from "@/types/ordered";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const OrderedField = <T extends OrderedEntity>({
   field,
@@ -37,6 +38,7 @@ const OrderedField = <T extends OrderedEntity>({
   getLabel,
   getImageUrl,
   instruction,
+  isLoading = false,
   disabled = false,
   required = true,
   className,
@@ -61,7 +63,7 @@ const OrderedField = <T extends OrderedEntity>({
       ? String(field.state.meta.errors[0])
       : undefined;
 
-  const errorId = error ? `${field.name.replace(/\./g, "-")}-error` : undefined;
+  // const errorId = error ? `${field.name.replace(/\./g, "-")}-error` : undefined;
 
   const itemMap = React.useMemo(
     () => new Map(items.map((item) => [getId(item), item])),
@@ -114,8 +116,23 @@ const OrderedField = <T extends OrderedEntity>({
           "rounded-xl border bg-card p-3",
           error && "border-destructive",
         )}
+        aria-busy={isLoading}
       >
-        {orderedItems.length === 0 ? (
+        {isLoading ? (
+          <ol className="space-y-2" aria-label={`Loading ${label}`}>
+            {Array.from({ length: 3 }).map((_, index) => (
+              <li
+                key={index}
+                className="flex items-center gap-3 rounded-lg border p-3"
+              >
+                <Skeleton className="size-5 shrink-0" />
+                <Skeleton className="size-8 shrink-0 rounded-md" />
+                <Skeleton className="h-4 flex-1" />
+                <Skeleton className="size-5 shrink-0" />
+              </li>
+            ))}
+          </ol>
+        ) : orderedItems.length === 0 ? (
           <div className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-4">
             <ListOrdered className="size-5" />
 

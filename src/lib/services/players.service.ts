@@ -13,8 +13,7 @@ import {
 } from "@/lib/repositories/players.repo";
 import {
   playersQuerySchema,
-  createPlayerSchema,
-  updatePlayerSchema,
+  upsertPlayerSchema,
   groupedPlayersQuerySchema,
 } from "@/lib/validations/players/players.schema";
 import { idSchema, slugSchema } from "../validations/primitives.schema";
@@ -78,8 +77,7 @@ export async function getPlayerLookupService(slug: string) {
 }
 
 export async function createPlayerService(input: unknown, formData: FormData) {
-  const parsed = createPlayerSchema.parse(input);
-
+  const parsed = upsertPlayerSchema.parse(input);
   const candidates = await findPlayerDuplicateCandidatesRepo({
     fullName: parsed.full_name,
     shortName: parsed.short_name,
@@ -116,7 +114,7 @@ export async function updatePlayerService(
   formData: FormData,
 ) {
   const parsedId = idSchema.parse(id);
-  const parsed = updatePlayerSchema.parse(input);
+  const parsed = upsertPlayerSchema.parse(input);
 
   const currentPlayer = await getPlayerEditRepo(parsedId);
 

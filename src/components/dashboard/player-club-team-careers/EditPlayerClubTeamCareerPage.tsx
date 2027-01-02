@@ -3,30 +3,93 @@
 import PlayerClubTeamCareerForm from "@/components/forms/player-club-team-careers/PlayerClubTeamCareerForm";
 import {
   usePlayerClubTeamCareerEdit,
-  usePlayerClubTeamCareers,
+  usePlayerClubTeamCareerForm,
   usePlayerClubTeamCareerSubmit,
 } from "@/hooks/dashboard/player-club-team-careers";
-import { PlayerLookupResponse } from "@/types/player";
+import { PlayerDetailResponse, PlayerLookupResponse } from "@/types/player";
 import { usePlayerDetail } from "@/hooks/dashboard/players";
-import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
-import { PlayerClubTeamCareerLookupResponse } from "@/types/player-club-team-career";
+import {
+  PlayerClubTeamCareerEditResponse,
+  PlayerClubTeamCareerLookupResponse,
+} from "@/types/player-club-team-career";
 import PlayerClubTeamCareerHistoryTable from "@/components/players/table/PlayerClubTeamCareerHistoryTable";
+import { useCrudFormState } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { ENTITY_CONFIG } from "@/config/entities";
 import { useNavigateBackAfterSubmit } from "@/hooks/crud";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
+import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
   playerClubTeamCareerLookup: PlayerClubTeamCareerLookupResponse;
 }
 
+interface ContentProps {
+  playerLookup: PlayerLookupResponse;
+  playerClubTeamCareerLookup: PlayerClubTeamCareerLookupResponse;
+  readyPlayer: PlayerDetailResponse;
+  readyCareer: PlayerClubTeamCareerEditResponse;
+}
+
+function EditPlayerClubTeamCareerContent({
+  playerLookup,
+  playerClubTeamCareerLookup,
+  readyPlayer,
+  readyCareer,
+}: ContentProps) {
+  const { getTitle } = useCrudPageTitle();
+
+  const { submit, isSubmitting } = usePlayerClubTeamCareerSubmit(
+    playerLookup,
+    playerClubTeamCareerLookup,
+  );
+
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
+  );
+
+  const formId = ENTITY_CONFIG["playerClubTeamCareer"]["formId"];
+
+  const form = usePlayerClubTeamCareerForm({
+    playerClubTeamCareer: readyCareer,
+    onSubmit: (payload) =>
+      submit({
+        playerClubTeamCareerId: readyCareer.id,
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
+  return (
+    <FormPageLayout
+      title={getTitle("edit", "playerClubTeamCareer", readyPlayer.shortName)}
+      columns={1}
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
+      tableTitle="Career History"
+      table={<PlayerClubTeamCareerHistoryTable playerLookup={playerLookup} />}
+      form={
+        <PlayerClubTeamCareerForm
+          form={form}
+          formId={formId}
+          isDirty={isDirty}
+          disableGuard={disableGuard}
+        />
+      }
+      backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${readyPlayer.slug}`}
+    />
+  );
+}
+
 export default function EditPlayerClubTeamCareerPage({
   playerLookup,
   playerClubTeamCareerLookup,
 }: Props) {
-  const { getTitle } = useCrudPageTitle();
-
   const {
     player,
     isLoading: isPlayerLoading,
@@ -43,19 +106,6 @@ export default function EditPlayerClubTeamCareerPage({
     playerId: playerLookup.id,
     playerClubTeamCareerId: playerClubTeamCareerLookup.id,
   });
-
-  const { playerClubTeamCareers } = usePlayerClubTeamCareers({
-    playerId: playerLookup.id,
-  });
-
-  const { submit, isSubmitting } = usePlayerClubTeamCareerSubmit(
-    playerLookup,
-    playerClubTeamCareerLookup,
-  );
-
-  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
-    `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
-  );
 
   return (
     <PageStateWrapper
@@ -74,36 +124,11 @@ export default function EditPlayerClubTeamCareerPage({
           onRetry={refetchCareer}
         >
           {(readyCareer) => (
-            <TableFormLayout
-              title={getTitle(
-                "edit",
-                "playerClubTeamCareer",
-                readyPlayer.shortName,
-              )}
-              columns={1}
-              tableTitle="Career History"
-              table={
-                <PlayerClubTeamCareerHistoryTable
-                  playerLookup={playerLookup}
-                  playerClubTeamCareers={playerClubTeamCareers}
-                />
-              }
-              form={
-                <PlayerClubTeamCareerForm
-                  mode="edit"
-                  playerClubTeamCareer={readyCareer}
-                  loading={isSubmitting}
-                  disableGuard={disableGuard}
-                  onSubmit={(payload) =>
-                    submit({
-                      playerClubTeamCareerId: readyCareer.id,
-                      payload,
-                      onSuccess: navigateBack,
-                    })
-                  }
-                />
-              }
-              backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${readyPlayer.slug}`}
+            <EditPlayerClubTeamCareerContent
+              playerLookup={playerLookup}
+              playerClubTeamCareerLookup={playerClubTeamCareerLookup}
+              readyPlayer={readyPlayer}
+              readyCareer={readyCareer}
             />
           )}
         </PageStateWrapper>

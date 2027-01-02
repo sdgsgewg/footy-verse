@@ -1,7 +1,6 @@
 import { CompetitionSeasonHistoryTable } from "@/components/competitions/table";
 import SectionHeader from "@/components/players/sections/SectionHeader";
 import { ENTITY_CONFIG } from "@/config/entities";
-import { useCompetitionSeasons } from "@/hooks/dashboard/competition-seasons";
 import { useDashboardTranslations } from "@/hooks/translations";
 import { isDashboardPath } from "@/lib/utils/navigation";
 import { usePathname, useRouter } from "@/navigation";
@@ -17,9 +16,6 @@ const CompetitionSeasonHistory = ({ competition }: Props) => {
   const isDashboard = isDashboardPath(pathname);
 
   const { tTable } = useDashboardTranslations("competitionSeason");
-
-  const { competitionSeasons, loading: isCompetitionSeasonsLoading } =
-    useCompetitionSeasons({ competitionId: competition.id });
 
   const handleAddSeason = () => {
     router.push(
@@ -37,8 +33,6 @@ const CompetitionSeasonHistory = ({ competition }: Props) => {
 
       <CompetitionSeasonHistoryTable
         competitionLookup={competition}
-        competitionSeasons={competitionSeasons}
-        loading={isCompetitionSeasonsLoading}
         showActions={isDashboard}
       />
     </div>

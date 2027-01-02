@@ -1,43 +1,30 @@
 "use client";
 
-import FormHeader from "../base/FormHeader";
-import FormWrapper from "../base/FormWrapper";
+import { ConfederationForm as ConfederationFormApi } from "@/hooks/dashboard/confederations";
+
 import { DateField, ImageField, SelectField, TextField } from "../fields";
 import { useRegionOptions } from "@/hooks/dashboard/regions";
-import { ConfederationEditResponse } from "@/types/confederation";
-import { useConfederationForm } from "@/hooks/dashboard/confederations";
-import { SideBySideFormContentWrapper } from "../base";
-import { useCrudFormState } from "@/hooks/crud";
-import { FormMode } from "@/types/form";
+import { BaseForm, SideBySideFormContentWrapper } from "../base";
 import {
   useCommonTranslations,
   useDashboardTranslations,
 } from "@/hooks/translations";
 
 interface Props {
-  mode: FormMode;
-  confederation?: ConfederationEditResponse;
-
-  loading?: boolean;
+  form: ConfederationFormApi;
+  formId: string;
+  isDirty?: boolean;
   disableGuard?: boolean;
-
-  onSubmit: (payload: FormData) => void;
 }
 
 const ConfederationForm = ({
-  mode,
-  confederation,
-  loading = false,
+  form,
+  formId,
+  isDirty = false,
   disableGuard = false,
-  onSubmit,
 }: Props) => {
   const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
-
   const { tLabels, tPlaceholders } = useDashboardTranslations("confederation");
-
-  const form = useConfederationForm(confederation, onSubmit);
-
-  const { isDirty, canSubmit } = useCrudFormState({ form });
 
   const { regionOptions, loading: isRegionLoading } = useRegionOptions();
 
@@ -136,14 +123,17 @@ const ConfederationForm = ({
   };
 
   return (
-    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
-      <FormHeader loading={loading} mode={mode} canSubmit={canSubmit} />
-
+    <BaseForm
+      id={formId}
+      isDirty={isDirty}
+      disableGuard={disableGuard}
+      onSubmit={form.handleSubmit}
+    >
       <SideBySideFormContentWrapper
         left={LeftSideContent()}
         right={RightSideContent()}
       />
-    </FormWrapper>
+    </BaseForm>
   );
 };
 

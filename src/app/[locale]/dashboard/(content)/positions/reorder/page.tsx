@@ -2,33 +2,97 @@
 
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useRouter } from "@/navigation";
 import ReorderPositionsForm from "@/components/forms/positions/ReorderPositionsForm";
-import { useReorderPositionsSubmit } from "@/hooks/dashboard/positions";
+import {
+  usePositions,
+  useReorderPositionsForm,
+  useReorderPositionsSubmit,
+} from "@/hooks/dashboard/positions";
 import { ENTITY_CONFIG } from "@/config/entities";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useSelector } from "@tanstack/react-form";
+import { useEffect, useRef } from "react";
 
 export default function ReorderPositionsPage() {
-  const router = useRouter();
-
   const { getTitle } = useCrudPageTitle();
 
   const { submit, isSubmitting } = useReorderPositionsSubmit();
 
+  const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
+    ENTITY_CONFIG["position"]["dashboardRoute"],
+  );
+
+  const formId = "reorder-positions-form";
+
+  const { form, isOrderChanged, initializePositionIds } =
+    useReorderPositionsForm({
+      onSubmit: (payload) =>
+        submit({
+          payload,
+          onSuccess: navigateBack,
+        }),
+    });
+
+  const positionCategoryId = useSelector(
+    form.store,
+    (state) => state.values.position_category_id,
+  );
+
+  const { positions, loading: isPositionsLoading } = usePositions({
+    categoryId: positionCategoryId,
+  });
+
+  const initializedCategoryRef = useRef<string | null>(null);
+
+  /*
+   * Initialize the ordering when positions are loaded.
+   *
+   * This happens when the category changes or
+   * when positions are fetched for the first time.
+   */
+  useEffect(() => {
+    if (!positionCategoryId || isPositionsLoading) {
+      return;
+    }
+
+    if (initializedCategoryRef.current === positionCategoryId) {
+      return;
+    }
+
+    const positionIds = [...positions]
+      .sort((a, b) => a.display_order - b.display_order)
+      .map((position) => position.id);
+
+    initializePositionIds(positionIds);
+
+    initializedCategoryRef.current = positionCategoryId;
+  }, [
+    positionCategoryId,
+    positions,
+    isPositionsLoading,
+    initializePositionIds,
+  ]);
+
+  const { isDirty, canSubmit: formCanSubmit } = useCrudFormState({ form });
+
+  const fieldDisabled =
+    !positionCategoryId || isPositionsLoading || isSubmitting;
+
   return (
     <FormPageLayout
       title={getTitle("reorder", "position")}
-      formSize="large"
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !formCanSubmit || !isOrderChanged}
       form={
         <ReorderPositionsForm
+          form={form}
+          formId={formId}
           loading={isSubmitting}
-          onSubmit={(payload) =>
-            submit({
-              payload,
-              onSuccess: () => {
-                router.push(ENTITY_CONFIG["position"]["dashboardRoute"]);
-              },
-            })
-          }
+          isDirty={isDirty}
+          disableGuard={disableGuard}
+          fieldDisabled={fieldDisabled}
         />
       }
     />

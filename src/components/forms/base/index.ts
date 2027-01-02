@@ -1,3 +1,5 @@
+export { default as BaseForm } from "./BaseForm";
+export { default as FormTabs, type FormTabItem } from "./FormTabs";
 export { default as FormWrapper } from "./FormWrapper";
 export { default as UnsavedChangesGuard } from "./UnsavedChangesGuard";
 export { default as FormHeader } from "./FormHeader";

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Loader2 } from "lucide-react";
-import type { AnyFieldApi } from "@tanstack/react-form";
+import type { FormFieldApi } from "@/types/form";
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
@@ -16,8 +16,8 @@ import { Option } from "@/types/option";
 import { cn } from "@/lib/utils";
 import { useCommonTranslations } from "@/hooks/translations";
 
-interface SelectFieldProps {
-  field: AnyFieldApi;
+interface SelectFieldProps<TValue extends string | null | undefined = string> {
+  field: FormFieldApi<TValue>;
 
   label?: string;
   options: Option[];
@@ -32,7 +32,9 @@ interface SelectFieldProps {
   className?: string;
 }
 
-export default function SelectField({
+export default function SelectField<
+  TValue extends string | null | undefined = string,
+>({
   field,
   label,
   options,
@@ -42,7 +44,7 @@ export default function SelectField({
   loading = false,
   disabled = false,
   className,
-}: SelectFieldProps) {
+}: SelectFieldProps<TValue>) {
   const { tCommonStates } = useCommonTranslations();
 
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
@@ -61,7 +63,7 @@ export default function SelectField({
         value={field.state.value || undefined}
         disabled={disabled || loading}
         onValueChange={(value) => {
-          field.handleChange(value);
+          field.handleChange(value as TValue);
         }}
         onOpenChange={(open) => {
           if (!open) {

@@ -3,37 +3,42 @@
 import { useEffect, useState } from "react";
 
 interface UseImageFieldOptions {
+  file?: File | null;
   initialPreviewUrl?: string | null;
 }
 
 export function useImageField({
+  file = null,
   initialPreviewUrl = null,
 }: UseImageFieldOptions = {}) {
-  const [previewUrl, setPreviewUrl] = useState<string | null>(
-    initialPreviewUrl,
-  );
+  const [dataUrl, setDataUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    return () => {
-      if (previewUrl?.startsWith("blob:")) {
-        URL.revokeObjectURL(previewUrl);
+    if (!(file instanceof File)) {
+      return;
+    }
+
+    let cancelled = false;
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      if (!cancelled && typeof reader.result === "string") {
+        setDataUrl(reader.result);
       }
     };
-  }, [previewUrl]);
 
-  const updatePreview = (file: File) => {
-    const url = URL.createObjectURL(file);
+    reader.readAsDataURL(file);
 
-    setPreviewUrl(url);
-  };
+    return () => {
+      cancelled = true;
+      reader.abort();
+    };
+  }, [file]);
 
-  const clearPreview = () => {
-    setPreviewUrl(null);
-  };
+  const previewUrl =
+    file instanceof File ? (dataUrl ?? initialPreviewUrl) : initialPreviewUrl;
 
   return {
     previewUrl,
-    updatePreview,
-    clearPreview,
   };
 }

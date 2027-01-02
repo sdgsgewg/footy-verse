@@ -70,3 +70,5 @@ export function useClubForm({ club, onSubmit }: UseClubFormOptions) {
 
   return form;
 }
+
+export type ClubForm = ReturnType<typeof useClubForm>;

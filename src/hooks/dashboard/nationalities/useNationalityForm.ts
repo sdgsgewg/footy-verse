@@ -11,6 +11,11 @@ import { useForm } from "@tanstack/react-form";
 import { buildFormData } from "@/lib/forms/buildFormData";
 import { ENTITY_CONFIG } from "@/config/entities";
 
+interface UseNationalityFormOptions {
+  nationality?: NationalityEditResponse;
+  onSubmit: (payload: FormData) => void;
+}
+
 const createEmptyNationalityForm = (): NationalityFormValues => ({
   image: null,
   imageUrl: null,
@@ -40,10 +45,10 @@ function mapNationality(
   };
 }
 
-export function useNationalityForm(
-  nationality: NationalityEditResponse | undefined,
-  onSubmit: (payload: FormData) => void,
-) {
+export function useNationalityForm({
+  nationality,
+  onSubmit,
+}: UseNationalityFormOptions) {
   const initialValue = useMemo(
     () =>
       nationality ? mapNationality(nationality) : createEmptyNationalityForm(),
@@ -77,3 +82,5 @@ export function useNationalityForm(
 
   return form;
 }
+
+export type NationalityForm = ReturnType<typeof useNationalityForm>;

@@ -11,6 +11,11 @@ import { ENTITY_CONFIG } from "@/config/entities";
 import { useForm } from "@tanstack/react-form";
 import { buildFormData } from "@/lib/forms/buildFormData";
 
+interface UseConfederationFormOptions {
+  confederation?: ConfederationEditResponse;
+  onSubmit: (payload: FormData) => void;
+}
+
 const createEmptyConfederationForm = (): ConfederationFormValues => ({
   image: null,
   imageUrl: null,
@@ -45,10 +50,10 @@ function mapConfederation(
   };
 }
 
-export function useConfederationForm(
-  confederation: ConfederationEditResponse | undefined,
-  onSubmit: (payload: FormData) => void,
-) {
+export function useConfederationForm({
+  confederation,
+  onSubmit,
+}: UseConfederationFormOptions) {
   const defaultValues = useMemo(
     () =>
       confederation
@@ -85,3 +90,5 @@ export function useConfederationForm(
   });
   return form;
 }
+
+export type ConfederationForm = ReturnType<typeof useConfederationForm>;

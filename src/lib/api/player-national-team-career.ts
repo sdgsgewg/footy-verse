@@ -4,10 +4,6 @@ import {
   PlayerNationalTeamCareerListItem,
 } from "@/types/player-national-team-career";
 import { apiClient } from "./client";
-import {
-  createPlayerNationalTeamCareerSchema,
-  updatePlayerNationalTeamCareerSchema,
-} from "../validations/player-national-team-careers/player-national-team-careers.schema";
 
 /**
  *
@@ -74,9 +70,7 @@ export const createPlayerNationalTeamCareer = async (
   playerId: string,
   payload: unknown,
 ) => {
-  const parsed = createPlayerNationalTeamCareerSchema.parse(payload); // validation
-
-  await apiClient.post(`/players/${playerId}/national-team-careers`, parsed);
+  await apiClient.post(`/players/${playerId}/national-team-careers`, payload);
 };
 
 /**
@@ -90,11 +84,9 @@ export const updatePlayerNationalTeamCareer = async (
   playerNationalTeamCareerId: string,
   payload: unknown,
 ) => {
-  const parsed = updatePlayerNationalTeamCareerSchema.parse(payload); // validation
-
   await apiClient.put(
     `/players/${playerId}/national-team-careers/${playerNationalTeamCareerId}`,
-    parsed,
+    payload,
   );
 };
 

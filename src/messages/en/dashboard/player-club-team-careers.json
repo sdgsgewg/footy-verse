@@ -1,5 +1,8 @@
 {
   "form": {
+    "title": "Club Team History",
+    "noData": "No club team history added.",
+
     "career": {
       "title": "Career",
       "noData": "No career found",

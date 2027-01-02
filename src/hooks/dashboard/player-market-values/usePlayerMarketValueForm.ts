@@ -75,6 +75,6 @@ export function usePlayerMarketValueForm({
   return form;
 }
 
-export type UpsertPlayerMarketValueForm = ReturnType<
+export type PlayerMarketValueForm = ReturnType<
   typeof usePlayerMarketValueForm
 >;

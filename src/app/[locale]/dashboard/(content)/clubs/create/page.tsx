@@ -3,9 +3,9 @@
 import ClubForm from "@/components/forms/clubs/ClubForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { ENTITY_CONFIG } from "@/config/entities";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useClubSubmit } from "@/hooks/dashboard/clubs";
+import { useClubForm, useClubSubmit } from "@/hooks/dashboard/clubs";
 
 export default function CreateClubPage() {
   const { getTitle } = useCrudPageTitle();
@@ -16,21 +16,31 @@ export default function CreateClubPage() {
     ENTITY_CONFIG["club"]["dashboardRoute"],
   );
 
+  const formId = ENTITY_CONFIG["club"]["formId"];
+
+  const form = useClubForm({
+    onSubmit: (payload) =>
+      submit({
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
   return (
     <FormPageLayout
       title={getTitle("create", "club")}
-      formSize="large"
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
       form={
         <ClubForm
-          mode="create"
-          loading={isSubmitting}
+          form={form}
+          formId={formId}
+          isDirty={isDirty}
           disableGuard={disableGuard}
-          onSubmit={(payload) =>
-            submit({
-              payload,
-              onSuccess: navigateBack,
-            })
-          }
         />
       }
     />

@@ -4,8 +4,6 @@ import SectionHeader from "./SectionHeader";
 import { usePathname, useRouter } from "@/navigation";
 import { isDashboardPath } from "@/lib/utils/navigation";
 import { ROUTES } from "@/constants/routes";
-import { usePlayerClubTeamCareers } from "@/hooks/dashboard/player-club-team-careers";
-import { usePlayerNationalTeamCareers } from "@/hooks/dashboard/player-national-teams";
 import {
   PlayerClubTeamCareerHistoryTable,
   PlayerNationalTeamCareerHistoryTable,
@@ -31,16 +29,6 @@ const PlayerCareerHistory = ({ playerLookup }: Props) => {
   const { tTable: tNationalTeamCareerTable } = useDashboardTranslations(
     "playerNationalTeamCareer",
   );
-
-  const { playerClubTeamCareers, loading: isPlayerClubTeamCareersLoading } =
-    usePlayerClubTeamCareers({ playerId: playerLookup.id });
-
-  const {
-    playerNationalTeamCareers,
-    loading: isPlayerNationalTeamCareersLoading,
-  } = usePlayerNationalTeamCareers({
-    playerId: playerLookup.id,
-  });
 
   const handleAddClubCareer = () => {
     router.push(
@@ -72,8 +60,6 @@ const PlayerCareerHistory = ({ playerLookup }: Props) => {
 
           <PlayerClubTeamCareerHistoryTable
             playerLookup={playerLookup}
-            playerClubTeamCareers={playerClubTeamCareers}
-            loading={isPlayerClubTeamCareersLoading}
             showActions={isDashboard}
           />
         </section>
@@ -91,8 +77,6 @@ const PlayerCareerHistory = ({ playerLookup }: Props) => {
 
           <PlayerNationalTeamCareerHistoryTable
             playerLookup={playerLookup}
-            playerNationalTeamCareers={playerNationalTeamCareers}
-            loading={isPlayerNationalTeamCareersLoading}
             showActions={isDashboard}
           />
         </section>

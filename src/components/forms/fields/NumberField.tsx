@@ -2,11 +2,11 @@
 
 import { NumericFormat } from "react-number-format";
 import { Input } from "@/components/ui/input";
-import { AnyFieldApi } from "@tanstack/react-form";
+import type { FormFieldApi } from "@/types/form";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 
-interface NumberFieldProps {
-  field: AnyFieldApi;
+interface NumberFieldProps<TValue extends number | null | undefined = number | null> {
+  field: FormFieldApi<TValue>;
 
   label: string;
   placeholder?: string;
@@ -23,7 +23,9 @@ interface NumberFieldProps {
   hideLabel?: boolean;
 }
 
-export default function NumberField({
+export default function NumberField<
+  TValue extends number | null | undefined = number | null,
+>({
   field,
   label,
   placeholder,
@@ -35,7 +37,7 @@ export default function NumberField({
   allowNegative = false,
   className,
   hideLabel = false,
-}: NumberFieldProps) {
+}: NumberFieldProps<TValue>) {
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
   return (
@@ -53,7 +55,7 @@ export default function NumberField({
         name={field.name}
         customInput={Input}
         aria-invalid={isInvalid}
-        value={field.state.value}
+        value={field.state.value ?? ""}
         placeholder={placeholder}
         readOnly={readOnly}
         disabled={disabled}
@@ -63,7 +65,7 @@ export default function NumberField({
         allowLeadingZeros={false}
         className={className}
         onValueChange={({ floatValue }) => {
-          field.handleChange(floatValue ?? null);
+          field.handleChange((floatValue ?? null) as TValue);
         }}
       />
 

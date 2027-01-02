@@ -1,14 +1,18 @@
 "use client";
 
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
-import { NationalityLookupResponse } from "@/types/nationality";
+import {
+  NationalityEditResponse,
+  NationalityLookupResponse,
+} from "@/types/nationality";
 import {
   useNationalityEdit,
+  useNationalityForm,
   useNationalitySubmit,
 } from "@/hooks/dashboard/nationalities";
 import NationalityForm from "@/components/forms/nationalities/NationalityForm";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { ENTITY_CONFIG } from "@/config/entities";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
 
@@ -16,17 +20,58 @@ interface Props {
   nationalityLookup: NationalityLookupResponse;
 }
 
-const EditNationalityPage = ({ nationalityLookup }: Props) => {
+interface ContentProps {
+  nationalityLookup: NationalityLookupResponse;
+  readyNationality: NationalityEditResponse;
+}
+
+function EditNationalityContent({
+  nationalityLookup,
+  readyNationality,
+}: ContentProps) {
   const { getTitle } = useCrudPageTitle();
-
-  const { nationality, isLoading, error, refetch } = useNationalityEdit(
-    nationalityLookup.id,
-  );
-
   const { submit, isSubmitting } = useNationalitySubmit();
 
   const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
     ENTITY_CONFIG["nationality"]["dashboardRoute"],
+  );
+
+  const formId = ENTITY_CONFIG["nationality"]["formId"];
+
+  const form = useNationalityForm({
+    nationality: readyNationality,
+    onSubmit: (payload) =>
+      submit({
+        id: nationalityLookup.id,
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
+  return (
+    <FormPageLayout
+      title={getTitle("edit", "nationality", readyNationality.name)}
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
+      form={
+        <NationalityForm
+          form={form}
+          formId={formId}
+          isDirty={isDirty}
+          disableGuard={disableGuard}
+        />
+      }
+    />
+  );
+}
+
+const EditNationalityPage = ({ nationalityLookup }: Props) => {
+  const { nationality, isLoading, error, refetch } = useNationalityEdit(
+    nationalityLookup.id,
   );
 
   return (
@@ -38,24 +83,9 @@ const EditNationalityPage = ({ nationalityLookup }: Props) => {
       onRetry={refetch}
     >
       {(readyNationality) => (
-        <FormPageLayout
-          title={getTitle("edit", "nationality")}
-          formSize="large"
-          form={
-            <NationalityForm
-              mode="edit"
-              nationality={readyNationality}
-              loading={isSubmitting}
-              disableGuard={disableGuard}
-              onSubmit={(payload) =>
-                submit({
-                  id: readyNationality.id,
-                  payload,
-                  onSuccess: navigateBack,
-                })
-              }
-            />
-          }
+        <EditNationalityContent
+          nationalityLookup={nationalityLookup}
+          readyNationality={readyNationality}
         />
       )}
     </PageStateWrapper>

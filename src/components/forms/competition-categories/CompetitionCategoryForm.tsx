@@ -5,16 +5,13 @@ import { useCompetitionCategoryForm } from "@/hooks/dashboard/competition-catego
 import { useCrudFormState } from "@/hooks/crud";
 import CrudListPageForm from "@/components/templates/crud/CrudListPageForm";
 import { useCommonTranslations } from "@/hooks/translations";
+import { ENTITY_CONFIG } from "@/config/entities";
 
 interface Props {
   form: ReturnType<typeof useCompetitionCategoryForm>["form"];
-
   loading?: boolean;
-
   isEditing: boolean;
-
   buttonText: string;
-
   resetForm: () => void;
 }
 
@@ -33,6 +30,7 @@ const CompetitionCategoryForm = ({
 
   return (
     <CrudListPageForm
+      id={ENTITY_CONFIG["competitionCategory"]["formId"]}
       isDirty={isDirty}
       isEditing={isEditing}
       isSubmitting={loading}

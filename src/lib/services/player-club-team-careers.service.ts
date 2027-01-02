@@ -8,10 +8,7 @@ import {
   getPlayerClubTeamCareersRepo,
   updatePlayerClubTeamCareerRepo,
 } from "../repositories/player-club-team-careers.repo";
-import {
-  createPlayerClubTeamCareerSchema,
-  updatePlayerClubTeamCareerSchema,
-} from "../validations/player-club-team-careers.schema";
+import { upsertPlayerClubTeamCareerSchema } from "../validations/player-club-team-careers.schema";
 import { idSchema } from "../validations/primitives.schema";
 
 export async function getPlayerClubTeamCareersService(playerId: string) {
@@ -49,7 +46,7 @@ export async function createPlayerClubTeamCareerService(
   input: UpsertPlayerClubTeamCareerInput,
 ) {
   const parsedPlayerId = idSchema.parse(playerId);
-  const parsed = createPlayerClubTeamCareerSchema.parse(input);
+  const parsed = upsertPlayerClubTeamCareerSchema.parse(input);
 
   return createPlayerClubTeamCareerRepo(parsedPlayerId, parsed);
 }
@@ -61,7 +58,7 @@ export async function updatePlayerClubTeamCareerService(
 ) {
   const parsedId = idSchema.parse(playerClubTeamCareerId);
   const parsedPlayerId = idSchema.parse(playerId);
-  const parsed = updatePlayerClubTeamCareerSchema.parse(input);
+  const parsed = upsertPlayerClubTeamCareerSchema.parse(input);
 
   return updatePlayerClubTeamCareerRepo(parsedId, parsedPlayerId, parsed);
 }

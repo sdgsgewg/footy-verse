@@ -3,9 +3,12 @@
 import PositionForm from "@/components/forms/positions/PositionForm";
 import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 import { ENTITY_CONFIG } from "@/config/entities";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
-import { usePositionSubmit } from "@/hooks/dashboard/positions";
+import {
+  usePositionForm,
+  usePositionSubmit,
+} from "@/hooks/dashboard/positions";
 
 export default function CreatePositionPage() {
   const { getTitle } = useCrudPageTitle();
@@ -16,21 +19,31 @@ export default function CreatePositionPage() {
     ENTITY_CONFIG["position"]["dashboardRoute"],
   );
 
+  const formId = ENTITY_CONFIG["position"]["formId"];
+
+  const form = usePositionForm({
+    onSubmit: (payload) =>
+      submit({
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
+
   return (
     <FormPageLayout
       title={getTitle("create", "position")}
-      formSize="small"
+      showSubmitButton
+      formId={formId}
+      loading={isSubmitting}
+      submitDisabled={isSubmitting || !canSubmit}
       form={
         <PositionForm
-          mode="create"
-          loading={isSubmitting}
+          form={form}
+          formId={formId}
+          isDirty={isDirty}
           disableGuard={disableGuard}
-          onSubmit={(payload) =>
-            submit({
-              payload,
-              onSuccess: navigateBack,
-            })
-          }
         />
       }
     />

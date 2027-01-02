@@ -53,32 +53,95 @@ export interface GroupedPlayerListItem {
 // Model For Edit
 
 interface PlayerPositionEditResponse {
+  id: string;
   positionId: string;
   displayOrder: number;
 }
 
 export interface PlayerNationalityEditResponse {
+  id: string;
   nationId: string;
   displayOrder: number;
 }
 
+export interface PlayerMarketValueEditResponse {
+  id: string;
+  date: string;
+  marketValue: number;
+}
+
+interface PlayerClubTeamCareerEditResponse {
+  id: string;
+  playerCareerId: string;
+  clubTeamId: string | null;
+
+  career: {
+    id: string;
+    joinedAt: string | null;
+    leftAt: string | null;
+  };
+
+  transfer: {
+    id: string;
+    fromClubTeamId: string | null;
+    toClubTeamId: string | null;
+    transferType: string;
+    transferFee: number | null;
+    transferDate: string;
+  };
+
+  contracts: {
+    id: string;
+    contractStart: string;
+    contractEnd: string;
+    grossSalary: number | null;
+    netSalary: number | null;
+  }[];
+
+  shirtNumbers: {
+    id: string;
+    shirtNumber: number;
+    startDate: string;
+    endDate: string | null;
+  }[];
+}
+
+interface PlayerNationalTeamCareerEditResponse {
+  id: string;
+  playerCareerId: string;
+  nationalTeamId: string;
+
+  career: {
+    id: string;
+    joinedAt: string | null;
+    leftAt: string | null;
+  };
+
+  shirtNumbers: {
+    id: string;
+    shirtNumber: number;
+    startDate: string;
+    endDate: string | null;
+  }[];
+}
+
 export interface PlayerEditResponse {
   id: string;
-  slug: string;
+  image: string | null;
   fullName: string;
   shortName: string;
-  image: string | null;
-
+  slug: string;
   dob: string;
   pob: string;
-
   height: number;
   weight: number;
-
   preferredFoot: string;
 
   positions: PlayerPositionEditResponse[];
   nationalities: PlayerNationalityEditResponse[];
+  marketValues: PlayerMarketValueEditResponse[];
+  clubTeamCareers: PlayerClubTeamCareerEditResponse[];
+  nationalTeamCareers: PlayerNationalTeamCareerEditResponse[];
 }
 
 // Model View Detail

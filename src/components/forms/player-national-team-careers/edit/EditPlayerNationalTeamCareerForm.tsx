@@ -1,55 +1,46 @@
 "use client";
 
-import {
-  PlayerNationalTeamCareerUpdateInput,
-  PlayerNationalTeamCareerEditResponse,
-} from "@/types/player-national-team-career";
-import FormHeader from "../../base/FormHeader";
-import FormWrapper from "../../base/FormWrapper";
-import { useEditPlayerNationalTeamCareerForm } from "@/hooks/dashboard/player-national-teams";
+import { EditPlayerNationalTeamCareerForm as EditPlayerNationalTeamCareerFormApi } from "@/hooks/dashboard/player-national-team-careers";
+
 import FormContentWrapper from "../../base/FormContentWrapper";
 import PlayerCareerSection from "./PlayerCareerSection";
-import { useCrudFormState } from "@/hooks/crud";
 import PlayerShirtNumberSection from "../../shared/PlayerShirtNumberSection";
+import { BaseForm } from "../../base";
 
 interface Props {
-  playerNationalTeamCareer: PlayerNationalTeamCareerEditResponse;
-  loading?: boolean;
-  onSubmit: (payload: PlayerNationalTeamCareerUpdateInput) => void;
+  form: EditPlayerNationalTeamCareerFormApi;
+  formId: string;
+  isDirty?: boolean;
+  disableGuard?: boolean;
 }
 
 const EditPlayerNationalTeamCareerForm = ({
-  playerNationalTeamCareer,
-  loading = false,
-  onSubmit,
+  form,
+  formId,
+  isDirty = false,
+  disableGuard = false,
 }: Props) => {
-  const form = useEditPlayerNationalTeamCareerForm({
-    playerNationalTeamCareer,
-    onSubmit,
-  });
-
-  const { isDirty, canSubmit } = useCrudFormState({ form });
-
   return (
-    <FormWrapper isDirty={isDirty}>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          form.handleSubmit();
-        }}
-      >
-        <FormHeader loading={loading} mode="edit" canSubmit={canSubmit} />
+    <BaseForm
+      id={formId}
+      isDirty={isDirty}
+      disableGuard={disableGuard}
+      onSubmit={form.handleSubmit}
+    >
+      <FormContentWrapper className="space-y-6">
+        <PlayerCareerSection form={form} />
 
-        <FormContentWrapper className="space-y-6">
-          <PlayerCareerSection form={form} />
-          <PlayerShirtNumberSection
-            form={form}
-            entityType="nationalTeam"
-            minItems={1}
-          />
-        </FormContentWrapper>
-      </form>
-    </FormWrapper>
+        <PlayerShirtNumberSection
+          form={form}
+          fields={{
+            career: "career",
+            shirt_numbers: "shirt_numbers",
+          }}
+          entityType="nationalTeam"
+          minItems={1}
+        />
+      </FormContentWrapper>
+    </BaseForm>
   );
 };
 

@@ -12,6 +12,7 @@ import {
   NationalityResponse,
   DbPlayerProfileRpcRow,
   PlayerProfileResponse,
+  DbPlayerEditRpcResponse,
 } from "@/types/player";
 
 import { getImageUrl } from "../images/image-url";
@@ -143,14 +144,17 @@ export function mapGroupedPlayers(
 }
 
 export function mapPlayerEditResponse(
-  player: DbPlayerDetailRow,
+  player: DbPlayerEditRpcResponse,
 ): PlayerEditResponse {
   const {
     full_name,
     short_name,
     preferred_foot,
-    player_positions,
-    player_nationalities,
+    positions,
+    nationalities,
+    market_values,
+    club_team_careers,
+    national_team_careers,
   } = player;
 
   return {
@@ -161,14 +165,77 @@ export function mapPlayerEditResponse(
 
     preferredFoot: preferred_foot,
 
-    positions: player_positions.map((pp) => ({
-      positionId: pp.position.id,
+    positions: positions.map((pp) => ({
+      id: pp.id,
+      positionId: pp.position_id,
       displayOrder: pp.display_order,
     })),
 
-    nationalities: player_nationalities.map((pn) => ({
-      nationId: pn.nationality.id,
+    nationalities: nationalities.map((pn) => ({
+      id: pn.id,
+      nationId: pn.nation_id,
       displayOrder: pn.display_order,
+    })),
+
+    marketValues: market_values.map((mv) => ({
+      id: mv.id,
+      date: mv.date,
+      marketValue: mv.market_value,
+    })),
+
+    clubTeamCareers: club_team_careers.map((ctc) => ({
+      id: ctc.id,
+      playerCareerId: ctc.player_career_id,
+      clubTeamId: ctc.club_team_id,
+
+      career: {
+        id: ctc.career.id,
+        joinedAt: ctc.career.joined_at,
+        leftAt: ctc.career.left_at,
+      },
+
+      transfer: {
+        id: ctc.transfer.id,
+        fromClubTeamId: ctc.transfer.from_club_team_id,
+        toClubTeamId: ctc.transfer.to_club_team_id,
+        transferType: ctc.transfer.transfer_type,
+        transferFee: ctc.transfer.transfer_fee,
+        transferDate: ctc.transfer.transfer_date,
+      },
+
+      contracts: ctc.contracts.map((cn) => ({
+        id: cn.id,
+        contractStart: cn.contract_start,
+        contractEnd: cn.contract_end,
+        grossSalary: cn.gross_salary,
+        netSalary: cn.net_salary,
+      })),
+
+      shirtNumbers: ctc.shirt_numbers.map((sn) => ({
+        id: sn.id,
+        shirtNumber: sn.shirt_number,
+        startDate: sn.start_date,
+        endDate: sn.end_date,
+      })),
+    })),
+
+    nationalTeamCareers: national_team_careers.map((ntc) => ({
+      id: ntc.id,
+      playerCareerId: ntc.player_career_id,
+      nationalTeamId: ntc.national_team_id,
+
+      career: {
+        id: ntc.career.id,
+        joinedAt: ntc.career.joined_at,
+        leftAt: ntc.career.left_at,
+      },
+
+      shirtNumbers: ntc.shirt_numbers.map((sn) => ({
+        id: sn.id,
+        shirtNumber: sn.shirt_number,
+        startDate: sn.start_date,
+        endDate: sn.end_date,
+      })),
     })),
   };
 }

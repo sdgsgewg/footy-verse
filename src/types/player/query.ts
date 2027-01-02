@@ -1,14 +1,21 @@
 import { Player } from "./database";
-import { DbPlayerPositionRow } from "../player-position";
-import { DbPlayerNationalityRow } from "../player-nationality";
+import { DbPlayerPositionRow, PlayerPosition } from "../player-position";
+import {
+  DbPlayerNationalityRow,
+  PlayerNationality,
+} from "../player-nationality";
 import { PlayerClubTeamCareer } from "../player-club-team-career";
 import { DbClubTeamRow } from "../club-team";
-import { PlayerContractSummary } from "../player-contract";
+import { PlayerContract, PlayerContractSummary } from "../player-contract";
 import { PlayerCareer } from "../player-career";
-import { DbPlayerShirtNumberRow } from "../player-shirt-number";
+import {
+  DbPlayerShirtNumberRow,
+  PlayerShirtNumber,
+} from "../player-shirt-number";
 import { PlayerNationalTeamCareer } from "../player-national-team-career";
 import { DbNationalTeamRow } from "../national-team";
 import { PlayerTransfer } from "../player-transfer";
+import { PlayerMarketValue } from "../player-market-value";
 
 // Supabase query result
 
@@ -97,6 +104,70 @@ export type DbPlayerCareerRow = Pick<
   player_shirt_numbers: DbPlayerShirtNumberRow[];
   player_club_team_career: DbPlayerClubTeamCareerRow | null;
   player_national_team_career: DbPlayerNationalTeamCareerRow | null;
+};
+
+export type DbPlayerEditRpcResponse = Pick<
+  Player,
+  | "id"
+  | "image"
+  | "full_name"
+  | "short_name"
+  | "slug"
+  | "dob"
+  | "pob"
+  | "height"
+  | "weight"
+  | "preferred_foot"
+> & {
+  positions: Pick<PlayerPosition, "id" | "position_id" | "display_order">[];
+
+  nationalities: Pick<
+    PlayerNationality,
+    "id" | "nation_id" | "display_order"
+  >[];
+
+  market_values: Pick<PlayerMarketValue, "id" | "date" | "market_value">[];
+
+  club_team_careers: {
+    id: PlayerClubTeamCareer["id"];
+    player_career_id: PlayerClubTeamCareer["player_career_id"];
+    club_team_id: PlayerClubTeamCareer["club_team_id"];
+
+    career: Pick<PlayerCareer, "id" | "joined_at" | "left_at">;
+
+    transfer: Pick<
+      PlayerTransfer,
+      | "id"
+      | "from_club_team_id"
+      | "to_club_team_id"
+      | "transfer_type"
+      | "transfer_fee"
+      | "transfer_date"
+    >;
+
+    contracts: Pick<
+      PlayerContract,
+      "id" | "contract_start" | "contract_end" | "gross_salary" | "net_salary"
+    >[];
+
+    shirt_numbers: Pick<
+      PlayerShirtNumber,
+      "id" | "shirt_number" | "start_date" | "end_date"
+    >[];
+  }[];
+
+  national_team_careers: {
+    id: PlayerNationalTeamCareer["id"];
+    player_career_id: PlayerNationalTeamCareer["player_career_id"];
+    national_team_id: PlayerNationalTeamCareer["national_team_id"];
+
+    career: Pick<PlayerCareer, "id" | "joined_at" | "left_at">;
+
+    shirt_numbers: Pick<
+      PlayerShirtNumber,
+      "id" | "shirt_number" | "start_date" | "end_date"
+    >[];
+  }[];
 };
 
 export type DbPlayerDetailRow = Player & {

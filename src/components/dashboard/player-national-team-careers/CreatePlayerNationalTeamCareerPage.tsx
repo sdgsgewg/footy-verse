@@ -3,16 +3,16 @@
 import { usePlayerDetail } from "@/hooks/dashboard/players";
 import { PlayerLookupResponse } from "@/types/player";
 import {
-  usePlayerNationalTeamCareers,
+  useCreatePlayerNationalTeamCareerForm,
   usePlayerNationalTeamCareerSubmit,
-} from "@/hooks/dashboard/player-national-teams";
+} from "@/hooks/dashboard/player-national-team-careers";
 import CreatePlayerNationalTeamCareerForm from "@/components/forms/player-national-team-careers/CreatePlayerNationalTeamCareerForm";
-import TableFormLayout from "@/components/layout/dashboard/TableFormLayout";
 import { useCrudPageTitle } from "@/hooks/crud/useCrudPageTitle";
 import { PlayerNationalTeamCareerHistoryTable } from "@/components/players/table";
 import { ENTITY_CONFIG } from "@/config/entities";
 import PageStateWrapper from "@/components/shared/PageStateWrapper";
-import { useNavigateBackAfterSubmit } from "@/hooks/crud";
+import { useCrudFormState, useNavigateBackAfterSubmit } from "@/hooks/crud";
+import FormPageLayout from "@/components/layout/dashboard/FormPageLayout";
 
 interface Props {
   playerLookup: PlayerLookupResponse;
@@ -27,16 +27,24 @@ export default function CreatePlayerNationalTeamCareerPage({
     playerLookup.id,
   );
 
-  const { playerNationalTeamCareers } = usePlayerNationalTeamCareers({
-    playerId: player?.id,
-  });
-
   const { submit, isSubmitting } =
     usePlayerNationalTeamCareerSubmit(playerLookup);
 
   const { disableGuard, navigateBack } = useNavigateBackAfterSubmit(
     `${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`,
   );
+
+  const formId = ENTITY_CONFIG["playerNationalTeamCareer"]["formId"];
+
+  const form = useCreatePlayerNationalTeamCareerForm({
+    onSubmit: (payload) =>
+      submit({
+        payload,
+        onSuccess: navigateBack,
+      }),
+  });
+
+  const { isDirty, canSubmit } = useCrudFormState({ form });
 
   return (
     <PageStateWrapper
@@ -47,7 +55,7 @@ export default function CreatePlayerNationalTeamCareerPage({
       onRetry={refetch}
     >
       {(readyPlayer) => (
-        <TableFormLayout
+        <FormPageLayout
           title={getTitle(
             "create",
             "playerNationalTeamCareer",
@@ -56,24 +64,21 @@ export default function CreatePlayerNationalTeamCareerPage({
           columns={1}
           tableTitle="National Team History"
           table={
-            <PlayerNationalTeamCareerHistoryTable
-              playerLookup={playerLookup}
-              playerNationalTeamCareers={playerNationalTeamCareers}
-            />
+            <PlayerNationalTeamCareerHistoryTable playerLookup={playerLookup} />
           }
           form={
             <CreatePlayerNationalTeamCareerForm
-              loading={isSubmitting}
+              form={form}
+              formId={formId}
+              isDirty={isDirty}
               disableGuard={disableGuard}
-              onSubmit={(payload) =>
-                submit({
-                  payload,
-                  onSuccess: navigateBack,
-                })
-              }
             />
           }
           backHref={`${ENTITY_CONFIG["player"]["dashboardRoute"]}/${playerLookup.slug}`}
+          showSubmitButton
+          formId={formId}
+          loading={isSubmitting}
+          submitDisabled={isSubmitting || !canSubmit}
         />
       )}
     </PageStateWrapper>

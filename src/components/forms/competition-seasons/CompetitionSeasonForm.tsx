@@ -1,57 +1,39 @@
 "use client";
 
-import { FormMode } from "@/types/form";
-import { DateField, TextField } from "../fields";
-import { useCrudFormState } from "@/hooks/crud";
-import {
-  CompetitionSeasonEditResponse,
-  UpsertCompetitionSeasonInput,
-} from "@/types/competition-season";
-import { useCompetitionSeasonForm } from "@/hooks/dashboard/competition-seasons";
-import { FormContentWrapper, FormHeader, FormWrapper } from "../base";
+import { CompetitionSeasonForm as CompetitionSeasonFormApi } from "@/hooks/dashboard/competition-seasons";
+
+import { BaseForm, FormContentWrapper } from "../base";
 import { parseDateString } from "@/lib/utils/date";
 import {
   useCommonTranslations,
   useDashboardTranslations,
 } from "@/hooks/translations";
+import { DateField, TextField } from "../fields";
 
 interface Props {
-  mode: FormMode;
-  competitionSeason?: CompetitionSeasonEditResponse;
-
-  loading?: boolean;
-
-  onSubmit: (payload: UpsertCompetitionSeasonInput) => void;
+  form: CompetitionSeasonFormApi;
+  formId: string;
+  isDirty?: boolean;
+  disableGuard?: boolean;
 }
 
 const CompetitionSeasonForm = ({
-  mode,
-  competitionSeason,
-  loading = false,
-  onSubmit,
+  form,
+  formId,
+  isDirty = false,
+  disableGuard = false,
 }: Props) => {
   const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
-
   const { tLabels, tPlaceholders } =
     useDashboardTranslations("competitionSeason");
 
-  const form = useCompetitionSeasonForm({ competitionSeason, onSubmit });
-
-  const { isDirty, canSubmit } = useCrudFormState({ form });
-
-  const handleSubmit = () => {
-    form.handleSubmit();
-  };
-
   return (
-    <FormWrapper isDirty={isDirty}>
-      <FormHeader
-        loading={loading}
-        mode={mode}
-        canSubmit={canSubmit}
-        onSubmit={handleSubmit}
-      />
-
+    <BaseForm
+      id={formId}
+      isDirty={isDirty}
+      disableGuard={disableGuard}
+      onSubmit={form.handleSubmit}
+    >
       <FormContentWrapper className="space-y-5">
         {/* Name */}
         <form.Field name="name">
@@ -113,7 +95,7 @@ const CompetitionSeasonForm = ({
           )}
         </form.Field>
       </FormContentWrapper>
-    </FormWrapper>
+    </BaseForm>
   );
 };
 

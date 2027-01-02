@@ -121,7 +121,7 @@ export default function DynamicTableSection({
           </Table>
         </div>
       ) : itemCount === 0 ? (
-        <EmptyFormState tForm={tForm} canAdd={canAdd} handleAdd={onAdd} />
+        <EmptyFormState tForm={tForm} canAdd={canAddMore} handleAdd={onAdd} />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
           <Table>

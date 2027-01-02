@@ -1,36 +1,28 @@
 "use client";
 
+import { RegionForm as RegionFormApi } from "@/hooks/dashboard/regions";
 import { useTranslations } from "next-intl";
-import FormHeader from "../base/FormHeader";
-import FormWrapper from "../base/FormWrapper";
 import { ImageField, SelectField, TextField } from "../fields";
-import { RegionEditResponse } from "@/types/region";
-import { useRegionForm, useRegionOptions } from "@/hooks/dashboard/regions";
+import { useRegionOptions } from "@/hooks/dashboard/regions";
 import { getRegionTypeOptions } from "@/lib/regions/options";
-import { FormMode } from "@/types/form";
-import { SideBySideFormContentWrapper } from "../base";
-import { useCrudFormState } from "@/hooks/crud";
+import { BaseForm, SideBySideFormContentWrapper } from "../base";
 import {
   useCommonTranslations,
   useDashboardTranslations,
 } from "@/hooks/translations";
 
 interface Props {
-  mode: FormMode;
-  region?: RegionEditResponse;
-
-  loading?: boolean;
+  form: RegionFormApi;
+  formId: string;
+  isDirty?: boolean;
   disableGuard?: boolean;
-
-  onSubmit: (payload: FormData) => void;
 }
 
 const RegionForm = ({
-  mode,
-  region,
-  loading = false,
+  form,
+  formId,
+  isDirty = false,
   disableGuard = false,
-  onSubmit,
 }: Props) => {
   const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
   const { tLabels, tPlaceholders } = useDashboardTranslations("region");
@@ -38,10 +30,6 @@ const RegionForm = ({
   const tRegionType = useTranslations(
     "dashboard.regions.form.options.regionType",
   );
-
-  const form = useRegionForm(region, onSubmit);
-
-  const { isDirty, canSubmit } = useCrudFormState({ form });
 
   const { regionOptions, loading: isRegionLoading } = useRegionOptions();
 
@@ -110,14 +98,17 @@ const RegionForm = ({
   };
 
   return (
-    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
-      <FormHeader loading={loading} mode={mode} canSubmit={canSubmit} />
-
+    <BaseForm
+      id={formId}
+      isDirty={isDirty}
+      disableGuard={disableGuard}
+      onSubmit={form.handleSubmit}
+    >
       <SideBySideFormContentWrapper
         left={LeftSideContent()}
         right={RightSideContent()}
       />
-    </FormWrapper>
+    </BaseForm>
   );
 };
 

@@ -14,22 +14,20 @@ import {
   DbPlayerDetailRow,
   GroupedPlayerFilter,
   GroupedPlayerListItem,
-  PlayerCreateInput,
   PlayerDetailResponse,
   PlayerDuplicateCandidate,
   PlayerEditResponse,
   PlayerFilter,
   PlayerListResponse,
   PlayerLookupResponse,
-  PlayerNationalityCreateInput,
-  PlayerPositionCreateInput,
   PlayerSummaryResponse,
   DbPlayerSummaryRpcRow,
-  PlayerUpdateInput,
   DbPlayerListRpcRow,
   DbGroupedPlayerListRpcRow,
   PlayerProfileResponse,
   DbPlayerProfileRpcRow,
+  UpsertPlayerInput,
+  DbPlayerEditRpcResponse,
 } from "@/types/player";
 import { createPaginatedResponse } from "../pagination";
 import { createEntityActivityLog } from "./activity-logs.repo";
@@ -270,17 +268,14 @@ export async function getPlayerEditRepo(
 ): Promise<PlayerEditResponse | null> {
   const supabase = await getSupabase();
 
-  const { data, error } = await supabase
-    .from(getPlayerTable())
-    .select(getPlayerDetailBaseQuery())
-    .eq("id", id)
-    .maybeSingle()
-    .overrideTypes<DbPlayerDetailRow>();
+  const { data, error } = await supabase.rpc("get_player_edit", {
+    p_player_id: id,
+  });
 
   if (error) throw error;
   if (!data) return null;
 
-  return mapPlayerEditResponse(data);
+  return mapPlayerEditResponse(data as DbPlayerEditRpcResponse);
 }
 
 /**
@@ -374,47 +369,6 @@ export async function getPlayerLookupRepo(
   return data;
 }
 
-/**
- *
- * @param playerId
- * @param playerPositions
- */
-async function insertPlayerPositions(
-  playerId: string,
-  playerPositions: PlayerPositionCreateInput[],
-) {
-  const supabase = await getSupabase();
-
-  const playerPositionInserts = playerPositions.map((pp, index) => ({
-    player_id: playerId,
-    position_id: pp.position_id,
-    display_order: pp.display_order ?? index + 1,
-  }));
-
-  const { error: playerPositionError } = await supabase
-    .from(getPlayerPositionTable())
-    .insert(playerPositionInserts);
-  if (playerPositionError) throw playerPositionError;
-}
-
-async function insertPlayerNationalities(
-  playerId: string,
-  playerNationalities: PlayerNationalityCreateInput[],
-) {
-  const supabase = await getSupabase();
-
-  const playerNationalityInserts = playerNationalities.map((pn, index) => ({
-    player_id: playerId,
-    nation_id: pn.nation_id,
-    display_order: pn.display_order ?? index + 1,
-  }));
-
-  const { error: playerNationalityError } = await supabase
-    .from(getPlayerNationalityTable())
-    .insert(playerNationalityInserts);
-  if (playerNationalityError) throw playerNationalityError;
-}
-
 export async function findPlayerDuplicateCandidatesRepo({
   fullName,
   shortName,
@@ -464,14 +418,14 @@ export async function findPlayerDuplicateCandidatesRepo({
 /**
  *
  * @param player
- * @returns PlayerEditResponse
+ * @returns PlayerDetailResponse
  */
 export async function createPlayerRepo(
-  player: PlayerCreateInput,
-): Promise<PlayerEditResponse> {
+  player: UpsertPlayerInput,
+): Promise<PlayerDetailResponse> {
   const supabase = await getSupabase();
 
-  const { positions, nationalities, ...rest } = player;
+  // const { positions, nationalities, ...rest } = player;
 
   const baseSlug = slugify(player.short_name ?? "");
 
@@ -480,17 +434,26 @@ export async function createPlayerRepo(
   for (let attempt = 0; attempt < 100; attempt++) {
     const slug = createSlugCandidate(baseSlug, attempt);
 
-    const { data, error } = await supabase
-      .from(getPlayerTable())
-      .insert({
-        ...rest,
-        slug,
-      })
-      .select("id")
-      .single();
+    // const { data, error } = await supabase
+    //   .from(getPlayerTable())
+    //   .insert({
+    //     ...rest,
+    //     slug,
+    //   })
+    //   .select("id")
+    //   .single();
+
+    const { data: insertedPlayerId, error } = await supabase.rpc(
+      "upsert_player_trx",
+      {
+        p_player_id: null,
+        p_player_slug: slug,
+        p_player: player,
+      },
+    );
 
     if (!error) {
-      insertedPlayer = data;
+      insertedPlayer = insertedPlayerId;
       break;
     }
 
@@ -505,22 +468,18 @@ export async function createPlayerRepo(
     throw new Error("Failed to create player with a unique slug.");
   }
 
-  await insertPlayerPositions(insertedPlayer.id, positions);
-
-  await insertPlayerNationalities(insertedPlayer.id, nationalities);
-
-  const result = await getPlayerEditRepo(insertedPlayer.id);
+  const result = await getPlayerDetailRepo(insertedPlayer.id);
 
   if (!result) {
     throw new Error("Failed to retrieve created player");
   }
 
-  await createEntityActivityLog({
-    action: ActivityLogAction.CREATE,
-    entity: "player",
-    entityId: result.id,
-    name: result.shortName,
-  });
+  // await createEntityActivityLog({
+  //   action: ActivityLogAction.CREATE,
+  //   entity: "player",
+  //   entityId: result.id,
+  //   name: result.shortName,
+  // });
 
   return result;
 }
@@ -533,7 +492,7 @@ export async function createPlayerRepo(
  */
 export async function updatePlayerRepo(
   id: string,
-  player: PlayerUpdateInput,
+  player: UpsertPlayerInput,
 ): Promise<PlayerEditResponse> {
   const supabase = await getSupabase();
 
@@ -542,8 +501,6 @@ export async function updatePlayerRepo(
     id,
     getPlayerLabel(),
   );
-
-  const { positions, nationalities, ...rest } = player;
 
   const shortNameChanged = oldPlayer.shortName !== player.short_name;
 
@@ -556,14 +513,20 @@ export async function updatePlayerRepo(
       ? createSlugCandidate(baseSlug, attempt)
       : oldPlayer.slug;
 
-    const { error: playerError } = await supabase
-      .from(getPlayerTable())
-      .update({
-        ...rest,
-        slug,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", id);
+    // const { error: playerError } = await supabase
+    //   .from(getPlayerTable())
+    //   .update({
+    //     ...rest,
+    //     slug,
+    //     updated_at: new Date().toISOString(),
+    //   })
+    //   .eq("id", id);
+
+    const { error: playerError } = await supabase.rpc("upsert_player_trx", {
+      p_player_id: id,
+      p_player_slug: slug,
+      p_player: player,
+    });
 
     if (!playerError) {
       updated = true;
@@ -584,30 +547,6 @@ export async function updatePlayerRepo(
     throw new Error("Failed to update player with a unique slug.");
   }
 
-  // Positions
-  const { error: deletePosError } = await supabase
-    .from(getPlayerPositionTable())
-    .delete()
-    .eq("player_id", id);
-
-  if (deletePosError) {
-    throw deletePosError;
-  }
-
-  await insertPlayerPositions(id, positions);
-
-  // Nationalities
-  const { error: deleteNationalityError } = await supabase
-    .from(getPlayerNationalityTable())
-    .delete()
-    .eq("player_id", id);
-
-  if (deleteNationalityError) {
-    throw deleteNationalityError;
-  }
-
-  await insertPlayerNationalities(id, nationalities);
-
   const result = await getPlayerEditRepo(id);
 
   if (!result) {
@@ -627,15 +566,15 @@ export async function updatePlayerRepo(
     "nationalities",
   ] as const);
 
-  await createEntityActivityLog({
-    action: ActivityLogAction.UPDATE,
-    entity: "player",
-    entityId: result.id,
-    name: result.shortName,
-    metadata: {
-      changes,
-    },
-  });
+  // await createEntityActivityLog({
+  //   action: ActivityLogAction.UPDATE,
+  //   entity: "player",
+  //   entityId: result.id,
+  //   name: result.shortName,
+  //   metadata: {
+  //     changes,
+  //   },
+  // });
 
   return result;
 }
@@ -668,10 +607,10 @@ export async function deletePlayerRepo(id: string): Promise<void> {
 
   if (deletePlayerError) throw deletePlayerError;
 
-  await createEntityActivityLog({
-    action: ActivityLogAction.DELETE,
-    entity: "player",
-    entityId: id,
-    name: player.shortName,
-  });
+  // await createEntityActivityLog({
+  //   action: ActivityLogAction.DELETE,
+  //   entity: "player",
+  //   entityId: id,
+  //   name: player.shortName,
+  // });
 }

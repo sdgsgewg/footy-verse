@@ -74,3 +74,5 @@ export function useNationalTeamForm({
 
   return form;
 }
+
+export type NationalTeamForm = ReturnType<typeof useNationalTeamForm>;

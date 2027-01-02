@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import type { AnyFieldApi } from "@tanstack/react-form";
+import type { FormFieldApi } from "@/types/form";
 import { Check, ChevronDown, Loader2, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -29,8 +29,10 @@ import { Entity } from "@/config/entities";
 import { ComboboxFieldImage } from "@/components/shared/fields";
 import { useCommonTranslations } from "@/hooks/translations";
 
-interface ComboboxFieldProps {
-  field: AnyFieldApi;
+interface ComboboxFieldProps<
+  TValue extends string | null | undefined = string | null | undefined,
+> {
+  field: FormFieldApi<TValue>;
   entityKey: Entity;
 
   label?: string;
@@ -46,7 +48,9 @@ interface ComboboxFieldProps {
   className?: string;
 }
 
-const ComboboxField: React.FC<ComboboxFieldProps> = ({
+const ComboboxField = <
+  TValue extends string | null | undefined = string | null | undefined,
+>({
   field,
   entityKey,
   label,
@@ -60,7 +64,7 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
   required = false,
 
   className,
-}) => {
+}: ComboboxFieldProps<TValue>) => {
   const { tCommon, tCommonActions, tCommonStates, tEntities } =
     useCommonTranslations();
 
@@ -90,7 +94,7 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
     e?.stopPropagation();
     e?.preventDefault();
 
-    field.handleChange(null);
+    field.handleChange(null as TValue);
     field.handleBlur();
   };
 
@@ -179,7 +183,7 @@ const ComboboxField: React.FC<ComboboxFieldProps> = ({
                     key={option.value}
                     value={option.label}
                     onSelect={() => {
-                      field.handleChange(option.value);
+                      field.handleChange(option.value as TValue);
                       field.handleBlur();
                       setOpen(false);
                     }}

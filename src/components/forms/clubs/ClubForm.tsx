@@ -1,43 +1,29 @@
 "use client";
 
-import { ClubEditResponse } from "@/types/club";
-import { FormMode } from "@/types/form";
-
-import { useClubForm } from "@/hooks/dashboard/clubs";
+import { ClubForm as ClubFormApi } from "@/hooks/dashboard/clubs";
 import { useNationalityOptions } from "@/hooks/nationalities";
-
-import { ComboboxField, ImageField, TextField } from "../fields";
-
-import { FormHeader, FormWrapper, SideBySideFormContentWrapper } from "../base";
-import { useCrudFormState } from "@/hooks/crud";
 import {
   useCommonTranslations,
   useDashboardTranslations,
 } from "@/hooks/translations";
+import { ComboboxField, ImageField, TextField } from "../fields";
+import { BaseForm, SideBySideFormContentWrapper } from "../base";
 
 interface Props {
-  mode: FormMode;
-  club?: ClubEditResponse;
-
-  loading?: boolean;
+  form: ClubFormApi;
+  formId: string;
+  isDirty?: boolean;
   disableGuard?: boolean;
-
-  onSubmit: (payload: FormData) => void;
 }
 
 const ClubForm = ({
-  mode,
-  club,
-  loading = false,
+  form,
+  formId,
+  isDirty = false,
   disableGuard = false,
-  onSubmit,
 }: Props) => {
   const { tCommonLabels, tCommonPlaceholders } = useCommonTranslations();
   const { tLabels, tPlaceholders } = useDashboardTranslations("club");
-
-  const form = useClubForm({ club, onSubmit });
-
-  const { isDirty, canSubmit } = useCrudFormState({ form });
 
   const { nationalityOptions, loading: isNationalityLoading } =
     useNationalityOptions();
@@ -106,21 +92,17 @@ const ClubForm = ({
   };
 
   return (
-    <FormWrapper isDirty={isDirty} disableGuard={disableGuard}>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          form.handleSubmit();
-        }}
-      >
-        <FormHeader loading={loading} mode={mode} canSubmit={canSubmit} />
-
-        <SideBySideFormContentWrapper
-          left={LeftSideContent()}
-          right={RightSideContent()}
-        />
-      </form>
-    </FormWrapper>
+    <BaseForm
+      id={formId}
+      isDirty={isDirty}
+      disableGuard={disableGuard}
+      onSubmit={form.handleSubmit}
+    >
+      <SideBySideFormContentWrapper
+        left={LeftSideContent()}
+        right={RightSideContent()}
+      />
+    </BaseForm>
   );
 };
 

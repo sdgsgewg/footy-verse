@@ -12,7 +12,7 @@ export default function DashboardLayout({
   const pathname = usePathname();
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-background">
+    <div className="fixed inset-0 flex flex-col overflow-hidden bg-background">
       {/* Fixed Navbar */}
       <Navbar />
 
@@ -22,8 +22,8 @@ export default function DashboardLayout({
         <Sidebar pathname={pathname} />
 
         {/* Scrollable Content */}
-        <main className="flex-1 min-h-0 overflow-y-auto">
-          <div className="w-full h-fit space-y-6 p-6">{children}</div>
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto">
+          <div className="h-fit w-full p-6">{children}</div>
         </main>
       </div>
     </div>

@@ -2,11 +2,12 @@ import { z } from "zod";
 import { playerContractMutationSchema } from "./player-contracts.schema";
 import { playerShirtNumberMutationSchema } from "./player-shirt-numbers.schema";
 import { playerTransferMutationSchema } from "./player-transfers.schema";
-import { idSchema } from "./primitives.schema";
+import { idSchema, nullableIdSchema } from "./primitives.schema";
 import { playerCareerMutationSchema } from "./player-careers.schema";
 
 export const playerClubTeamCareerMutationSchema = z
   .object({
+    id: nullableIdSchema,
     club_team_id: idSchema.nullable().optional(),
     player_career_id: z.string().nullable().optional(),
     career: playerCareerMutationSchema,
@@ -147,17 +148,5 @@ export const playerClubTeamCareerMutationSchema = z
     }
   });
 
-export const createPlayerClubTeamCareerSchema =
+export const upsertPlayerClubTeamCareerSchema =
   playerClubTeamCareerMutationSchema;
-
-export const updatePlayerClubTeamCareerSchema =
-  playerClubTeamCareerMutationSchema;
-
-export const playerClubTeamCareerSchema =
-  playerClubTeamCareerMutationSchema.extend({
-    id: idSchema,
-    created_at: z.string(),
-    updated_at: z.string().nullable(),
-  });
-
-export const playerClubTeamCareersSchema = z.array(playerClubTeamCareerSchema);

@@ -6,7 +6,7 @@ interface Props {
 }
 
 const FormContentWrapper = ({ className, children }: Props) => {
-  return <div className={`${className} py-8 px-6`}>{children}</div>;
+  return <div className={`${className} py-4 px-0`}>{children}</div>;
 };
 
 export default FormContentWrapper;

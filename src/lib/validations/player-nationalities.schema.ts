@@ -1,20 +1,10 @@
 import { z } from "zod";
-import { idSchema } from "./primitives.schema";
+import { idSchema, nullableIdSchema } from "./primitives.schema";
 
 export const playerNationalityMutationSchema = z.object({
+  id: nullableIdSchema,
   nation_id: idSchema,
   display_order: z.number().int().min(1).max(99),
 });
 
-export const createPlayerNationalitySchema = playerNationalityMutationSchema;
-
-export const updatePlayerNationalitySchema = playerNationalityMutationSchema;
-
-export const playerNationalitySchema = playerNationalityMutationSchema.extend({
-  id: idSchema,
-  player_id: idSchema,
-  created_at: z.string(),
-  updated_at: z.string().nullable(),
-});
-
-export const playerNationalitiesSchema = z.array(playerNationalitySchema);
+export const upsertPlayerNationalitySchema = playerNationalityMutationSchema;
